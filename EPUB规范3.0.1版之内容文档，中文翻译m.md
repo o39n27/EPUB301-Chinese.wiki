@@ -32,7 +32,7 @@
 
 ####Relationship to CSS 与CSS的关系  
  
-本规范定义的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css CSS profile]以[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS 2.1]作为基准。所有合乎CSS 2.1的CSS样式表，都可以用作EPUB出版物的上下文，CSS 2.1专门说明的例外。
+本规范定义的（[CSS Profile](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)）以[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)作为基准。所有合乎[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的CSS样式表，都可以用作EPUB出版物的上下文，[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)专门说明的例外。
 本规范也综合了CSS3 Modules定义的特性，并引入了EPUB专有的CSS构造。   
 
 #### Future Maintenance 将来的维护    
