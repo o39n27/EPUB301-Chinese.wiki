@@ -1,7 +1,7 @@
 [原文](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html)、[旧版本](http://idpf.org/epub/30/spec/epub30-publications.html#refOverlays3)  
 
 =Overview=
-==Purpose and Scope 目的与范围==
+##Purpose and Scope 目的与范围##
 本节是说明。
 
 
@@ -19,13 +19,13 @@
 
 *     [[EPUB 3.0 开放容器格式]]（OCF）（[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。
 
-==Relationship to Other Specifications 与其它规范的关系==
+##Relationship to Other Specifications 与其它规范的关系##
 
 本节是说明。 
 
 本规范依赖于[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refSMIL SMIL]的一个子集，自其派生出EPUB媒体叠加的元素和属性，定义见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-overlays-def Media Overlay Document Definition]。
 
-==Terminology 术语==
+##Terminology 术语##
 
 '''EPUB Publication， EPUB出版物'''
 
@@ -104,7 +104,7 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
  
 按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
 
-==Conformance Statements 合规声明==
+##Conformance Statements 合规声明##
 本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 RFC2119]的描述进行解读。。
 
 本规范的所有章节，除非标有“本节为说明性内容”的，都是规范性的。加给章节的说明状态适用于所有它们包含的内容和小节。
@@ -113,7 +113,7 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
 
 =Media Overlay Document Definition 媒体叠加文件定义=
 
-==Introduction 简介==
+##Introduction 简介##
 
 本节只是说明 
 
@@ -123,7 +123,7 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
 
 虽然本规范的将来版本有可能合并对视频媒体的支持（如，同步化的文本/手语书），本版本只支持EPUB内容文件和声频媒体的同步。
 
-==Content Conformance 内容合规==
+##Content Conformance 内容合规##
 
 一个媒体覆盖文件[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-media-overlay-document  Media Overlays document]必须满足以下所有指标： 
 
@@ -141,7 +141,7 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
 
     › 媒体叠加文件的文件扩展名应该使用.smil。
 
-==Reading System Conformance 阅读系统合规条件==
+##Reading System Conformance 阅读系统合规条件##
 EPUB阅读系统对媒体叠加的支持是可选性质的。支持媒体叠加的阅读系统模型满足下面所有的条件： 
 
     › 它处理媒体叠加文件，必须符合Media Overlay Document Definition里面所表达的全部阅读系统合规约束。
@@ -158,11 +158,11 @@ EPUB阅读系统对媒体叠加的支持是可选性质的。支持媒体叠加�
 
     › manifest里面item元素的media-overlay属性，以及manifest里面media-type属性值等于application/smil+xml的item元素，它都必须忽略。
 
-==Media Overlay Document Definition 媒体叠加文件定义==
+##Media Overlay Document Definition 媒体叠加文件定义##
 
 除非另有说明，在本节中定义的所有元素[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refXML XML]都在http://www.w3.org/ns/SMIL 命名空间[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refXMLNamespaces XMLNS]。
 
-===The smil Element===
+###The smil Element###
 
 smil元素必须是所有媒体叠加文件的根元素。
 
@@ -187,7 +187,7 @@ smil元素必须是所有媒体叠加文件的根元素。
 '''内容模式'''
     按此顺序： head [可选], body [要求]
 
-===The head Element===
+###The head Element###
 
 head元素是元数据在媒体叠加文件里面的容器，由0或1个子metadata元素构成。
 
@@ -205,7 +205,7 @@ head元素是元数据在媒体叠加文件里面的容器，由0或1个子metad
 
 由于本规范没有要求在媒体叠加文件里面必须出现metadata属性，head元素是可选的。
 
-===The metadata Element===
+###The metadata Element###
 
 metadata元素为媒体叠加文件表达元数据。metadata元素是一个扩展点，它允许加入来自任意元信息结构语言（any metainformation structuring language）的元数据 
 
@@ -223,7 +223,7 @@ metadata元素为媒体叠加文件表达元数据。metadata元素是一个扩�
 
 本规范没有要求在媒体叠加文件里面必须出现metadata属性；为用户的元数据需要提供了metadata元素。
 
-===The body Element===
+###The body Element###
 
 body元素是媒体叠加文件中演示的开始点。它含有par和seq元素的主顺序。
 
@@ -247,7 +247,7 @@ body元素是媒体叠加文件中演示的开始点。它含有par和seq元素�
 '''内容模式'''
     按任意顺序：seq [0或多个]或 par [0或多个]
     要求至少一个par或seq。
-===The seq Element===
+###The seq Element###
 
 seq元素含有待顺序渲染的媒体对象。
 
@@ -273,7 +273,7 @@ seq元素含有待顺序渲染的媒体对象。
     按任意顺序：seq [0或多个]或 par [0或多个]
     要求至少一个par或seq。
 
-===The par Element===
+###The par Element###
 par元素含有待并行渲染的媒体对象。
 
 '''Element Name 元素名称'''
@@ -295,7 +295,7 @@ par元素含有待并行渲染的媒体对象。
     按任意顺序：text[要求]和audio[可选]
     audio元素只有在下面的情况下才是可选的：text姊妹元素指定了audio或video媒体(见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-audio-video Embedded Audio and Video])，或指定了用于通过TTS渲染的文本内容。
 
-===The text Element===
+###The text Element###
 
 text元素引用EPUB内容文件里面的元素。text元素通常文本内容的元素，但也可以指其它EPUB内容文件媒体元素(见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-audio-video Embedded Audio and Video])。
 
@@ -314,7 +314,7 @@ text元素引用EPUB内容文件里面的元素。text元素通常文本内容�
 '''内容模式'''   
     无
 
-===The audio Element===
+###The audio Element###
  
 audio元素代表声频的剪辑。
 
@@ -344,7 +344,7 @@ audio元素代表声频的剪辑。
     空
 
 =Creating Media Overlays 生成媒体叠加=
-==Overview 概述==
+##Overview 概述##
 
 本节是说明信息  
 
@@ -357,17 +357,17 @@ par元素是叠加的基础构件，并且和EPUB内容文件中的一个短语�
 text元素的src属性引用关联的短语、句子，或EPUB内容文件的其它IRI引用片段。类似的，audio元素的src属性引用对应音频剪辑的位置，并增加了可选的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#attrdef-smil-clipBegin clipBegin]和[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#attrdef-smil-clipEnd clipEnd]属性在剪辑里指定具体的位置。
 
 ''以下例子显示对一个短语或句子的媒体叠加标记。'' 
-<xml>
+```
 <par>                        
     <text src="chapter1.xhtml#sentence1"/>
     <audio src="chapter1_audio.mp3" clipBegin="23s" clipEnd="30s"/>
 </par>
-</xml>
+```
  
 各个par元素按照顺序放在一起，形成短语或句子的一个系列。并不是EPUB内容文件的每个元素在媒体叠加里都有对应的par元素，只是那些和音频旁白相关的元素才有。
 
 ''下面的例子显示含有短语系列的一个基本媒体叠加文件。body元素起整个文件主次序的作用。'' 
-<xml>
+```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       version="3.0">
     <body>
@@ -385,21 +385,21 @@ text元素的src属性引用关联的短语、句子，或EPUB内容文件的其
         </par>
     </body>
 </smil>
-</xml>
+```
 par元素也可以添加到seq元素，用于定义章节这样的复杂结构(见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-media-overlays-structure Structure])。
 
-==Relationship to the EPUB Content Document 和EPUB内容文件的关系==
+##Relationship to the EPUB Content Document 和EPUB内容文件的关系##
      
     注
     本节假设[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-content-document-epub EPUB内容文件]是[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-content-document-epub-xhtml XHTML内容文件]。虽然媒体叠加可以和[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-content-document-epub-svg SVG内容文件]一起使用，但是播放行为有可能不连续，因此不能够保证相互操作性。
 
-===Structure 结构===
+###Structure 结构###
 
 媒体叠加元素的排序必须和EPUB内容文件的默认阅读顺序相一致。par元素表达短语，seq元素（序列）表达嵌套的EPUB内容文件容器，如小节、旁白、标题和脚注。seq的子元素必须是其它的seq或par元素。每个seq元素必须包含一个[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#attrdef-body-textref epub:textref]属性，它通过IRI引用EPUB内容文件的对应元素。 
 
 
 ''下面的例子说明嵌套seq元素的媒体叠加文件，表达既有标题也有侧栏的一章。侧栏本身有嵌套图。''
-<xml>
+```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       xmlns:epub="http://www.idpf.org/2007/ops"
       version="3.0">
@@ -467,12 +467,12 @@ par元素也可以添加到seq元素，用于定义章节这样的复杂结构(�
         </seq>
     </body>
 </smil>
-</xml>
+```
 
 把侧栏、小节标题、图、表和脚注这样的结构归类在seq元素里面的理由，是为了使它们的起止位置能够在播放过程中得以识别。然后阅读系统可以为出版物剪裁出播放选项，比如跳过一个长侧栏，关闭对分页声明的渲染（见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-behaviors-skip-escape Skippability and Escapability]），或为适应表格这样的结构定制阅读模式。 
 
 ''下面的例子显示对应于前面媒体叠加例子的EPUB出版物文件。''
-<xml>
+```
 <html xmlns="http://www.w3.org/1999/xhtml" 
       xmlns:epub="http://www.idpf.org/2007/ops" 
       xml:lang="en" 
@@ -501,15 +501,15 @@ par元素也可以添加到seq元素，用于定义章节这样的复杂结构(�
         </section>
     </body>
 </html>
-</xml>
+```
 
-===Granularity 精细度===
+###Granularity 精细度###
 
 本节只是说明
 
 媒体叠加的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#elemdef-smil-text text]元素的src属性通过它们的ID指向EPUB内容文件的元素。因此媒体叠加的精细程度取决于EPUB是怎么样标记的。如果标记的最小级别是段落，那么，这就是媒体叠加同步能够作成的最细级别。同样的，如果有分段标记，如[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refHTML5 HTML5]里表达短语或句子的[http://www.w3.org/TR/html5/Overview.html#the-span-element span]元素，则在媒体叠加里可以实现更小的精细度。当用户按照字、词进行导航，以及搜索文本的时候，教小的精细度给用户更精确的结果用于同步播放。当然，这也增加了媒体叠加文件的大小。
 
-===Embedded Audio and Video 嵌入的音频、视频===
+###Embedded Audio and Video 嵌入的音频、视频###
 
 任何媒体叠加相关联的EPUB内容文件都可以包含嵌入的媒体，如视频、音频和图像。媒体叠加的text元素，通过其ID值，可在这种情况下用于对嵌入媒体的引用。 
 
@@ -517,11 +517,11 @@ par元素也可以添加到seq元素，用于定义章节这样的复杂结构(�
 
 对于引用的嵌入式EPUB内容文件媒体，作者应避免使用脚本来控制其播放，因为这样做有可能与媒体叠加的播放行为相冲突。
 
-===Text-to-Speech 语音合成===
+###Text-to-Speech 语音合成###
 
 除了预录制的音频剪辑，本规范还允许使用语音合成(TTS)。当不带audio姊妹元素的text媒体叠加元素在目标EPUB内容文件里引用某个元素的时候，被引用的元素的内容必须适合于TTS渲染。例如，它可以是文本的EPUB内容文件元素，或含有文本备选。
 
-==Semantic Inflection 语义变化==
+##Semantic Inflection 语义变化##
 
 为了表达语义的变化，可以把[http://idpf.org/epub/30/spec/epub30-contentdocs.html#attrdef-epub-type epub:type属性]加到媒体叠加的par、seq和body元素。
 
@@ -530,7 +530,7 @@ par元素也可以添加到seq元素，用于定义章节这样的复杂结构(�
 epub:type属性为阅读系统提供了行为，适用于指定的语义类型。这些行为的例子是"可跳过"、“可退出”[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-behaviors-skip-escape Skippability and Escapability]和表格阅读模式 [http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#note-table-reading-mode Table Reading Mode]。
 
 ''下面的例子显示用于含有侧栏的媒体叠加的语义标记''
-<xml>
+```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       xmlns:epub="http://www.idpf.org/2007/ops"
       version="3.0">
@@ -551,11 +551,11 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
         </seq>
     </body>
 </smil>
-</xml>
+```
 
 本规范不加修改地采纳[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]里面定义的词汇关联机制。[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab 默认词汇]里面的术语在媒体叠加里使用，不得加前缀。
 
-==Associating Style Information 关联样式信息==
+##Associating Style Information 关联样式信息##
 
 
 当前播放的EPUB内容文档元素的视觉渲染信息，可以使用作者定义的类在[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-stylesheet EPUB样式表]里加以表达。作者定义的这个类的名称应在包文件的元数据里，使用元数据的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#active-class active-class]属性进行声明。这样，类名就能够被阅读系统发现。
@@ -572,30 +572,30 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 
 
 ''EPUB样式表，含有作者定义的类名：''
-<xml>
+```
 .-epub-media-overlay-active
 {
     background-color: yellow;
 }
-</xml>
+```
 
 
 ''相关EPUB内容文件节选：''
-<xml>
+```
 <span id="txt1">This is the first phrase.</span>
 <span id="txt2">This is the second phrase.</span>
 <span id="txt3">This is the third phrase.</span>
-</xml>
+```
 
 在本例，阅读系统把作者定义的类-epub-media-overlay-active，当其在播放过程中变成活动状态的时候，应用到EPUB内容文件的每个文本元素。反过来，当它不再是活动状态的时候,类名称就会被移去。用户会看到每个EPUB内容文件元素在其整个播放过程中成黄色背景样式。
 
-==Packaging 包裹==
-===Including Media Overlays 添加媒体叠加===
+##Packaging 包裹##
+###Including Media Overlays 添加媒体叠加###
 [http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-package-document 包文件]里Manifest的[http://idpf.org/epub/30/spec/epub30-publications.html#elemdef-package-item item元素][[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refPublications3 Publications30]]可以通过[http://idpf.org/epub/30/spec/epub30-publications.html#attrdef-item-media-overlay media-overlay]属性指定媒体叠加。媒体叠加本身就是manifest的项目，必须通过它们的ID对它们进行引用。 
 
 
 ''下面的例子说明如何在包文件的manifest里包含媒体叠加。''
-<xml>
+```
 <manifest>
     <item id="ch1" 
           href="chapter1.xhtml" 
@@ -605,7 +605,7 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
           href="chapter1_audio.smil" 
           media-type="application/smil+xml"/>
 </manifest>
-</xml>
+```
 
 
 引用媒体叠加的Manifest项目必须如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-core-media-types Core Media Types][[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refPublications3 Publications30]]规定的具有application/smil+xml媒体类型。 
@@ -619,7 +619,7 @@ media-overlay属性必须附加到只引用[http://idpf.org/epub/30/spec/epub30-
 
 本特性向前兼容：2.0版本的阅读系统可以安全地忽略media-overlay属性，并且按照自己的正常方式处理文件。
 
-===Media Overlays Metadata Vocabulary 媒体叠加元数据词汇===
+###Media Overlays Metadata Vocabulary 媒体叠加元数据词汇###
  
 以下两个表都定义一组属性，用于包文件元数据，并且构成可引用的词汇。
 
@@ -656,7 +656,7 @@ media-overlay属性必须附加到只引用[http://idpf.org/epub/30/spec/epub30-
 
 ''下面的例子说明带有关于媒体叠加元数据的包文件'' 
 
-<xml>
+```
 <package>
     <metadata>
         …        
@@ -670,20 +670,20 @@ media-overlay属性必须附加到只引用[http://idpf.org/epub/30/spec/epub30-
     </metadata> 
     …
 </package>
-</xml>
+```
 
 =Playback Behaviors 播放行为=
 
-==Loading the Media Overlay 加载媒体叠加==
+##Loading the Media Overlay 加载媒体叠加##
 EPUB阅读系统加载包文件时，它必须参考manifest里面各个[http://idpf.org/epub/30/spec/epub30-publications.html#elemdef-package-item item]元素的media-overlay属性来发现用于EPUB内容文件的相应媒体叠加。媒体叠加元素开始播放（的位置），必须对应于期待播放的EPUB内容文档的起始点。请注意，EPUB内容文档的开始点，可以对应于媒体叠加的开始或中间。当媒体叠加文件播放完毕，阅读系统应该载入下一个EPUB内容文件（由包文件[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-spine spine]指定的），并载入其相应的媒体叠加文件，假如提供有的话。
 
-==Basic Playback 基本播放==
+##Basic Playback 基本播放##
 
-===Timing and Synchronization 定时与同步===
+###Timing and Synchronization 定时与同步###
 
 阅读系统必须按顺序渲染body元素的直接子元素。seq元素的子元素必须按顺序渲染，在最后一个子元素播放完毕的时候，播放结束。par元素的子元素必须并列渲染（大家同一时间开始），在所有的子元素播放完毕的时候，播放结束。当body元素的最后一个子元素播放完毕时，媒体覆盖文件的播放结束。
 
-===Rendering Audio 渲染音频=== 
+###Rendering Audio 渲染音频### 
 
 遇到媒体叠加audio元素时，阅读系统必须播放src属性所引用的音频资源，由clipBegin属性给出的剪辑偏移时间开始、并在由clipEnd属性给出的剪辑偏移时间结束。必须遵守以下规则：
 
@@ -693,14 +693,14 @@ EPUB阅读系统加载包文件时，它必须参考manifest里面各个[http://
 
 用户可控的音频播放选项应包括时间比例修改，其中改变播放速率不得扭曲音调。建议的范围是半速到倍速。
 
-===Rendering EPUB Content Document Elements 渲染EPUB内容文件元素===
+###Rendering EPUB Content Document Elements 渲染EPUB内容文件元素###
 
 当遇到媒体叠加text元素，阅读系统应确保src属性所引用的EPUB内容文档元素在视口中可见。带有[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-viewport-css CSS Viewport]的阅读系统应该把[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#active-class active-class]元数据属性给出的类名添加到正在播放的EPUB内容文档。反过来，元素不再处于活动状态时，类的名字应该被删除。
 
 active-class元数据属性是可选的，如果省略，阅读系统的行为则取决于实施。
 
-==Interacting with the EPUB Content Document 与EPUB内容文件交互==
-===Navigation 导航===
+##Interacting with the EPUB Content Document 与EPUB内容文件交互##
+###Navigation 导航###
 
 由于媒体叠加和EPUB内容文件密切相关，根据媒体叠加播放当前的所在位置，阅读系统很容易在EPUB内容文件里定位。如果用户暂停同步播放，导航到出版物的另一个部分，同步播放必须在这一点上恢复。例如，如果EPUB内容文件的具体某页是所需的位置，那么在媒体叠加里找到这个相同点，并且从这里开始播放。
 
@@ -711,7 +711,7 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
    注
    媒体叠加文件元素可以和EPUB内容文件的表格等结构相关联。阅读系统应保持媒体叠加播放与用户导航里面的表格行和单元格同步。阅读系统也可播放单元格内容之前的对应表头。
 
-===Embedded Audio and Video 嵌入的音频和视频=== 
+###Embedded Audio and Video 嵌入的音频和视频### 
 关联有媒体叠加的EPUB内容文件本身可能包含嵌入式视频和音频媒体，可以用媒体叠加元素指向它们。与文本和图像不同，视频和音频媒体有内在的时长。因此，当阅读系统渲染由媒体叠加所描述的同步时，必须作废嵌在EPUB内容文件里的音频和视频媒体的默认播放行为。 
 
 注意：下面的规则只适用于关联在EPUB内容文件里[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refHTML5 HTML5]的video或audio元素引用。也就是说，规则只适用于在媒体叠加里由text元素指向的那些元素（即，通过src属性）。不是由媒体叠加元素引用的嵌入媒体不受这些规则的限制。
@@ -739,19 +739,19 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 
 *  元素在媒体叠加里变成不活动，并且指向嵌入的视频或声频时，被引用的媒体必须设置到初始“停播”状态，并且能够从内容流零位置开始播放(有可能显示用[http://www.w3.org/TR/html5/Overview.html#attr-video-poster HTML5 poster]属性指定的图像)。
 
-===Text-to-Speech 语音合成=== 
+###Text-to-Speech 语音合成### 
 当不带audio姊妹元素的媒体叠加text元素在目标EPUB内容文件里引用文本的时候，具有语音合成(TTS)功能的阅读系统应该使用TTS来渲染被引用的文本。 
 按照阅读系统合规要求，在目标EPUB内容文件里提供的和语音有关的信息，应该作为媒体叠加渲染的一部分用来播放音频流。见[http://idpf.org/epub/30/spec/epub30-publications.html#confreq-rs-epub3-tts Reading System Text-to-Speech Conformance Requirements]。
 
 媒体叠加text元素的寿命对应于相关语音合成的渲染时间。text元素的时长（以及籍推断得到的par父元素时长）取决于TTS引擎的执行，并且在创作时间是未知的（语速、暂停和其它韵律参数等因素影响音频输出）。
 
-==Skippability and Escapability 跳过和退出==
-===Skippability 跳过=== 
+##Skippability and Escapability 跳过和退出##
+###Skippability 跳过### 
 
 阅读时，用户可能需要打开或关闭出版物的某些功能，如侧栏、脚注、页码、或其他类型的次要内容。此功能称为跳过。阅读系统应使用的媒体叠加元素的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-docs-semantic-inflection epub:type]属性所提供的语义信息来确定何时给用户提供跳过的功能选项。在下面的例子中，阅读系统应给用户提供打开和关闭分页/页号的选项。通常听这些东西很烦人。
 
 ''下面的例子显示了有分页的媒体叠加文件'' 
-<xml>
+```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       xmlns:epub="http://www.idpf.org/2007/ops"
       version="3.0">
@@ -775,10 +775,10 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
         </par>
     </body>
 </smil>
-</xml> 
+``` 
 
 ''下面的例子显示了有分页的EPUB内容文件'' 
-<xml> 
+``` 
 <html … >
     …
     <body>
@@ -789,7 +789,7 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
         <p id="para2">This is the paragraph after the pagebreak …</p>
     </body>
 </html>
-</xml> 
+``` 
 
 下面从[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refEPUBStructureVocab StructureVocab]选出一组术语供参考，阅读系统应该为用户通过它们的跳过选项： 
 
@@ -805,13 +805,13 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 
 媒体叠加可以使用另外的词汇，方法是把它们定义在smil根元素的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#attrdef-smil-prefix epub:prefix]里。基于epub:type值的阅读系统,并不都支持跳过功能。 
 
-===Escapability 退出===
+###Escapability 退出###
 
 
 退出的项目是诸如表格、列表、侧栏之类的嵌套结构，听众有可能希望跳过，从嵌套结构后继续阅读。退出功能与跳过功能的不同之处在于，它不启用或禁用整个项目的类型，而是提供一个出口（例如，用户可以收听部分内容，然后选择退出）。阅读系统必须通过 epub:type属性的值（如：glossary）确定嵌套结构的开始。并应给用户提供选项，以跳过该结构的播放，并继续其后的任何内容。
 
 ''下面的例子显示用于EPUB文件的媒体叠加文件。前者含有一个paragraph、一个glossary和另一paragraph。支持可退出的阅读系统会给用户中断播放glossary的选择，并继续发挥文档中的段落。''
-<xml>
+```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       xmlns:epub="http://www.idpf.org/2007/ops"
       version="3.0">
@@ -849,14 +849,14 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
         </par>
     </body>
 </smil>
-</xml>
+```
 
 =A. Media Overlays Schema 媒体叠加构架=
 媒体叠加的schema见：[http://idpf.org/epub/30/schema/media-overlay-30.nvdl ../schema/media-overlay-30.nvdl]。
 
 本构架是规范性的。
 
-==A.1. Using the Media Overlays Schema 使用媒体叠加构架==
+##A.1. Using the Media Overlays Schema 使用媒体叠加构架##
 
 本节是说明性的
 
