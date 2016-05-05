@@ -1,4 +1,4 @@
-[原文]()、[旧版本](http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30)
+[原文](http://www.idpf.org/epub/301/spec/epub-ocf.html)、[旧版本](http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30)
 
 =Overview 综述=
 
