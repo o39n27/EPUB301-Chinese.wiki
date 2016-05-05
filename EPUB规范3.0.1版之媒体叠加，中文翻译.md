@@ -1,4 +1,4 @@
-[原文]()、[旧版本](http://idpf.org/epub/30/spec/epub30-publications.html#refOverlays3)  
+[原文](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html)、[旧版本](http://idpf.org/epub/30/spec/epub30-publications.html#refOverlays3)  
 
 =Overview=
 ==Purpose and Scope 目的与范围==
