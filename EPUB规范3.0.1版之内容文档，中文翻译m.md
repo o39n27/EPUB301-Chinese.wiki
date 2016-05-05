@@ -103,44 +103,44 @@ XHTML内容文件使用[http://idpf.org/epub/30/spec/epub30-overview.html#refHTM
 ####Viewport，视口####
 EPUB阅读系统的一个区域，通过它EPUB出版(Publication)可视化地呈现给用户。
 
-####CSSViewport，CSS视口#### 
-能够显示CSS样式内容的视口。
+####CSSViewport，CSS视口   
+能够显示CSS样式内容的视口。  
 
-####SVG Viewport SVG 视口####
-能够显示SVG图像的视口。
+####SVG Viewport SVG 视口   
+能够显示SVG图像的视口。  
 
-####EPUB Container (or Container)，EPUB容器####
-用于EPUB出版物、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3].
+####EPUB Container (or Container)，EPUB容器   
+用于EPUB出版物、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3].  
 
-####Author，作者####
-负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。
+####Author，作者 
+负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。  
 
-####User，用户####
-使用EPUB阅读系统消费EPUB出版物的个体。
+####User，用户  
+使用EPUB阅读系统消费EPUB出版物的个体。  
 
-####EPUB Reading System，EPUB阅读系统####
-按照符合本EPUB3规范及其相关规范的方式处理EPUB出版物以呈现给用户的系统。
+####EPUB Reading System，EPUB阅读系统  
+按照符合本EPUB3规范及其相关规范的方式处理EPUB出版物以呈现给用户的系统。  
 
-## 排字转换##  
-The following typographic conventions are used in this specification:
-
-markup
-All markup (elements, attributes, properties), code (JavaScript, pseudo-code), machine processable values (string, characters, media types) and file names are in red-orange monospace font.
+## 排字转换    
+The following typographic conventions are used in this specification:  
 
 markup
-Links to markup and code definitions are underlined and in red-orange monospace font. Only the first instance in each section is linked.
+All markup (elements, attributes, properties), code (JavaScript, pseudo-code), machine processable values (string, characters, media types) and file names are in red-orange monospace font.  
 
-http://www.idpf.org/
-URIs are in navy blue monospace font.
+Markup  
+Links to markup and code definitions are underlined and in red-orange monospace font. Only the first instance in each section is linked.  
 
-hyperlink
-Hyperlinks are underlined and in blue.
+http://www.idpf.org/  
+URIs are in navy blue monospace font.  
+
+Hyperlink  
+Hyperlinks are underlined and in blue.  
 
 [reference]
-Normative and informative references are enclosed in square brackets.
+Normative and informative references are enclosed in square brackets.  
 
 Term
-Terms defined in the Terminology are in capital case.
+Terms defined in the Terminology are in capital case.  
 
 Term
 Links to term definitions have a dotted blue underline. Only the first instance in each section is linked.
