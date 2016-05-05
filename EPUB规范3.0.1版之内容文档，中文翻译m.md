@@ -1,6 +1,6 @@
 [原文](http://www.idpf.org/epub/301/spec/epub-contentdocs.html)  
-#综述#  
-##Purpose and Scope 目的与范围##  
+#综述  
+##Purpose and Scope 目的与范围   
 本节是说明性信息  
 
 本EPUB内容文件规范3.0对HTML5、SVG和CSS在[EPUB®出版物]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)正文里的使用加以定义。  
@@ -14,39 +14,39 @@
 
 本规范取代EPUB内容文件3.0（[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)了解本规范及其前身之间的差异。  
 
-##Relationship to Other Specifications 与其它规范的关系##
+##Relationship to Other Specifications 与其它规范的关系  
 本节是说明性的。  
 
-####Relationship to HTML5 与HTML5的关系####    
+####Relationship to HTML5 与HTML5的关系      
 
-本规范定义的XHTML文件类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML document type]）是基于W3C[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5，且继承了（如无另外规定）HTML5的全部的语义、结构和处理行为。  
+本规范定义的XHTML文件类型（[XHTML document type](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)）是基于W3C（[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)），且继承了（如无另外规定）HTML5的全部的语义、结构和处理行为。  
 
-此外，本规范为W3C HTML5文件模式定义了一组扩展[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions set of extensions]，作者可以加在XHTML内容文件里面。  
+此外，本规范为W3C HTML5文件模式定义了一组扩展[set of extensions](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-extensions)，作者可以加在XHTML内容文件里面。  
 
-本规范定义了一个简化的处理模式，阅读系统不需要脚本和HTML5表单或HTML5 DOM。合乎本规范的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-epub-reading-system EPUB阅读系统]只需要能够处理合规的EPUB内容文件即可。  
+本规范定义了一个简化的处理模式，阅读系统不需要脚本和HTML5表单或HTML5 DOM。合乎本规范的[EPUB阅读系统](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-reading-system)只需要能够处理合规的EPUB内容文件即可。  
 
-由于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs 支持脚本、HTML5表单]只是阅读系统的可选功能，合规的阅读系统不一定是完全合规的HTML5用户代理(即不一定完全实施HTML5处理模式)。  
+由于[支持脚本、HTML5表单](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)只是阅读系统的可选功能，合规的阅读系统不一定是完全合规的HTML5用户代理(即不一定完全实施HTML5处理模式)。  
 
-####Relationship to SVG 与SVG的关系####
-本规范定义了一个SVG1.1的受限子集（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg restricted subset of SVG 1.1]），来代表HTML5内容文件里的內链（inline）矢量图形，或作为独立的SVG内容文件。
+####Relationship to SVG 与SVG的关系  
+本规范定义了一个SVG1.1的受限子集（[restricted subset of SVG 1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)），来代表HTML5内容文件里的內链（inline）矢量图形，或作为独立的SVG内容文件。
 
-####Relationship to CSS 与CSS的关系####
+####Relationship to CSS 与CSS的关系  
  
 本规范定义的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css CSS profile]以[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS 2.1]作为基准。所有合乎CSS 2.1的CSS样式表，都可以用作EPUB出版物的上下文，CSS 2.1专门说明的例外。
 本规范也综合了CSS3 Modules定义的特性，并引入了EPUB专有的CSS构造。   
 
-#### Future Maintenance 将来的维护####  
+#### Future Maintenance 将来的维护    
 
 EPUB3引用未成文的W3C规范，将来可能发生不兼容的改变，导致本来合规的EPUB3内容文件不合乎将来引用（成文后的）规范的版本。  
 
 IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这里定义的规范性限制更新为必要的。并对EUB3的版本号作小的增加(如EPUB3.0.n)。  
 
-##Terminology 术语##
+##Terminology 术语  
 
-####EPUB Publication， EPUB出版物####
+####EPUB Publication， EPUB出版物  
 含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范sibling specifications]定义。  
 
-####Publication Resource，出版物资源####
+####Publication Resource，出版物资源  
 含有内容或指令的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
 
 除了包文件本身，出版物的资源必须在manifes列表中，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆绑在EPUB容器文件。  
