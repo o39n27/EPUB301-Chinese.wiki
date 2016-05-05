@@ -2627,7 +2627,7 @@ IDPF在http://idpf.org/epub/linking/对注册的连接方案进行维护。有�
 
 用途：
 
-    普通 
+    公用 
 
 作者/变更控制人 
 
