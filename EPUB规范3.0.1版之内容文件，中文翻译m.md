@@ -1,37 +1,34 @@
 [原文](http://www.idpf.org/epub/301/spec/epub-contentdocs.html)  
-=综述=
-##Purpose and Scope 目的与范围##
-本节是说明性信息 
+#综述#  
+##Purpose and Scope 目的与范围##  
+本节是说明性信息  
 
+本EPUB内容文件规范3.0对HTML5、SVG和CSS在[EPUB®出版物]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)正文里的使用加以定义。  
 
-本EPUB内容文件规范3.0对HTML5、SVG和CSS在EPUB®3出版物正文里的使用加以定义。
+本规范是构成EPUB3的一组相关规范中的一个。EPUB3是关于格式的交换、传递的第三次重大修订，用于以XML和Web标准为基础的数字出版物。对本规范的阅读、理解不能离开构成EPUB3的其它规格：   
 
+*     EPUB 3.0 概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
 
-本规范是构成EPUB3的一组相关规范中的一个。EPUB3是关于格式的交换、传递的第三次重大修订，用于以XML和Web标准为基础的数字出版物。对本规范的阅读、理解不能离开构成EPUB3的其它规格： 
+*     EPUB 3.0 出版物（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])），为EPUB出版物定义出版物级别的语义和总体合规要求。   
 
+*     EPUB 3.0 开放容器格式（OCF）3.0（[OCF301]([ http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3])），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。  
 
-*     [[EPUB 3.0 概述]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Overview EPUB3Overview]），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。
+*     EPUB 3.0 媒体叠加（[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOverlays3)），为同步文本和音频定义格式和处理模型。  
 
-*     [[EPUB 3.0 出版物]]（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30]），为EPUB出版物定义出版物级别的语义和总体合规要求。 
-
-*     [[EPUB 3.0 开放容器格式]]（OCF）3.0（[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。
-
-*     [[EPUB 3.0 媒体叠加]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refOverlays3 MediaOverlays30]），为同步文本和音频定义格式和处理模型。
-
-
-本规范取代开放包格式2.0.1（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOPS2 OPS2]）。请参阅[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Changes EPUB3Changes]了解本规范及其前身之间的差异。
+本规范取代EPUB内容文件3.0（[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)了解本规范及其前身之间的差异。  
 
 ##Relationship to Other Specifications 与其它规范的关系##
-本节是说明性的。
+本节是说明性的。  
 
-####Relationship to HTML5 与HTML5的关系####  
+####Relationship to HTML5 与HTML5的关系####    
 
-本规范定义的XHTML文件类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML document type]）是基于W3C[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]，且继承了（如无另外规定）HTML5的全部的语义、结构和处理行为。 
+本规范定义的XHTML文件类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML document type]）是基于W3C[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5，且继承了（如无另外规定）HTML5的全部的语义、结构和处理行为。  
 
-此外，本规范为W3C HTML5文件模式定义了一组扩展[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions set of extensions]，作者可以加在XHTML内容文件里面。
+此外，本规范为W3C HTML5文件模式定义了一组扩展[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions set of extensions]，作者可以加在XHTML内容文件里面。  
 
-本规范定义了一个简化的处理模式，阅读系统不需要脚本和HTML5表单或HTML5 DOM。合乎本规范的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-epub-reading-system EPUB阅读系统]只需要能够处理合规的EPUB内容文件即可。
-由于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs 支持脚本、HTML5表单]只是阅读系统的可选功能，合规的阅读系统不一定是完全合规的HTML5用户代理(即不一定完全实施HTML5处理模式)。
+本规范定义了一个简化的处理模式，阅读系统不需要脚本和HTML5表单或HTML5 DOM。合乎本规范的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-epub-reading-system EPUB阅读系统]只需要能够处理合规的EPUB内容文件即可。  
+
+由于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs 支持脚本、HTML5表单]只是阅读系统的可选功能，合规的阅读系统不一定是完全合规的HTML5用户代理(即不一定完全实施HTML5处理模式)。  
 
 ####Relationship to SVG 与SVG的关系####
 本规范定义了一个SVG1.1的受限子集（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg restricted subset of SVG 1.1]），来代表HTML5内容文件里的內链（inline）矢量图形，或作为独立的SVG内容文件。
@@ -39,26 +36,26 @@
 ####Relationship to CSS 与CSS的关系####
  
 本规范定义的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css CSS profile]以[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS 2.1]作为基准。所有合乎CSS 2.1的CSS样式表，都可以用作EPUB出版物的上下文，CSS 2.1专门说明的例外。
-本规范也综合了CSS3 Modules定义的特性，并引入了EPUB专有的CSS构造。 
+本规范也综合了CSS3 Modules定义的特性，并引入了EPUB专有的CSS构造。   
 
-####EPUB 3 Versioning Strategy EPUB3 版本策略####
+#### Future Maintenance 将来的维护####  
 
-EPUB3引用未成文的W3C规范，将来可能发生不兼容的改变，导致本来合规的EPUB3内容文件不合乎将来引用（成文后的）规范的版本。 
+EPUB3引用未成文的W3C规范，将来可能发生不兼容的改变，导致本来合规的EPUB3内容文件不合乎将来引用（成文后的）规范的版本。  
 
-IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这里定义的规范性限制更新为必要的。并对EUB3的版本号作小的增加(如EPUB3.0.n)。
+IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这里定义的规范性限制更新为必要的。并对EUB3的版本号作小的增加(如EPUB3.0.n)。  
 
 ##Terminology 术语##
 
 ####EPUB Publication， EPUB出版物####
-含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范sibling specifications]定义 。
+含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范sibling specifications]定义。  
 
 ####Publication Resource，出版物资源####
-含有内容或指令的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本 。
+含有内容或指令的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
 
-除了包文件本身，出版物的资源必须在manifes列表中，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆绑在EPUB容器文件。 
+除了包文件本身，出版物的资源必须在manifes列表中，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆绑在EPUB容器文件。  
 
 不是出版物资源的例子包括：包文件（Package Document）[http://idpf.org/epub/30/spec/epub30-publications.html#sec-link-elem link]元素所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
-(例如，由[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 [HTML5]][http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性所引用的)。
+(例如，由[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 [HTML5[http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性所引用的)。
 
 ####Core Media Type Resource，核心媒体类型资源####
 核心媒体类型的出版物资源，可以不加备选就放入EPUB出版物。
@@ -127,16 +124,50 @@ EPUB阅读系统的一个区域，通过它EPUB出版(Publication)可视化地�
 ####EPUB Reading System，EPUB阅读系统####
 按照符合本EPUB3规范及其相关规范的方式处理EPUB出版物以呈现给用户的系统。
 
+## 排字转换##  
+The following typographic conventions are used in this specification:
+
+markup
+All markup (elements, attributes, properties), code (JavaScript, pseudo-code), machine processable values (string, characters, media types) and file names are in red-orange monospace font.
+
+markup
+Links to markup and code definitions are underlined and in red-orange monospace font. Only the first instance in each section is linked.
+
+http://www.idpf.org/
+URIs are in navy blue monospace font.
+
+hyperlink
+Hyperlinks are underlined and in blue.
+
+[reference]
+Normative and informative references are enclosed in square brackets.
+
+Term
+Terms defined in the Terminology are in capital case.
+
+Term
+Links to term definitions have a dotted blue underline. Only the first instance in each section is linked.
+
+Normative element, attribute and property definitions are in blue boxes.
+
+Informative markup examples are in white boxes.
+note
+Informative notes are in yellow boxes with a "Note" header.
+
+caution
+Informative cautionary note are in red boxes with a "Caution" header.
+
+› 1.5 Conformance Statements
 ## Conformance Statements 合规声明 ##
 
-本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 [RFC2119]]的描述进行解读。
+本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 [RFC2119的描述进行解读。
 
 本规范的所有章节，除非标有“本节为说明性内容”的，都是规范性的。加给章节和附录的说明状态适用于它们包含的全部子内容和小节。
 
 本规范的所有例子都是说明性的。
 
 ##Namespace prefix mappings 命名空间的前缀映射##
-为方便，整个规范都使用下面的命名空间的前缀映射[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refXMLNamespaces [XMLNS]]：
+为方便，整个规范都使用下面的命名空间的前缀映射[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refXMLNamespaces [XMLNS：
 
 
  前缀======命名空间URI
@@ -149,11 +180,11 @@ EPUB阅读系统的一个区域，通过它EPUB出版(Publication)可视化地�
 #EPUB Content Documents EPUB内容文件#
 ##XHTML Content Documents XHTML内容文件##
 
-本节定义创建XHTML内容文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]规则。符合此规则的XML文档的一个实例是核心媒体类型，在本规范组称为XHTML内容文档。
+本节定义创建XHTML内容文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规则。符合此规则的XML文档的一个实例是核心媒体类型，在本规范组称为XHTML内容文档。
 
-除另有注明外，本规范继承[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]的所有关于语义、结构和处理行为的定义。
+除另有注明外，本规范继承[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5的所有关于语义、结构和处理行为的定义。
    注
-   EPUB3的XHTML内容文件定义，引用W3C（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]）规范里那些尚未定论、可能会变成不兼容的功能。
+   EPUB3的XHTML内容文件定义，引用W3C（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5）规范里那些尚未定论、可能会变成不兼容的功能。
    使用这些功能时，作者应考虑在交互操作性和文档使用寿命方面的固有风险。  
 
 ###Content Conformance 内容合规###
@@ -161,7 +192,7 @@ XHTML内容文件必须满足下面所有的指标：
 
 文件（document）属性
 
-    › 它必须满足在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30]）为XML文档定义的合规约束；
+    › 它必须满足在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])）为XML文档定义的合规约束；
     › 它必须使用XHTML语法[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax] ([HTML5])；
     › 它必须适用于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-schema XHTML Content Document schema]所定义的XHTML内容文件构架；
     › 对所使用的所有文件构造，凡由[HTML5]定义的，它必须满足规范为那些构造定义的合规指标，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-deviations HTML5 Deviations and Constraints]明确重写的例外；
@@ -178,15 +209,15 @@ XHTML内容文件必须满足下面所有的指标：
 
 一个合规的阅读系统处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]必须满足以下全部指标： 
 
-    › 除非本规范以及[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sibling-specs 配套规范]明确定义或重写的，它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]规范定义的语义处理XHTML内容文件，尊重那里所有适用的用户代理约束。 
+    › 除非本规范以及[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sibling-specs 配套规范]明确定义或重写的，它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规范定义的语义处理XHTML内容文件，尊重那里所有适用的用户代理约束。 
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions HTML5 Extensions and Enhancements]里里规定的全部阅读系统合规条件。
     › 它必须识别并且在行为上适应[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-deviations HTML5 Deviations and Constraints]里定义的约束。
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Scripted Content Documents — Reading System Conformance]定义的阅读系统合规条件。
     › 它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-rs-conf EPUB Style Sheets — Reading System Conformance]里的定义支持XHTML内容文件的视觉渲染。
-    › 它应该识别嵌入的ARIA标记，支持把任意给定的ARIA角色、状态和属性曝光给辅助平台的API[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refARIA [WAI-ARIA]]。
+    › 它应该识别嵌入的ARIA标记，支持把任意给定的ARIA角色、状态和属性曝光给辅助平台的API[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refARIA [WAI-ARIA。
 
 ###HTML5 Extensions and Enhancements HTML5扩展与增强###
-本节对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]基础文件模型定义EPUB3的XHTML内容文件扩展。 
+本节对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5基础文件模型定义EPUB3的XHTML内容文件扩展。 
 
 ####Semantic Inflection 语义变化####
 
@@ -194,7 +225,7 @@ XHTML内容文件必须满足下面所有的指标：
 
 本节是介绍性内容
 
-语义变形是为元素附加额外意义的过程，使该元素在XHTML内容文件里有具体目的和/或属性。在EPUB出版物的上下文里，epub:type属性通常用来表示域名相关的语义，由其所携带的变形对基本[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5]]主机词汇进行补充。 
+语义变形是为元素附加额外意义的过程，使该元素在XHTML内容文件里有具体目的和/或属性。在EPUB出版物的上下文里，epub:type属性通常用来表示域名相关的语义，由其所携带的变形对基本[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5主机词汇进行补充。 
 应用的语义总是细化其寄主元素的意义，从不改写它们的性质（例如，该属性可用以表明某个section是作品的一章，但不可以为了避免不适当的清单结构而用它来把p元素转换为列表项)。
 
 语义元数据不是给人使用的，而是给阅读系统和其它用户代理提供一个受控的方式，以更多了解有关文档的结构和内容，为它们提供机会改进用户的阅读体验。
@@ -229,7 +260,7 @@ epub:type属性在它所出现的元素上做语义改变。它的值是一个�
 
 值
 
-一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30]，限制定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]
+一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]
 #####Vocabulary Association 词汇关联#####
 
 本规范采用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-assoc Vocabulary Association Mechanisms]（[Publications30]）定义的词汇关联，含以下的修改：
@@ -315,7 +346,7 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 ####SSML Attributes SSML属性####
 
 #####Overview 概述#####
-W3C语音合成标记语言[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSSML [SSML]]是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。 
+W3C语音合成标记语言[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSSML [SSML是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。 
 
 本规范把[http://www.w3.org/TR/speech-synthesis11/#S3.1.10 SSML 1.1 phoneme 元素]重铸为两个属性——ssml:ph 和ssml:alphabet——并让它们在EPUB XHTML内容文件里可用。 
 
@@ -510,7 +541,7 @@ case元素包含XML词汇表的标记实例。包含的标记可以是XHTML内�
 
    required-namespace [要求]
 
-       URI形式的扩展标识符[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC2046 [RFC2046]]，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。
+       URI形式的扩展标识符[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC2046 [RFC2046，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。
 
 内容模式
 
@@ -576,7 +607,7 @@ The switch element must be processed as though all of its children but one have 
    由于可以渲染的内容取决于用户阅读系统的能力，只能够保证到switch元素的链接。不建议进到switch元素内部的深引用。 
 
    注
-   switch元素在XHTML内容文件里的出现，是借助包文件manifest里面的switch[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30]]属性。
+   switch元素在XHTML内容文件里的出现，是借助包文件manifest里面的switchPublications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性。
 
 ####The epub:trigger Element epub:trigger元素####
 trigger元素能够生成由标记定义的用户界面，用于控制多媒体对象，例如在脚本化或非脚本上下文里面的声频、音频播放。  
@@ -689,16 +720,16 @@ trigger元素把源对象(observer)里确定的事件与指定的目标对象(re
 
 本节只是说明 
 
-XHTML内容文件支持嵌入的[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML]]，但是把它的用法局限于整个MathML标记语言的一个有限子集。
+XHTML内容文件支持嵌入的http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML，但是把它的用法局限于整个MathML标记语言的一个有限子集。
 
-该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML HTML5]]用户代理的兼容性。
+该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML HTML5用户代理的兼容性。
 
     注
     manifest的item元素的mathml属性，表明XHTML内容文件含有嵌入的MathML。
 
 #####Content Conformance 内容合规#####
 
-XHTML内容文件里面出现的任何MathML标记都必须符合MathML规范[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML]]里的约束。外加下面的限制： 
+XHTML内容文件里面出现的任何MathML标记都必须符合MathML规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML里的约束。外加下面的限制： 
  
 '''Presentation MathML'''
 
@@ -780,14 +811,14 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 
 '''私有字符和嵌入字体（Private Use Characters and Embedded Fonts）'''
 
-在[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refUnicode5 Unicode]]里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-fonts 嵌入字体]含有适合于那个编码点的字型。
+在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refUnicode5 Unicode里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-fonts 嵌入字体]含有适合于那个编码点的字型。
 
 ####''Discouraged Constructs 不鼓励的构造''####
 
 
 rp元素
 
-    › 在[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]]的[http://www.w3.org/TR/html5/Overview.html#the-rp-element rp]元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
+    › 在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5的[http://www.w3.org/TR/html5/Overview.html#the-rp-element rp]元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
      由于EPUB3阅读系统考虑了旁注，并能提供备选，所以不鼓励在内容文件里使用rp元素。
 
 embed元素
@@ -808,10 +839,10 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。
 
    注
-   EPUB导航文件在包文件的manifest里由[http://idpf.org/epub/30/spec/epub30-publications.html#nav nav][[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30]]属性指定。 
+   EPUB导航文件在包文件的manifest里由[http://idpf.org/epub/30/spec/epub30-publications.html#nav nav]Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性指定。 
 
    注
-   EPUB导航文件取代定义在[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOPF2 OPF2]]里的NCX文件。 
+   EPUB导航文件取代定义在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOPF2 OPF2里的NCX文件。 
    在[http://idpf.org/epub/30/spec/epub30-publications.html#ncx-superseded NCX Superseded][Publications30]里有EPUB3出版物怎么样包括NCX文件来向上兼容EPUB2阅读系统。
 
 ###Content Conformance 内容合规### 
@@ -892,7 +923,7 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 
 ####''The nav Element: Types nav元素：types''####
 
-EPUB导航文件里面定义的nav元素由它们的epub:type属性值进行语义上的区分。默认情况下，epub:type属性的各值取自EPUB3结构化语义词汇[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab StructureVocab]]，但也允许取自其它词汇。更多信息请看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-content-type-attribute epub:type]属性。
+EPUB导航文件里面定义的nav元素由它们的epub:type属性值进行语义上的区分。默认情况下，epub:type属性的各值取自EPUB3结构化语义词汇http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab StructureVocab，但也允许取自其它词汇。更多信息请看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-content-type-attribute epub:type]属性。
 
 #####''The toc nav Element''#####
 
@@ -1039,18 +1070,18 @@ SVG内容文件必须满足下列所有指标：
 ###Restrictions on SVG 1.1 对SVG 1.1的限制###
  
 对SVG内容文件的内容模式和嵌在XHTML内容文件里面的SVG，本规范做如下限制：
-    › 不得出现[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]]的动画元素和动画属性。
-    › [[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]]的svg:foreignObject元素只能够包含有效的XHTML内容文件流式内容，它如果有的requiredExtensions属性，必须设置为http://www.idpf.org/2007/ops。
-    › [[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]]的svg:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。
+    › 不得出现http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的动画元素和动画属性。
+    › http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:foreignObject元素只能够包含有效的XHTML内容文件流式内容，它如果有的requiredExtensions属性，必须设置为http://www.idpf.org/2007/ops。
+    › http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。
 
 ###Reading System Conformance 阅读系统合规###
 
 处理SVG内容文件和嵌在XHTML里的SVG的时候，合规的EPUB阅读系统必须满足以下所有条件： 
 
     › 它必须支持SVG语言特性,响应特性字符串 http://www.w3.org/TR/SVG11/feature#SVG-dynamic ，除了 http://www.w3.org/TR/SVG11/feature#Animation 和
-     http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) [[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]]。
+     http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG。
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Scripted Content Documents — Reading System Conformance]规定的阅读系统合规条件。
-    › 如果有一个SVG视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-svg Viewport]），它必须支持按照[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG第六节]]定义的方式，使用CSS对SVG做视觉渲染，
+    › 如果有一个SVG视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-svg Viewport]），它必须支持按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG第六节定义的方式，使用CSS对SVG做视觉渲染，
       也应该支持那个规范附录N([http://www.w3.org/TR/SVG11/propidx.html Appendix N])里面的所有规定。有嵌入SVG的情况下，它还必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg-css Embedded SVG and CSS]里面规定的约束。 
     › 它应该支持用户对SVG元素里文本的选择和搜索。 
     › 出现在svg:switch和svg:foreignObject元素上的 requiredExtensions属性，取值为 http://www.idpf.org/2007/ops 的时候，阅读系统必须视为出现了XHTML内容文件片段。
@@ -1252,7 +1283,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 ##Reading System Conformance 阅读系统合规##
 
     › 有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile]）另外有规定。 
-    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1]]的定义处理所有不受支持的构造。
+    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的定义处理所有不受支持的构造。
 
    注
    就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。
@@ -1263,7 +1294,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 ###CSS 2.1###
 
-EPUB 3 CSS规则的样式基础是[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1]]。本规则包括了[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1]]规范化定义的所有样式表构造，下面的除外：
+EPUB 3 CSS规则的样式基础是http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1。本规则包括了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1规范化定义的所有样式表构造，下面的除外：
 
     position属性的fixed值不是EPUB 3 CSS规则的一部分。为了避免渲染和交互操作性方面的潜在问题，不应该把它放在EPUB样式表里。  
 
@@ -1288,7 +1319,7 @@ EPUB 3 CSS规则为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS2
 
 ###CSS 3.0 Speech CSS 3.0 语音###
  
-使用[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech-dated CSS3Speech-20110818]]定义的语法和[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech]]定义的语义，EPUB 3 CSS Profile包含有CSS3语音模块[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech]]的下列属性：
+使用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech-dated CSS3Speech-20110818定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech定义的语义，EPUB 3 CSS Profile包含有CSS3语音模块http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech的下列属性：
 
 *    -epub-cue
 *    -epub-pause
@@ -1298,13 +1329,13 @@ EPUB 3 CSS规则为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS2
 *    -epub-voice-family 
 
    注
-   有关EPUB3合成语音的更多信息，请参看[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-speech][[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUB3Overview EPUB3Overview]].
+   有关EPUB3合成语音的更多信息，请参看[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-speech]http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUB3Overview EPUB3Overview.
 
 ###CSS Fonts Level 3###
 
-EPUB 3 CSS 规则按照CSS Fonts Module Level 3 [[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts]]规范的定义，引入@font-face规则和描述符，采用[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule-dated CSS3Fonts-20110324]]定义的语法和[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts]]定义的语义。
+EPUB 3 CSS 规则按照CSS Fonts Module Level 3 http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts规范的定义，引入@font-face规则和描述符，采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule-dated CSS3Fonts-20110324定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts定义的语义。
  
-带CSS视口的阅读系统必须支持使用@font-face规则嵌入的OpenType[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOpenType OpenType]]和WOFF[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refWOFF WOFF]]字体。
+带CSS视口的阅读系统必须支持使用@font-face规则嵌入的OpenTypehttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refOpenType OpenType和WOFFhttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refWOFF WOFF字体。
 
    注
    关于字体备选处理要求，请参看[http://idpf.org/epub/30/spec/epub30-publications.html#confreq-resources-font-fallback Embedded Font Intrinsic Fallback]（嵌入字体固有备选）[Publications30]。 
@@ -1325,7 +1356,7 @@ EPUB 3 CSS 规则按照CSS Fonts Module Level 3 [[http://idpf.org/epub/30/spec/e
 
 ###CSS Text Level 3###
 
-EPUB 3 CSS 规则采用[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412]]定义的语法和[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text]]定义的语义，为来自CSS Text Level 3[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text]]规范的下列属性引入了“-epub-”前缀版。
+EPUB 3 CSS 规则采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text定义的语义，为来自CSS Text Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text规范的下列属性引入了“-epub-”前缀版。
 
 *    -epub-hyphens*
 *    -epub-line-break
@@ -1337,24 +1368,24 @@ EPUB 3 CSS 规则采用[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#re
 
 .* -epub-hyphens属性不包括对all值的支持。
 
-此外，利用[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text]]定义的语义和[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412]]定义的语法，EPUB 3 CSS 规则从CSS Text Level 3引入了无前缀的text-transform属性。
+此外，利用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text定义的语义和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412定义的语法，EPUB 3 CSS 规则从CSS Text Level 3引入了无前缀的text-transform属性。
 例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀(分别是-epub-fullwidth和-epub-fullsize-kana）。
 
 ###CSS Writing Modes###
 
-除了[http://idpf.org/epub/30/spec/epub30-contentdocs.html#css-writing-modes-excl 下面说的]的direction、unicode-bidi属性，EPUB 3 CSS规则引入CSS Writing Modes Module Level 3[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes]]规范定义的全部特性，用的是加“-epub-”前缀的属性名称、[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule-dated CSS3WritingModes-20110428]]定义的语法和[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes]]定义的语义。
+除了[http://idpf.org/epub/30/spec/epub30-contentdocs.html#css-writing-modes-excl 下面说的]的direction、unicode-bidi属性，EPUB 3 CSS规则引入CSS Writing Modes Module Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes规范定义的全部特性，用的是加“-epub-”前缀的属性名称、http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule-dated CSS3WritingModes-20110428定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes定义的语义。
 
-[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes]]的unicode-bidi和direction属性没有包括在EPUB 3 CSS规则。作者应该使用适当的HTML5标记来表达方向性信息。
+http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes的unicode-bidi和direction属性没有包括在EPUB 3 CSS规则。作者应该使用适当的HTML5标记来表达方向性信息。
 
 ###Media Queries###
 
-The EPUB 3 CSS规则引入定义在Media Queries[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMediaQueries MediaQueries]]规范里面的@media和@import媒体查询规则。
+The EPUB 3 CSS规则引入定义在Media Querieshttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refMediaQueries MediaQueries规范里面的@media和@import媒体查询规则。
 
 ###CSS Namespaces###
-EPUB 3 CSS规则引入定义在[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSSNamespacesModule CSS Namespaces]]的@namespace，用于声明样式表的默认命名空间，以及用于把前缀绑定到命名空间。
+EPUB 3 CSS规则引入定义在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSSNamespacesModule CSS Namespaces的@namespace，用于声明样式表的默认命名空间，以及用于把前缀绑定到命名空间。
 
 ###CSS Multi-Column Layout###
-EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module [[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Multicol CSSMultiCol]]规范的全部特性，column-span属性除外。
+EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Multicol CSSMultiCol规范的全部特性，column-span属性除外。
 
     注意
     作者在溢出的情形下，不要依靠column行为，因为它不稳定，还有可能变化。
@@ -1393,11 +1424,11 @@ inter-character
     旁注文本放在其基础文本的右方(该值的典型用法，是Bopomofo注音符号旁注)。
 
    注 
-   在CSS Ruby Module[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Ruby CSS3Ruby]]，-epub-ruby-position属性将成为ruby-position属性的别名。
+   在CSS Ruby Modulehttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Ruby CSS3Ruby，-epub-ruby-position属性将成为ruby-position属性的别名。
 
 ###Display Property Values oeb-page-head and oeb-page-foot（显示属性值 oeb-page-head、oeb-page-foot）###
 
-除了[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1]]的9.2.4节([http://www.w3.org/TR/CSS2/visuren.html#display-prop Section 9.2.4]为display属性定义的标准值，EPUB样式表还可以指定oeb-page-head和oeb-page-foot值。
+除了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的9.2.4节([http://www.w3.org/TR/CSS2/visuren.html#display-prop Section 9.2.4]为display属性定义的标准值，EPUB样式表还可以指定oeb-page-head和oeb-page-foot值。
 
 
 阅读系统应该把某元素display: oeb-page-head的赋值内容只是表达为标题，把display: oeb-page-foot的赋值内容只是表达为注脚。两个都不能简单地当作inline或block加以表达。本规范没有定义阅读系统表达标题和注脚的方式(如，可以把它们根据打印布局渲染在固定的位置，或当只有有限屏幕空间可用的时候，只在需要的情况下才把它们弹出来）。
@@ -1432,7 +1463,7 @@ inter-character
 
 本节只是说明 
 
-W3C发音词典规范[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS]]为基于XML的发音词典定义语义和语法，以用于自动语音识别和[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-Speech](TTS)引擎。
+W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS为基于XML的发音词典定义语义和语法，以用于自动语音识别和[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-Speech](TTS)引擎。
 
 下面的各节为放在EPUB出版物里的PLS文件定义合规指标，也为如何把PLS文件和XHTML内容文件进行关联定义了规则。 
 
@@ -1445,7 +1476,7 @@ W3C发音词典规范[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refP
 
     › PLS文件可以和XHTML内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。 
     › PLS文件和它应用到的XHTML内容文件相关联，必须使用[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-link-element link]元素，设其rel属性为pronunciation，设其type属性为[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-pls PLS media type](application/pls+xml)。
-    › 应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[http://www.w3.org/TR/pronunciation-lexicon/#S4.1 the language for which the pronunciation lexicon is relevant]）[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS]]。 
+    › 应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[http://www.w3.org/TR/pronunciation-lexicon/#S4.1 the language for which the pronunciation lexicon is relevant]）http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS。 
     › PLS文件必须满足定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容合规条件。
     › PLS文件必须按照[http://idpf.org/epub/30/spec/epub30-publications.html#sec-epub-content-conf EPUB Publication — Content Conformance][Publications30]的定义进行表达和定位。
 
@@ -1484,7 +1515,7 @@ W3C发音词典规范[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refP
 合规的EPUB阅读系统必须满足下面处理PLS文件的全部指标：
 
    › 有TTS功能的阅读系统，必须支持PLS。
-   › 支持PLS的阅读系统必须按照[[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS]]的定义处理PLS文件。
+   › 支持PLS的阅读系统必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS的定义处理PLS文件。
    › 支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes language]）匹配发音词汇相关的语言[PLS]。
      匹配语言标签的算法定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC5646 BCP47]
    › 如果在给定语言里为给定的字符串目标不止一次指定发音规则，最后出现的规则优先，以这种方式重写前面的发音规则。
