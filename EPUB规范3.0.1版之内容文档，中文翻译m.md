@@ -7,13 +7,10 @@
 
 本规范是构成EPUB3的一组相关规范中的一个。EPUB3是关于格式的交换、传递的第三次重大修订，用于以XML和Web标准为基础的数字出版物。对本规范的阅读、理解不能离开构成EPUB3的其它规格：   
 
-*     EPUB 3.0 概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
-
-*     EPUB 3.0 出版物（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])），为EPUB出版物定义出版物级别的语义和总体合规要求。   
-
-*     EPUB 3.0 开放容器格式（OCF）3.0（[OCF301]([ http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3])），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。  
-
-*     EPUB 3.0 媒体叠加（[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOverlays3)），为同步文本和音频定义格式和处理模型。  
+	 EPUB 3.0 概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
+	 EPUB 3.0 出版物（[Publications301](http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30)），为EPUB出版物定义出版物级别的语义和总体合规要求。   
+	 EPUB 3.0 开放容器格式（OCF）3.0（[OCF301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3)），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。  
+	 EPUB 3.0 媒体叠加（[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOverlays3)），为同步文本和音频定义格式和处理模型。  
 
 本规范取代EPUB内容文件3.0（[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Changes)了解本规范及其前身之间的差异。  
 
