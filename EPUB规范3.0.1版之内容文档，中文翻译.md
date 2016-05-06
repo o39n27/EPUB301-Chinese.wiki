@@ -28,7 +28,7 @@
 由于[支持脚本、HTML5表单](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)只是阅读系统的可选功能，合规的阅读系统不一定是完全合规的HTML5用户代理(即不一定完全实施HTML5处理模式)。  
 
 ####Relationship to SVG 与SVG的关系  
-本规范定义了一个SVG1.1的受限子集（[restricted subset of SVG 1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)），来代表HTML5内容文件里的內链（inline）矢量图形，或作为独立的SVG内容文件。
+本规范定义了一个SVG1.1的受限子集（[restricted subset of SVG 1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)），来代表HTML5内容文件里的內联（inline）矢量图形，或作为独立的SVG内容文件。
 
 ####Relationship to CSS 与CSS的关系  
  
@@ -39,12 +39,16 @@
 
 EPUB3引用未成文的W3C规范，将来可能发生不兼容的改变，导致本来合规的EPUB3内容文件不合乎将来引用（成文后的）规范的版本。  
 
-IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这里定义的规范性限制更新为必要的。并对EUB3的版本号作小的增加(如EPUB3.0.n)。  
+IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这里定义的规范性限制更新为必要的。  
 
 ##Terminology 术语  
 
 ####EPUB Publication， EPUB出版物  
-含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 配套规范sibling specifications]定义。  
+含有一或多个符合本规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)集合，且打包在[EPUB容器](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-container)里。  
+典型的EPUB出版物，是单个的智力作品或者艺术作品。本规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）并不对内容的性质加以限制。  
+
+####Rendition渲染  
+一个逻辑文档实体，由一组相互关联的资源构成，代表对某个EPUB出版物的一种演绎。
 
 ####Publication Resource，出版物资源  
 含有内容或指令的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
@@ -119,7 +123,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版(Publication)可视化地�
 使用EPUB阅读系统消费EPUB出版物的个体。  
 
 ####EPUB Reading System，EPUB阅读系统  
-按照符合本EPUB3规范及其相关规范的方式处理EPUB出版物以呈现给用户的系统。  
+按照符合本EPUB3规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的方式处理EPUB出版物以呈现给用户的系统。  
 
 ## 排字转换    
 The following typographic conventions are used in this specification:  
@@ -1042,7 +1046,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 
 虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。 
 
-本节为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
+本节为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
 
    注
    本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg Embedded SVG]。
@@ -1086,7 +1090,7 @@ SVG内容文件必须满足下列所有指标：
 
 ##Scripted Content Documents 脚本化内容文件##
 
-利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents])。 
+利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents])。 
 ###Scripting Contexts 脚本上下文### 
 
 本规范定义了脚本可以出现的两种上下文：
