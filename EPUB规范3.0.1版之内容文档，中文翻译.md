@@ -59,32 +59,32 @@ IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这�
 
 不是出版物资源的例子包括：包文件（Package Document）[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
-(例如，由（[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性所引用的)。  
+(例如，由[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性所引用的)。  
 
 ####Core Media Type Resource，核心媒体类型资源   
 核心媒体类型的出版物资源是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)），因此可以不加备选（[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）就放入EPUB出版物。  
 
 ####EPUB Content Document，EPUB内容文件    
-符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
-EPUB内容文件是核心媒体类型资源，因此可以不加备选（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+符合EPUB内容文件定义之一([XHTML)(http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg))的出版物资源。
+EPUB内容文件是[核心媒体类型]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)资源，因此可以不加备选（[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 就放入EPUB出版物。
 
 ####XHTML Content Document，XHTML内容文件  
-符合[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
+符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
 
-XHTML内容文件使用[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法. 
+XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法. 
 
 ####SVG Content Document，SVG内容文件  
 符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]所列约束性表达的EPUB内容文件。
 
 ####EPUB Navigation Document，EPUB导航文件  
 
-专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav EPUB Navigation Documents]里面所写的限制。
+专门的[XHTML内容文件]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)里面所写的限制。
 
 ####Scripted Content Document，脚本内容文件  
-包含脚本的EPUB内容文件，或包含[http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms]元素的XHTML内容文件。
+包含脚本的EPUB内容文件，或包含[HTML5 forms]([http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms])元素的XHTML内容文件。
 
-更多信息请参[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content Scripted Content Documents]。
+更多信息请参[Scripted Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content)。
 
 ####Top-level Content Document，顶级内容文件  
 直接从spine引用的EPUB内容文件  
@@ -192,7 +192,7 @@ Informative cautionary note are in red boxes with a "Caution" header.
 
 本节定义创建XHTML内容文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规则。符合此规则的XML文档的一个实例是核心媒体类型，在本规范组称为XHTML内容文档。
 
-除另有注明外，本规范继承[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5的所有关于语义、结构和处理行为的定义。
+除另有注明外，本规范继承[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的所有关于语义、结构和处理行为的定义。
    注
    EPUB3的XHTML内容文件定义，引用W3C（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5）规范里那些尚未定论、可能会变成不兼容的功能。
    使用这些功能时，作者应考虑在交互操作性和文档使用寿命方面的固有风险。  
