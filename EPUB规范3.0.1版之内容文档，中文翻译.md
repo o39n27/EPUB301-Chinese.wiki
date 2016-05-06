@@ -53,18 +53,18 @@ IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这�
 ####Publication Resource，出版物资源  
 含有内容或指令的资源，用于[EPUB出版物]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)的最起码一个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
 
-除了包文件本身，渲染一个rendition所需的出版物资源必须列在该rendition的manifest（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+除了包文件本身，渲染一个rendition所需的出版物资源必须列在该rendition的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 、并且打包在容器文件里——除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 另有规定。  
 
 不是出版物资源的例子包括：包文件（Package Document）[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
-(例如，由[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 [HTML5[http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性所引用的)。
-####Core Media Type Resource，核心媒体类型资源####
-核心媒体类型的出版物资源，可以不加备选（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
-就放入EPUB出版物。
+(例如，由（[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性所引用的)。  
 
-####EPUB Content Document，EPUB内容文件####
+####Core Media Type Resource，核心媒体类型资源####  
+核心媒体类型的出版物资源是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)），因此可以不加备选（[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）就放入EPUB出版物。  
+
+####EPUB Content Document，EPUB内容文件####   
 符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
 EPUB内容文件是核心媒体类型资源，因此可以不加备选（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 就放入EPUB出版物。
@@ -881,7 +881,7 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 
     › 每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是HTML5的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。
     › 可选标题后面必须就跟单个[http://www.w3.org/TR/html5/Overview.html#the-ol-element ol]有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。
-    › 有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[http://www.w3.org/TR/html5/Overview.html#the-a-element a]或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。
+    › 有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。
      链接所指向的内容文档里面的目标由a元素描述。span元素起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。
     › 每个列表项的a元素或span子元素可以包含任意有效的HTML5 [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
     › 如果a元素包含不提供内在替代文本的HTML5 [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。 
