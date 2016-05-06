@@ -44,26 +44,30 @@ IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这�
 ##Terminology 术语  
 
 ####EPUB Publication， EPUB出版物  
-含有一或多个符合本规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)集合，且打包在[EPUB容器](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-container)里。  
+含有一或多个符合本规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)集合，且打包在[EPUB容器](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-container)里。  
 典型的EPUB出版物，是单个的智力作品或者艺术作品。本规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）并不对内容的性质加以限制。  
 
 ####Rendition渲染  
 一个逻辑文档实体，由一组相互关联的资源构成，代表对某个EPUB出版物的一种演绎。
 
 ####Publication Resource，出版物资源  
-含有内容或指令的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
+含有内容或指令的资源，用于[EPUB出版物]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)的最起码一个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的逻辑和渲染。缺了这些资源，出版物的渲染可能不是作者所打算的。出版物资源的例子有：包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本。  
 
-除了包文件本身，出版物的资源必须在manifes列表中，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆绑在EPUB容器文件。  
+除了包文件本身，渲染一个rendition所需的出版物资源必须列在该rendition的manifest（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+、并且打包在容器文件里——除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+另有规定。  
 
-不是出版物资源的例子包括：包文件（Package Document）[http://idpf.org/epub/30/spec/epub30-publications.html#sec-link-elem link]元素所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
+不是出版物资源的例子包括：包文件（Package Document）[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
 (例如，由[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 [HTML5[http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性所引用的)。
-
 ####Core Media Type Resource，核心媒体类型资源####
-核心媒体类型的出版物资源，可以不加备选就放入EPUB出版物。
+核心媒体类型的出版物资源，可以不加备选（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+就放入EPUB出版物。
 
 ####EPUB Content Document，EPUB内容文件####
 符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
-EPUB内容文件是核心媒体类型资源，因此可以不加备选（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]）就放入EPUB出版物。
+EPUB内容文件是核心媒体类型资源，因此可以不加备选（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+就放入EPUB出版物。
 
 ####XHTML Content Document，XHTML内容文件####
 符合[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
