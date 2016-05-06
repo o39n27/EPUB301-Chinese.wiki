@@ -61,34 +61,39 @@ IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这�
 所指定的那些资源，以及在向外打开的超链接里指定、落实到EPUB容器外的那些资源
 (例如，由（[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性所引用的)。  
 
-####Core Media Type Resource，核心媒体类型资源####  
+####Core Media Type Resource，核心媒体类型资源   
 核心媒体类型的出版物资源是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)），因此可以不加备选（[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）就放入EPUB出版物。  
 
-####EPUB Content Document，EPUB内容文件####   
+####EPUB Content Document，EPUB内容文件    
 符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
 EPUB内容文件是核心媒体类型资源，因此可以不加备选（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
 就放入EPUB出版物。
 
-####XHTML Content Document，XHTML内容文件####
+####XHTML Content Document，XHTML内容文件  
 符合[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
 
 XHTML内容文件使用[http://idpf.org/epub/30/spec/epub30-overview.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法. 
 
-####SVG Content Document，SVG内容文件####
+####SVG Content Document，SVG内容文件  
 符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]所列约束性表达的EPUB内容文件。
 
-####EPUB Navigation Document，EPUB导航文件####
+####EPUB Navigation Document，EPUB导航文件  
 
 专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav EPUB Navigation Documents]里面所写的限制。
 
-####Scripted Content Document，脚本内容文件####
+####Scripted Content Document，脚本内容文件  
 包含脚本的EPUB内容文件，或包含[http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms]元素的XHTML内容文件。
 
 更多信息请参[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content Scripted Content Documents]。
 
-####Top-level Content Document，顶级内容文件####
-直接从spine引用的EPUB内容文件
+####Top-level Content Document，顶级内容文件  
+直接从spine引用的EPUB内容文件  
 
+####Fixed-Layout Document 固定格式文档  
+Fixed-Layout Document
+An EPUB Content Document directly referenced from the spine that has been designated pre-paginated in the Package Document, as defined in The rendition:layout Property [Publications301] .
+
+The dimensions to use for rendering Fixed-Layout Documents are defined in Fixed-Layout Documents [ContentDocs301] .
 ####Core Media Type，核心媒体类型####
 一组不需要备选的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
 
