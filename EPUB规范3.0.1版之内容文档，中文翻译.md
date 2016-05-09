@@ -134,7 +134,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版（[EPUB Publication]( http
 ####EPUB Reading System，EPUB阅读系统  
 按照符合本EPUB3规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的方式处理EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）以呈现给用户的系统。  
 
-## 排字转换     
+## 排字协议     
 
 本规范使用下列排字协议：  
 标记  
@@ -161,22 +161,24 @@ URI使用海军蓝单格字体。
 ›  
 ## Conformance Statements 合规声明  
 
-本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 [RFC2119的描述进行解读。
+本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC2119)的描述进行解读。
 
 本规范的所有章节，除非标有“本节为说明性内容”的，都是规范性的。加给章节和附录的说明状态适用于它们包含的全部子内容和小节。
 
 本规范的所有例子都是说明性的。
 
 ##Namespace prefix mappings 命名空间的前缀映射##
-为方便，整个规范都使用下面的命名空间的前缀映射[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refXMLNamespaces [XMLNS：
+为方便，整个规范都使用下面的命名空间的前缀映射[XMLNS]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)：   
+![XMLNS，贴图回避表格制作](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
 
+![XMLNS](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
 
- 前缀======命名空间URI
- epub ======http://www.idpf.org/2007/ops
- m =========http://www.w3.org/1998/Math/MathML
- pls========http://www.w3.org/2005/01/pronunciation-lexicon
- ssml=======http://www.w3.org/2001/10/synthesis
- svg========http://www.w3.org/2000/svg
+ 前缀         命名空间URI  
+ epub         http://www.idpf.org/2007/ops
+ m          http://www.w3.org/1998/Math/MathML
+ pls         http://www.w3.org/2005/01/pronunciation-lexicon
+ ssml         http://www.w3.org/2001/10/synthesis
+ svg         http://www.w3.org/2000/svg
 
 #EPUB Content Documents EPUB内容文件#
 ##XHTML Content Documents XHTML内容文件##
