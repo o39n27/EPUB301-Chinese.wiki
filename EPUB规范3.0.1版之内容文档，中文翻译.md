@@ -134,41 +134,32 @@ EPUB阅读系统的一个区域，通过它EPUB出版（[EPUB Publication]( http
 ####EPUB Reading System，EPUB阅读系统  
 按照符合本EPUB3规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的方式处理EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）以呈现给用户的系统。  
 
-## 排字转换    
-The following typographic conventions are used in this specification:  
+## 排字转换     
 
-markup
-All markup (elements, attributes, properties), code (JavaScript, pseudo-code), machine processable values (string, characters, media types) and file names are in red-orange monospace font.  
-
-Markup  
-Links to markup and code definitions are underlined and in red-orange monospace font. Only the first instance in each section is linked.  
-
+本规范使用下列排字协议：  
+标记  
+所有的标记（元素、attributes、properties）、代码（JS、伪代码）、机器可处理值（字符串、字符、媒体类型）以及文件名，都用橘红色单格字体。  
+标记  
+到标记的链接以及代码定义，都用橘红色单格字体，并且使用下划线标记。只链接每节的第一个实例。  
 http://www.idpf.org/  
-URIs are in navy blue monospace font.  
+URI使用海军蓝单格字体。  
+超链接  
+超链接使用蓝色下划线。  
+[引用]  
+规范性和说明性的引用都放在方括号里。  
+术语  
+“术语”里定义的术语要大写。  
+术语定义的链接，用蓝色下划线虚线。只链接每节的第一个实例。  
+	  规范性元素、attributes和properties定义，放在蓝色文本框里。  
+说明性的标记例子放在白色文本框。  
+	 注  
+	 说明性标注放在黄色文本框里，以“注”开头。  
 
-Hyperlink  
-Hyperlinks are underlined and in blue.  
+	 注  
+	 说明性警示放在红色文本框里，以“小心”开头。   
 
-[reference]
-Normative and informative references are enclosed in square brackets.  
-
-Term
-Terms defined in the Terminology are in capital case.  
-
-Term
-Links to term definitions have a dotted blue underline. Only the first instance in each section is linked.
-
-Normative element, attribute and property definitions are in blue boxes.
-
-Informative markup examples are in white boxes.
-note
-Informative notes are in yellow boxes with a "Note" header.
-
-caution
-Informative cautionary note are in red boxes with a "Caution" header.
-
-› 1.5 Conformance Statements
-## Conformance Statements 合规声明 ##
+›  
+## Conformance Statements 合规声明  
 
 本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 [RFC2119的描述进行解读。
 
