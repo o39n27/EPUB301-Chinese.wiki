@@ -94,7 +94,7 @@ XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdo
 用于渲染固定格式文件的尺寸，定义在[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 ####Core Media Type，核心媒体类型  
-一组不需要备选的[Publication Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
+一组不需要备选的[Publication Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。   
 
 ####Package Document，包文件  
 如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
@@ -125,7 +125,7 @@ EPUB阅读系统的一个区域，通过它EPUB出版（[EPUB Publication]( http
 ####EPUB Container (or Container)，EPUB容器   
 用于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3).  
 
-####Author，作者 
+####Author，作者  
 负责生成EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
 
 ####User，用户  
@@ -169,19 +169,17 @@ URI使用海军蓝单格字体。
 
 ##Namespace prefix mappings 命名空间的前缀映射##
 为方便，整个规范都使用下面的命名空间的前缀映射[XMLNS]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)：   
-![XMLNS，贴图回避表格制作](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
-
-![XMLNS](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
+![XMLNS，贴图回避表格制作，图片内容和表格内容相同](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
 
  前缀         命名空间URI  
- epub         http://www.idpf.org/2007/ops
- m          http://www.w3.org/1998/Math/MathML
- pls         http://www.w3.org/2005/01/pronunciation-lexicon
- ssml         http://www.w3.org/2001/10/synthesis
- svg         http://www.w3.org/2000/svg
+ epub         http://www.idpf.org/2007/ops  
+ m          http://www.w3.org/1998/Math/MathML   
+ pls         http://www.w3.org/2005/01/pronunciation-lexicon   
+ ssml         http://www.w3.org/2001/10/synthesis   
+ svg         http://www.w3.org/2000/svg   
 
-#EPUB Content Documents EPUB内容文件#
-##XHTML Content Documents XHTML内容文件##
+#EPUB Content Documents EPUB内容文件  
+##XHTML Content Documents XHTML内容文件  
 
 本节定义创建XHTML内容文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规则。符合此规则的XML文档的一个实例是核心媒体类型，在本规范组称为XHTML内容文档。
 
