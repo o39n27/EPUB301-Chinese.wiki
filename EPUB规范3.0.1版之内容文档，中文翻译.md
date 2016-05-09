@@ -97,42 +97,42 @@ XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdo
 一组不需要备选的[Publication Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 
 ####Package Document，包文件  
-如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
+如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
 
 ####Manifest，仓单  
-构成EPUB出版物的所有出版物资源列表。
-更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
+构成EPUB出版物给定rendition的所有出版物资源列表。
+更多信息请参[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
 ####Spine，书脊  
-出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容出版物的给定rendition就是典型。  
-更多信息请参考spine（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
+出版物资源的有序列表，EPUB内容文件是典型的书脊，代表出版物给定rendition的默认阅读顺序。  
+更多信息请参考[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 ####Text-to-Speech (TTS)，语音合成   
-使用合成声音对EPUB出版物的文本内容进行处理。
+使用合成声音对EPUB出版物的文本内容所做的渲染。  
 
 ####EPUB Style Sheet (or Style Sheet)，EPUB样式表   
-是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
+是符合[EPUB Style Sheets](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。  
 
-####Viewport，视口####
-EPUB阅读系统的一个区域，通过它EPUB出版(Publication)可视化地呈现给用户。
+####Viewport，视口  
+EPUB阅读系统的一个区域，通过它EPUB出版（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）可视化地呈现给用户。  
 
 ####CSSViewport，CSS视口   
-能够显示CSS样式内容的视口。  
+能够显示CSS样式内容的视口（[viewport]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）。  
 
 ####SVG Viewport SVG 视口   
-能够显示SVG图像的视口。  
+能够显示SVG图像的视口（[viewport]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）。  
 
 ####EPUB Container (or Container)，EPUB容器   
-用于EPUB出版物、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3].  
+用于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3).  
 
 ####Author，作者 
-负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。  
+负责生成EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
 
 ####User，用户  
-使用EPUB阅读系统消费EPUB出版物的个体。  
+使用EPUB阅读系统消费EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）的个体。  
 
 ####EPUB Reading System，EPUB阅读系统  
-按照符合本EPUB3规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的方式处理EPUB出版物以呈现给用户的系统。  
+按照符合本EPUB3规范及其相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）的方式处理EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-publication)）以呈现给用户的系统。  
 
 ## 排字转换    
 The following typographic conventions are used in this specification:  
