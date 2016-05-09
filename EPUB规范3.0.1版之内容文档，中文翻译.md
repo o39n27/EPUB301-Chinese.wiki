@@ -65,47 +65,48 @@ IDPF预期在发生这些不兼容变更的时候要修订EPUB3规范。把这�
 核心媒体类型的出版物资源是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)），因此可以不加备选（[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）就放入EPUB出版物。  
 
 ####EPUB Content Document，EPUB内容文件    
-符合EPUB内容文件定义之一([XHTML)(http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg))的出版物资源。
+符合EPUB内容文件定义之一([XHTML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg))的出版物资源。  
 EPUB内容文件是[核心媒体类型]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)资源，因此可以不加备选（[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
-就放入EPUB出版物。
+就放入EPUB出版物。  
 
 ####XHTML Content Document，XHTML内容文件  
-符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
+符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的描述，定义在[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)的EPUB内容文件。  
 
-XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法. 
+XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。.   
 
 ####SVG Content Document，SVG内容文件  
-符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]所列约束性表达的EPUB内容文件。
+符合[SVG Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)所列约束性表达的EPUB内容文件。  
 
 ####EPUB Navigation Document，EPUB导航文件  
 
-专门的[XHTML内容文件]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)里面所写的限制。
+专门的[XHTML内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)，内含人、机可读的全局导航信息，符合[EPUB Navigation Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)里面所写的限制。  
 
 ####Scripted Content Document，脚本内容文件  
-包含脚本的EPUB内容文件，或包含[HTML5 forms]([http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms])元素的XHTML内容文件。
+包含脚本的EPUB内容文件，或包含[HTML5 forms]([http://www.w3.org/TR/html5/Overview.html#forms HTML5 forms])元素的XHTML内容文件。  
 
-更多信息请参[Scripted Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content)。
+更多信息请参[Scripted Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content)。   
 
 ####Top-level Content Document，顶级内容文件  
-直接从spine引用的EPUB内容文件  
+从[spine]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助于备选链（[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
 ####Fixed-Layout Document 固定格式文档  
 Fixed-Layout Document
 An EPUB Content Document directly referenced from the spine that has been designated pre-paginated in the Package Document, as defined in The rendition:layout Property [Publications301] .
 
-The dimensions to use for rendering Fixed-Layout Documents are defined in Fixed-Layout Documents [ContentDocs301] .
+The dimensions to use for rendering Fixed-Layout Documents are defined in Fixed-Layout Documents（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)） .
 ####Core Media Type，核心媒体类型####
 一组不需要备选的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
 
 ####Package Document，包文件####
-如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents]所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
+如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
 
 ####Manifest，仓单####
 构成EPUB出版物的所有出版物资源列表。
-更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest]
+更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
 ####Spine，脊柱####
-出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型。
+出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容出版物的给定rendition就是典型。  
+更多信息请参考spine（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 
 ####Text-to-Speech (TTS)，语音合成####
 使用合成声音对EPUB出版物的文本内容进行处理。
@@ -203,7 +204,7 @@ XHTML内容文件必须满足下面所有的指标：
 文件（document）属性
 
     › 它必须满足在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])）为XML文档定义的合规约束；
-    › 它必须使用XHTML语法[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax] ([HTML5])；
+    › 它必须使用XHTML语法[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax) ([HTML5])；
     › 它必须适用于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-schema XHTML Content Document schema]所定义的XHTML内容文件构架；
     › 对所使用的所有文件构造，凡由[HTML5]定义的，它必须满足规范为那些构造定义的合规指标，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-deviations HTML5 Deviations and Constraints]明确重写的例外；
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions HTML5 Extensions and Enhancements]里定义的全部内容合规约束。
