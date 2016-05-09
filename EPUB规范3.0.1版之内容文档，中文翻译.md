@@ -90,28 +90,27 @@ XHTML内容文件使用[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdo
 从[spine]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助于备选链（[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)）（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
 ####Fixed-Layout Document 固定格式文档  
-Fixed-Layout Document
-An EPUB Content Document directly referenced from the spine that has been designated pre-paginated in the Package Document, as defined in The rendition:layout Property [Publications301] .
+由spine直接引入的[EPUB 内容文件（Content Document）]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）。spine在包文件（[Package Document]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-package-document)）里赋值pre-paginated。定义见：[rendition:layout Property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
+用于渲染固定格式文件的尺寸，定义在[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
-The dimensions to use for rendering Fixed-Layout Documents are defined in Fixed-Layout Documents（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)） .
-####Core Media Type，核心媒体类型####
-一组不需要备选的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
+####Core Media Type，核心媒体类型  
+一组不需要备选的[Publication Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 
-####Package Document，包文件####
+####Package Document，包文件  
 如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义，带有关于EPUB出版物书目、结构元数据的出版物资源。
 
-####Manifest，仓单####
+####Manifest，仓单  
 构成EPUB出版物的所有出版物资源列表。
 更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
-####Spine，脊柱####
+####Spine，书脊  
 出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容出版物的给定rendition就是典型。  
 更多信息请参考spine（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 
-####Text-to-Speech (TTS)，语音合成####
+####Text-to-Speech (TTS)，语音合成   
 使用合成声音对EPUB出版物的文本内容进行处理。
 
-####EPUB Style Sheet (or Style Sheet)，EPUB样式表####
+####EPUB Style Sheet (or Style Sheet)，EPUB样式表   
 是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
 
 ####Viewport，视口####
