@@ -213,12 +213,11 @@ XHTML内容文件必须满足下面所有的指标：
 	  它必须按照[EPUB Style Sheets — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-rs-conf)里的定义支持XHTML内容文件的视觉渲染。  
 	 它应该识别嵌入的ARIA标记，支持把任意给定的ARIA角色、状态和属性曝光给辅助平台的API（[WAI-ARIA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA)）。  
 
-###HTML5 Extensions and Enhancements HTML5扩展与增强  
-本节对[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)基础文件模型定义EPUB3的XHTML内容文件扩展。  
-
+###HTML5 Extensions，HTML5扩展  
+本节在[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的基础文件模型上定义EPUB3的[XHTML内容文件扩展]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)。  
+###Semantic Markup 语义标记  
 ####Semantic Inflection 语义变化  
-
-#####Introduction 介绍   
+#####Introduction， 介绍   
 
 本节是介绍性内容  
 
@@ -229,31 +228,32 @@ XHTML内容文件必须满足下面所有的指标：
 
 本规范使用"attribute axis:"来为语义变形定义方法，而不是添加新的XML元素到XHTML内容的文档词汇。可以附加epub：type属性到已有的元素来变出所需的语义，还定义了一种机制用以确定给属性提供控制值的外部词汇。  
 
-#####The epub:type Attribute epub:type属性  
-epub:type属性在它所出现的元素上做语义改变。它的值是一个或多个空格隔开的术语，来自与文档实例相关的外部词汇，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]。  
+#####The epub:type Attribute，epub:type属性  
+epub:type属性在它所出现的元素上做语义改变。它的值是一个或多个空格隔开的术语，来自与文档实例相关的外部词汇，定义在[Vocabulary Association](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)。  
 
-变化出的语义必须表达宿主元素的次级语义。对于语义中性的元素（如HTML5的div和span），变出的语义不得附加已被现有元素表达过的意思（例如，div代表一个段落或部分）。阅读系统必须忽略与携带元素相冲突的变化语义。  
+变化出的语义必须表达宿主元素的次级语义。对于语义中性的元素（如[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[div]( http://www.w3.org/TR/html5/Overview.html#the-div-element)和[span]( http://www.w3.org/TR/html5/Overview.html#the-span-element)），变出的语义不得附加已被现有元素表达过的意思（例如，div代表一个段落或部分）。阅读系统必须忽略（[ignore inflected semantics](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-rs-epubtype-prec)）与携带元素相冲突的变化语义。  
 
+由于[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5) 的[head]( http://www.w3.org/TR/html5/Overview.html#the-head-element)元素是文件的元数据容器，在这个元素或其任何子元素上面表达的结构性语义，一概没有意义。  
     注
-    epub:type属性是要在功能上等同于W3C的Role属性[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPFRoleAttribute Role]，但是受[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]里所述的限制。
+    epub:type属性是要在功能上等同于W3C的Role属性[Role](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPFRoleAttribute)，但是受[Vocabulary Association](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)里所述的限制。IDPF的目的是为了本属性与W3C的下一个主要版本的语义机制相河蟹。  
 
-属性名称
+	 属性名称  
 
- type
+ Type  
 
-命名空间
+	 命名空间  
 
 ```
  http://purl.org/dc/elements/1.1/  
 ```
 
-用法  
+	 用法  
 
  可以加到所有的元素。  
 
-值  
+	 值  
 
-一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]  
+一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[Vocabulary Association](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)  
 
 #####Vocabulary Association 词汇关联 
 
