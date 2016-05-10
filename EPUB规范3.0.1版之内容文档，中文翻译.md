@@ -181,38 +181,36 @@ URI使用海军蓝单格字体。
 #EPUB Content Documents EPUB内容文件  
 ##XHTML Content Documents XHTML内容文件  
 
-本节定义创建XHTML内容文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规则。符合此规则的XML文档的一个实例是核心媒体类型，在本规范组称为XHTML内容文档。
+本节为创建XHTML内容文件定义[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)规则。核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-core-media-type)）是符合此规则的XML文档的一个实例，在本规范组及其相关规范（[sibling specifications]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称为XHTML内容文档（[XHTML Content Documents XHTML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）。  
 
-除另有注明外，本规范继承[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的所有关于语义、结构和处理行为的定义。
-   注
-   EPUB3的XHTML内容文件定义，引用W3C（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5）规范里那些尚未定论、可能会变成不兼容的功能。
+除另有注明外，本规范继承[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的所有关于语义、结构和处理行为的定义。  
+   注  
+   EPUB3的XHTML内容文件定义，引用W3C（[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）规范里那些尚未定论、可能会变成不兼容的功能。  
    使用这些功能时，作者应考虑在交互操作性和文档使用寿命方面的固有风险。  
 
-###Content Conformance 内容合规###
-XHTML内容文件必须满足下面所有的指标： 
+###Content Conformance 内容合规  
+XHTML内容文件必须满足下面所有的指标：  
 
-文件（document）属性
+    › 文件（document）属性  
 
-    › 它必须满足在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])）为XML文档定义的合规约束；
-    › 它必须使用XHTML语法[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax) ([HTML5])；
-    › 它必须适用于[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-schema XHTML Content Document schema]所定义的XHTML内容文件构架；
-    › 对所使用的所有文件构造，凡由[HTML5]定义的，它必须满足规范为那些构造定义的合规指标，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-deviations HTML5 Deviations and Constraints]明确重写的例外；
-    › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions HTML5 Extensions and Enhancements]里定义的全部内容合规约束。
+	 它必须满足在[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)（[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])）为XML文档定义的合规约束；  
+	  它必须符合XHTML语法[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)的[HT ML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)文件；  
+	  对所使用的所有文件构造，凡由[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)定义的，它必须满足规范为那些构造定义的合规指标，[HTML5 Deviations and Constraints](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-deviations)明确改写的例外；  
+	  它可以包含[HTML5 Extensions]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-extensions)所定义的对[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的扩展。并且必须满足那里定义的全部内容合规约束。  
 
-文件（File）属性 
+› 文件（File）属性   
+	 XHTML内容文件的文件名应该使用.xhtml扩展名。  
 
-    › XHTML内容文件的文件名应该使用.xhtml扩展名。
+   注  
+   从XHTML引用的所有出版物资源都必须满足[http://idpf.org/epub/30/spec/epub30-publications.html#sec-epub-content-conf EPUB Publication — Content Conformance]([Publications30])里为出版物资源定义的合规约束。 
 
-   注
-   从XHTML引用的所有出版物资源都必须满足[http://idpf.org/epub/30/spec/epub30-publications.html#sec-epub-content-conf EPUB Publication — Content Conformance]([Publications30])里为出版物资源定义的合规约束。
+###Reading System Conformance 阅读系统合规条件    
 
-###Reading System Conformance 阅读系统合规条件### 
+一个合规的阅读系统处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]必须满足以下全部指标：  
 
-一个合规的阅读系统处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]必须满足以下全部指标： 
-
-    › 除非本规范以及[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sibling-specs 配套规范]明确定义或重写的，它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规范定义的语义处理XHTML内容文件，尊重那里所有适用的用户代理约束。 
+    › 除非本规范以及[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sibling-specs 配套规范]明确定义或重写的，它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 [HTML5规范定义的语义处理XHTML内容文件，尊重那里所有适用的用户代理约束。   
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-additions HTML5 Extensions and Enhancements]里里规定的全部阅读系统合规条件。
-    › 它必须识别并且在行为上适应[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-deviations HTML5 Deviations and Constraints]里定义的约束。
+    › 它必须识别并且在行为上适应[HTML5 Deviations and Constraints](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-deviations)里定义的约束。
     › 它必须满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Scripted Content Documents — Reading System Conformance]定义的阅读系统合规条件。
     › 它必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-rs-conf EPUB Style Sheets — Reading System Conformance]里的定义支持XHTML内容文件的视觉渲染。
     › 它应该识别嵌入的ARIA标记，支持把任意给定的ARIA角色、状态和属性曝光给辅助平台的API[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refARIA [WAI-ARIA。
@@ -1057,7 +1055,7 @@ SVG内容文件必须满足下列所有指标：
 
 文件属性（Document Properties）
 
-    › 必须满足[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]对XML文件定义的合规约束。 
+    › 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)对XML文件定义的合规约束。 
     › 必须是按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-svg-schema SVG Content Document schema]定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-restrictions Restrictions on SVG 1.1]里规定的全部内容合规约束。
     › 应该遵守[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVGAccess SVG Access]的辅助功能准则。
 
@@ -1503,7 +1501,7 @@ W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS
 
 文件属性（Document Properties）
 
-    › 必须满足[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance][Publications30]里面定义的关于XML合规限制。
+    › 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)[Publications30]里面定义的关于XML合规限制。
     › 对PLS文件的RELAX NG schema，它必须是有效的。见：URI http://www.w3.org/TR/pronunciation-lexicon/pls.rng [PLS]。 
 
 文件属性（File Properties）
