@@ -205,7 +205,7 @@ XHTML内容文件必须满足下面所有的指标：
 
 ###Reading System Conformance 阅读系统合规条件    
 
-一个合规的[EPUB阅读系统](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-reading-system)对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]的处理必须满足以下全部指标：  
+一个合规的[EPUB阅读系统](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-reading-system)对[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)的处理必须满足以下全部指标：  
 	 除非本规范以及[相关规范（sibling specifications）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs))明确规定为改写的，它必须按照[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)规范定义的语义处理XHTML内容文件，尊重那里所有适用的用户代理约束。   
 	 它必须满足[HTML5 Extensions](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-extensions)里里规定的全部阅读系统合规条件。  
 	 它必须识别并且在行为上适应[HTML5 Deviations and Constraints](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-deviations)里定义的约束。  
@@ -222,19 +222,17 @@ XHTML内容文件必须满足下面所有的指标：
 
 本节是介绍性内容  
 
-语义变形是为元素附加额外意义的过程，使该元素在XHTML内容文件里有具体目的和/或属性。在EPUB出版物的上下文里，epub:type属性通常用来表示域名相关的语义，由其所携带的变形对基本[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)主机词汇进行补充。 
-应用的语义总是细化其寄主元素的意义，从不改写它们的性质（例如，该属性可用以表明某个section是作品的一章，但不可以为了避免不适当的清单结构而用它来把p元素转换为列表项)。
+语义变形是为元素附加额外意义的过程，使该元素在XHTML内容文件里有具体目的和/或属性。在EPUB出版物的上下文里，epub:type属性通常用来表示域名相关的语义，由其所携带的变形对基本[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)主机词汇进行补充。  
+应用的语义总是细化其寄主元素的意义，从不改写它们的性质（例如，该属性可用以表明某个section是作品的一章，但不可以为了避免不适当的清单结构而用它来把p元素转换为列表项)。  
 
-语义元数据不是给人使用的，而是给阅读系统和其它用户代理提供一个受控的方式，以更多了解有关文档的结构和内容，为它们提供机会改进用户的阅读体验。
+语义元数据不是给人使用的，而是给阅读系统和其它用户代理提供一个受控的方式，以更多了解有关文档的结构和内容，为它们提供机会改进用户的阅读体验。  
 
-本规范使用"attribute axis:"来为语义变形定义方法，而不是添加新的XML元素到XHTML内容的文档词汇。可以附加epub：type属性到已有的元素来变出所需的语义，还定义了一种机制用以确定给属性提供控制值的外部词汇。
+本规范使用"attribute axis:"来为语义变形定义方法，而不是添加新的XML元素到XHTML内容的文档词汇。可以附加epub：type属性到已有的元素来变出所需的语义，还定义了一种机制用以确定给属性提供控制值的外部词汇。  
 
-#####The epub:type Attribute epub:type属性#####
-epub:type属性在它所出现的元素上做语义改变。它的值是一个或多个空格隔开的术语，来自与文档实例相关的外部词汇，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]。
+#####The epub:type Attribute epub:type属性  
+epub:type属性在它所出现的元素上做语义改变。它的值是一个或多个空格隔开的术语，来自与文档实例相关的外部词汇，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]。  
 
-
-变化出的语义必须表达宿主元素的次级语义。对于语义中性的元素（如HTML5的div和span），变出的语义不得附加已被现有元素表达过的意思（例如，div代表一个段落或部分）。阅读系统必须忽略与携带元素相冲突的变化语义。
- 
+变化出的语义必须表达宿主元素的次级语义。对于语义中性的元素（如HTML5的div和span），变出的语义不得附加已被现有元素表达过的意思（例如，div代表一个段落或部分）。阅读系统必须忽略与携带元素相冲突的变化语义。  
 
     注
     epub:type属性是要在功能上等同于W3C的Role属性[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPFRoleAttribute Role]，但是受[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]里所述的限制。
@@ -243,41 +241,40 @@ epub:type属性在它所出现的元素上做语义改变。它的值是一个�
 
  type
 
-
 命名空间
 
 ```
- http://purl.org/dc/elements/1.1/
+ http://purl.org/dc/elements/1.1/  
 ```
 
-用法
+用法  
 
- 可以加到所有的元素。
+ 可以加到所有的元素。  
 
+值  
 
-值
+一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]  
 
-一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]
-#####Vocabulary Association 词汇关联#####
+#####Vocabulary Association 词汇关联 
 
-本规范采用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-assoc Vocabulary Association Mechanisms]（[Publications30]）定义的词汇关联，含以下的修改：
+本规范采用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-assoc Vocabulary Association Mechanisms]（[Publications30]）定义的词汇关联，含以下的修改：  
 
-<b>默认词汇</b>
+<b>默认词汇</b>  
 
-内容文件的默认词汇定义为EPUB3结构化语义词汇。
+内容文件的默认词汇定义为EPUB3结构化语义词汇。  
 
-<b>保留词汇</b>
+<b>保留词汇</b>  
 
 本规范未保留任何前缀。
 
 prefix属性
 
-prefix属性的定义没有变化，但是，当用在内容文件里面的时候，定义该属性在命名空间http://www.idpf.org/2007/ops。
+prefix属性的定义没有变化，但是，当用在内容文件里面的时候，定义该属性在命名空间http://www.idpf.org/2007/ops。  
 
+例子：  
 
-例子：
+''下面的例子说明epub:type属性用于变化出footnote和note reference的语义。引用的属性都定义在默认词汇表[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab (default vocabulary)]。''   
 
-''下面的例子说明epub:type属性用于变化出footnote和note reference的语义。引用的属性都定义在默认词汇表[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab (default vocabulary)]。'' 
 ```  
 <html … xmlns:epub="http://www.idpf.org/2007/ops">
 
@@ -1086,7 +1083,7 @@ SVG内容文件必须满足下列所有指标：
 
 ##Scripted Content Documents 脚本化内容文件##
 
-利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents])。 
+利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。 
 ###Scripting Contexts 脚本上下文### 
 
 本规范定义了脚本可以出现的两种上下文：
@@ -1187,7 +1184,7 @@ Spine-level scripts Spine-level脚本
 
 Accessibility 辅助功能
 
-    › 有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，应该采用相关的辅助技术以确保内容能够被所有用户使用。[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refARIA WAI-ARIA] [http://idpf.org/epub/30/spec/epub30-contentdocs.html#refWCAG20 WCAG20] 
+    › 有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，应该采用相关的辅助技术以确保内容能够被所有用户使用。（[WAI-ARIA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA)）[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refWCAG20 WCAG20] 
 
 Fallbacks 备选
 
@@ -1471,7 +1468,7 @@ W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS
 
 包含PLS文件的时候，合规的阅读系统必须满足所有下面的指标： 
 
-    › PLS文件可以和XHTML内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-xhtml XHTML Content Documents]）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。 
+    › PLS文件可以和XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。 
     › PLS文件和它应用到的XHTML内容文件相关联，必须使用[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-link-element link]元素，设其rel属性为pronunciation，设其type属性为[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-pls PLS media type](application/pls+xml)。
     › 应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[http://www.w3.org/TR/pronunciation-lexicon/#S4.1 the language for which the pronunciation lexicon is relevant]）http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS。 
     › PLS文件必须满足定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容合规条件。
