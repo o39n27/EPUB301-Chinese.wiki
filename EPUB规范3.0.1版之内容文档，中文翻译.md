@@ -253,21 +253,21 @@ epub:type属性在它所出现的元素上做语义改变。它的值是一个�
 
 	 值  
 
-一列空格隔开的属性[http://idpf.org/epub/30/spec/epub30-publications.html#sec-property-datatype (property)]值[Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])，限制定义在[Vocabulary Association](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)  
+一列空格隔开的属性[property](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-assoc)值[Publications301](http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3)，限制定义在[Vocabulary Association](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)  
 
-#####Vocabulary Association 词汇关联 
+#####Vocabulary Association 词汇关联  
 
-本规范采用[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-assoc Vocabulary Association Mechanisms]（[Publications30]）定义的词汇关联，含以下的修改：  
+本规范采用[Vocabulary Association Mechanisms](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-assoc)（[Publications301](http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3)）定义的词汇关联，含以下的修改：  
 
 <b>默认词汇</b>  
 
-内容文件的默认词汇定义为EPUB3结构化语义词汇。  
+内容文件的默认词汇定义为[EPUB3结构化语义词汇]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUBStructureVocab)。  
 
 <b>保留词汇</b>  
 
-本规范未保留任何前缀。
+本规范保留那些有可能被作者用在epub:type属性里的前缀，文件规定见[EPUB Content Documents Reserved Prefixes](http://www.idpf.org/epub/vocab/structure/pfx)。
 
-prefix属性
+prefix属性  
 
 prefix属性的定义没有变化，但是，当用在内容文件里面的时候，定义该属性在命名空间http://www.idpf.org/2007/ops。  
 
