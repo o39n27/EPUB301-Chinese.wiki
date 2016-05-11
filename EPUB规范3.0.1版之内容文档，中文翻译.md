@@ -400,7 +400,7 @@ switch元素提供一个简单的机制，通过它作者可以裁剪显示给�
  
 然而，内容切换不只是鼓励将来的开发，它还能够用来生成良好兼容性的出版物，兼容不能够处理EPUB3新特性的老式阅读系统。例如，现在是本地类型的MathML实例，可以用switch元素来添加，使得EPUB2阅读系统能够提供备选图像或文本。  
 
-#####Definition 定义  
+#####Definition，定义  
 
 ######The epub:switch Element，epub:switch元素  
 switch元素允许将XML碎片有条件地插入到[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)的内容模型里。  
@@ -421,15 +421,16 @@ switch元素允许将XML碎片有条件地插入到[XHTML Content Documents](htt
 
         本元素的ID，在文件范围内必须唯一。
 
-内容模式
+内容模式  
+按这个顺序[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-case)[1或多个]，[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-default)[正好1个]。  
 
-    按这个顺序[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-case)[1或多个]，[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-default)[正好1个]。  
-
-阅读系统必须单独处理文档中的每个switch元素，以确定它是否可以渲染[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-case)子元素（由其所需的命名空间[required-namespace](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-case-required-namespace)属性值而确定的）。
+阅读系统必须单独处理文档中的每个switch元素，以确定它是否可以渲染[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-case)子元素（由其所需的命名空间[required-namespace](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-case-required-namespace)属性值而确定的）。  
 
 对于每个遇到的switch，阅读系统应渲染它支持的第一个case的内容，但可以从可用的选项进行自由选择。如果阅读系统对所有case子元素里面的标记都不支持，它必须渲染[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-default)元素的内容。  
 
-[HTML5]的object元素应该使用XHTML内容的文件中嵌入自定义（非核心）的内容类型。自定义标记应当被包裹在一个switch，只有当它代表的内容是文件的组成部分，并取决于的文件，要妥善处理中。  
+[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的object元素应该使用XHTML内容的文件中嵌入自定义（非核心）的内容类型。自定义标记应当被包裹在一个switch，只有当它代表的内容是文件的组成部分，并取决于的文件，要妥善处理中。  
+
+Switch元素并不是要取代内在备选机制，好比：[MATHML]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)的alttext属性、[SVG]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)的title和desc属性。作者总是应该考虑包含内在备选机制，即使是（为了确保访问）给不支持宿主语法（host grammar）的阅读系统加switch的时候也应该预备备选。  
   
 例子  
 
