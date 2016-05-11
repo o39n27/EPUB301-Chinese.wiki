@@ -367,7 +367,9 @@ http://www.w3.org/2001/10/synthesis
    注   
    支持SSML属性和PLS文件([PLS Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls))的阅读系统必须遵循为这两个结构定义的优先规则[（precedence rules）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-pls-rs-casc)。
 
-#####The ssml:alphabet attribute  ssml:alphabet属性  
+#####The ssml:alphabet attribute，ssml:alphabet属性  
+
+这个属性指定在[ssml:ph](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-ssml-ph)的值里使用哪一个发音字母。  
 
 属性名称  
  Alphabet  
@@ -380,17 +382,17 @@ http://www.w3.org/2001/10/synthesis
 全局，可以加到所有的元素。  
 
 值  
- 用在ssml:ph值(继承的)里的发音字母名称。 
+ 用在[ssml:ph](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-ssml-ph)值(继承的)里的发音字母名称。 
 
-此属性继承SSML1.1的phoneme元素alphabet属性的所有语义，以及下面的：  
+此属性继承[SSML 1.1](http://www.w3.org/TR/speech-synthesis11/#S3.1.10)的phoneme元素的[alphabet]( http://www.w3.org/TR/speech-synthesis11/#S3.1.10)属性的所有语义，外加下面的：  
 
     > ssml:alphabet属性的值从文件树继承而来。用在所给ssml:ph属性的发音字母的确定，是通过找到ssml:alphabet第一次出现的位置，自ssml:ph属性出现的元素开始，接着是最靠近的父元素。
 
-支持本规范的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-ssml-attrib SSML]功能的阅读系统应该支持ipa字母。
+支持本规范的[SSML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)功能的阅读系统应该支持值“ipa”所表达的IPA字母（[refIPA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refIPA)）。
 
-####Content Switching 内容转换####
+####Content Switching 内容转换  
 
-#####Introduction 介绍#####
+#####Introduction 介绍  
 
 本节信息只是说明
 
