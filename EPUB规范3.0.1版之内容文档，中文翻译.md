@@ -325,8 +325,13 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 [Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)和[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)二者都是定义属性的规范，用于[XHTML内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)对内容的语义加以丰富。  
 ###### 内容合规  
 合规的[XHTML内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)必须满足下面所有的指标：  
-	 
-[HTML+RDFa11](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTMLRDFa)
+	 它必须许可[Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)各属性的使用，定义见该规范；  
+	 它必须允许使用[HTML+RDFa11](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTMLRDFa)所规定的各[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)属性。  
+
+#####Processing Requirements， 处理要求   
+阅读系统可以处理[Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)和[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)规定的各个属性。不过，这样的支持非必须。
+
+
 ####SSML Attributes，SSML属性  
 #####Overview，概述   
 W3C语音合成标记语言[SSML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSSML)是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。   
