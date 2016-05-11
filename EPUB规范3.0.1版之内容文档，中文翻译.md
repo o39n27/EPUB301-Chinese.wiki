@@ -418,8 +418,7 @@ switch元素允许将XML碎片有条件地插入到[XHTML Content Documents](htt
 属性  
 
     id [可选]  
-
-        本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。
+本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
 内容模式  
 按这个顺序[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-case)[1或多个]，[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-default)[正好1个]。  
@@ -494,7 +493,7 @@ case元素包含XML词汇表的标记实例。包含的标记可以是XHTML内�
 
 属性  
    id [可选]  
-       本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
+本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
    required-namespace [要求]  
        URI形式的扩展标识符[RFC2046](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC2046)，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。  
@@ -526,7 +525,7 @@ default元素提供适用于任意XHTML内容文件的标记用于阅读系统�
 属性  
    id [可选]  
 
-       本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
+本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
 内容模式  
 
@@ -547,7 +546,7 @@ The switch element must be processed as though all of its children but one have 
    由于可以渲染的内容取决于用户阅读系统的能力，只能够保证到switch元素的链接。不建议进到switch元素内部的深引用。  
 
    注  
-   switch元素在XHTML内容文件里的出现，是借助包文件manifest里面的switchPublications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性。
+   switch元素在XHTML内容文件里的出现，是借助包文件manifest里面的switch（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性。  
 
 ####The epub:trigger Element epub:trigger元素  
 trigger元素能够生成由标记定义的用户界面，用于控制多媒体对象，例如在脚本化或非脚本上下文里面的声频、音频播放。  
@@ -569,55 +568,52 @@ trigger元素能够生成由标记定义的用户界面，用于控制多媒体�
 
 属性
 
-  id [可选]
+  id [可选]  
+本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
-      本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。
-
-  action [要求]
-
-        执行本事件的行动。
-
+  action [要求]  
+        执行本事件的行动。  
         允许值: show | hide | play | pause | resume | mute | unmute 
 
-  ref [要求]
+  ref [要求]  
+        IDREF，识别本行动的对象元素。  
+Ev:defaultAction[可选]  
+本trigger的可应用事件，定义在[XML Events](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEVENTS)。  
 
-        IDREF，识别本行动的对象元素。 
+  ev:event [要求]  
+本trigger的可应用事件，定义在[XML Events](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEVENTS)。  
 
-  ev:event [要求]
+  ev:observer [要求]  
+本trigger的源对象，定义在[XML Events](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEVENTS)。  
+Ev:phase[可选]  
+本trigger的可应用事件，定义在[XML Events](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEVENTS)。  
 
-        本trigger的可应用事件，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEVENTS XML Events]。
+Ev:propagate[可选]  
+本trigger的可应用事件，定义在[XML Events](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEVENTS)。  
 
-  ev:observer [要求]
+内容模式   
+  无  
 
-        本trigger的源对象，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEVENTS XML Events]。
+trigger元素把源对象(observer)里确定的事件与指定的目标对象(ref)有待操作的行动关联起来。  
 
-内容模式 
+所定义的action值的语义如下：  
+    show – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为可见。  
 
-  无
+    hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为隐藏。  
 
+    play – 从头开始播放关联的资源(只适用于视频、音频元素)。  
 
-trigger元素把源对象(observer)里确定的事件与指定的目标对象(ref)有待操作的行动关联起来。
+    pause – 暂停播放(只适用于视频、音频元素)。  
 
+    resume – 恢复(只适用于视频、音频元素)。  
 
-所定义的action值的语义如下：
+    mute – 静音(只适用于视频、音频元素)。  
 
-    show – 设置元素的DOM的[http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility visibility][CSS2.1]属性为可见。
+    unmute – 取消静音(只适用于视频、音频元素)。  
 
-    hide – 设置元素的DOM的[http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility visibility][CSS2.1]属性为隐藏。
+支持视频和音频的阅读系统必须支持epub:trigger元素。  
 
-    play – 从头开始播放关联的资源(只适用于视频、音频元素)。
-
-    pause – 暂停播放(只适用于视频、音频元素)。
-
-    resume – 恢复(只适用于视频、音频元素)。
-
-    mute – 静音(只适用于视频、音频元素)。
-
-    unmute – 取消静音(只适用于视频、音频元素)。
-
-支持视频和音频的阅读系统必须支持epub:trigger元素。
-
-''视频播放器标记例子，使用trigger元素控制播放和静音。'' 
+''视频播放器标记例子，使用trigger元素控制播放和静音。''   
 
 ```
 <html xmlns="http://www.w3.org/1999/xhtml"
