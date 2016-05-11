@@ -551,23 +551,17 @@ The switch element must be processed as though all of its children but one have 
 ####The epub:trigger Element epub:trigger元素  
 trigger元素能够生成由标记定义的用户界面，用于控制多媒体对象，例如在脚本化或非脚本上下文里面的声频、音频播放。  
 
-
-属性名称
-
+属性名称  
   trigger
 
 
-命名空间
+命名空间  
+  http://www.idpf.org/2007/ops  
 
-  http://www.idpf.org/2007/ops
-
-用法
-
-  head的子元素，用在[http://www.w3.org/TR/html5/Overview.html#flow-content-0 Flow content]，可重复。
+用法  
+[head]( http://www.w3.org/TR/html5/single-page.html#the-head-element)的子元素，用在[Flow content](http://www.w3.org/TR/html5/Overview.html#flow-content-0)，可重复。
   
-
-属性
-
+属性   
   id [可选]  
 本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
@@ -597,9 +591,9 @@ Ev:propagate[可选]
 trigger元素把源对象(observer)里确定的事件与指定的目标对象(ref)有待操作的行动关联起来。  
 
 所定义的action值的语义如下：  
-    show – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为可见。  
 
-    hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为隐藏。  
+show – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为可见。  
+hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为隐藏。  
 
     play – 从头开始播放关联的资源(只适用于视频、音频元素)。  
 
@@ -640,7 +634,7 @@ trigger元素把源对象(observer)里确定的事件与指定的目标对象(re
 </html>
 ```
 
-####''Alternate Style Tags''####
+####''Alternate Style Tags''  
 
 根据[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refAlternateStyleTags AltStyleTags]，link元素的class属性可以取下面的任意值：horizontal、vertical、day和night。这些值继承那个规范定义的语义，用于对它们的使用。  
 
