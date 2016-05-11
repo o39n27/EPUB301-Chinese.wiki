@@ -419,7 +419,7 @@ switch元素允许将XML碎片有条件地插入到[XHTML Content Documents](htt
 
     id [可选]  
 
-        本元素的ID，在文件范围内必须唯一。
+        本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。
 
 内容模式  
 按这个顺序[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-case)[1或多个]，[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-default)[正好1个]。  
@@ -494,7 +494,7 @@ case元素包含XML词汇表的标记实例。包含的标记可以是XHTML内�
 
 属性  
    id [可选]  
-       本元素的ID，在文件范围内必须唯一。  
+       本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
    required-namespace [要求]  
        URI形式的扩展标识符[RFC2046](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC2046)，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。  
@@ -512,56 +512,44 @@ case元素里面的外来标记应该格式良好，但并不一定要在插入�
   IDPF在http://www.idpf.org/epub/switch/ 维护有用于required-namespace属性的常用扩展标识符。  
 
 ######The epub:default Element epub:default元素  
-default元素提供适用于任意XHTML内容文件的标记用于阅读系统不能够渲染某个case元素的情形。
+default元素提供适用于任意XHTML内容文件的标记用于阅读系统不能够渲染某个case元素的情形。  
 
+属性名称  
+   Default  
 
-属性名称
-
-   default
-
-
-命名空间
-
+命名空间  
    http://www.idpf.org/2007/ops
 
-用法
+用法  
+   epub：switch要求的最后一个子元素。  
 
-   epub：switch要求的最后一个子元素。
+属性  
+   id [可选]  
 
+       本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。  
 
-属性
+内容模式  
 
-   id [可选]
+   兼容HTML5的标记片段。  
 
-       本元素的ID，在文件范围内必须唯一。
+default元素作为switch的备选，必须包含适合于XHTML内容文件的内容表达式。  
 
+default元素不得包含会导致在switch插入的地方文件无效的内容：当所有的switch元素被default子元素取代的时候，XHTML必须有效。  
 
-内容模式
+#####Processing 处理   
+EPUB阅读系统必须支持switch元素。  
 
-   兼容HTML5的标记片段。
+本规范对switch元素不要求具体的渲染途径。阅读系统可以选择，例如，应用CSS样式表来渲染每个switch，也可以使用其它合适的途径。对每个switch，所有的阅读系统必须只表达一个case元素或default元素的内容。   
 
-
-default元素作为switch的备选，必须包含适合于XHTML内容文件的内容表达式。
-
-
-default元素不得包含会导致在switch插入的地方文件无效的内容：当所有的switch元素被default子元素取代的时候，XHTML必须有效。
-
-#####Processing 处理#####
-EPUB阅读系统必须支持switch元素。
-
-
-本规范对switch元素不要求具体的渲染途径。阅读系统可以选择，例如，应用CSS样式表来渲染每个switch，也可以使用其它合适的途径。对每个switch，所有的阅读系统必须只表达一个case元素或default元素的内容。 
-
-
-对switch元素的处理，要仿佛它只有一个子元素没有HTML5的[http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute hidden]属性组(即，应该把为hidden属性规定的全部处理规则和要求同样地应用到不被渲染的内容)。意思复杂，原文如下：
+对switch元素的处理，要仿佛它只有一个子元素没有HTML5的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性组(即，应该把为hidden属性规定的全部处理规则和要求同样地应用到不被渲染的内容)。意思复杂，原文如下：  
 The switch element must be processed as though all of its children but one have the HTML5 hidden attribute set (i.e., all the same processing rules and requirements outlined for that attribute should be applied to the content not to be rendered). [换个译法：处理switch元素必须假设它的所有子元素全部都有hidden属性组，唯有一个子元素是例外（也就是说，为那个元素制定的所有处理规则以及要求，都应该应用到不在渲染之列的内容）]。
-   注
-   由于可以渲染的内容取决于用户阅读系统的能力，只能够保证到switch元素的链接。不建议进到switch元素内部的深引用。 
+   注  
+   由于可以渲染的内容取决于用户阅读系统的能力，只能够保证到switch元素的链接。不建议进到switch元素内部的深引用。  
 
-   注
+   注  
    switch元素在XHTML内容文件里的出现，是借助包文件manifest里面的switchPublications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性。
 
-####The epub:trigger Element epub:trigger元素####
+####The epub:trigger Element epub:trigger元素  
 trigger元素能够生成由标记定义的用户界面，用于控制多媒体对象，例如在脚本化或非脚本上下文里面的声频、音频播放。  
 
 
@@ -583,7 +571,7 @@ trigger元素能够生成由标记定义的用户界面，用于控制多媒体�
 
   id [可选]
 
-      本元素的ID，在文件范围内必须唯一。
+      本元素的ID（[XML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXML)），在文件范围内必须唯一。
 
   action [要求]
 
@@ -942,7 +930,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 
 在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-pagelist list of page breaks]），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。
 
-虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute hidden]属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。
+虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。
 
 
 ''下面的例子显示一个部分的page-list nav元素。hidden属性在根目录的出现表示整个清单都被排除在内容流的渲染之外。''  
