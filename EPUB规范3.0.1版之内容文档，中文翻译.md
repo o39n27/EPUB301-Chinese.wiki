@@ -318,9 +318,17 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 
 当某个给定epub:type值所关联的阅读系统行为与携带元素的行为相冲突的时候，优先权给与元素的行为。
 
-####SSML Attributes SSML属性  
-
-#####Overview 概述   
+####Semantic Enrichment，语义增添  
+#####Introduction，引言   
+本节乃说明  
+语义变化（[semantic inflections](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-semantic-inflection)）只是对标记里面结构的细化，和它不一样，语义增添乃是把分层意义加到内容里面，使得机器可以处理。  
+[Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)和[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)二者都是定义属性的规范，用于[XHTML内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)对内容的语义加以丰富。  
+###### 内容合规  
+合规的[XHTML内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)必须满足下面所有的指标：  
+	 
+[HTML+RDFa11](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTMLRDFa)
+####SSML Attributes，SSML属性  
+#####Overview，概述   
 W3C语音合成标记语言[SSML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSSML)是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。   
 
 本规范把[SSML 1.1 phoneme 元素](http://www.w3.org/TR/speech-synthesis11/#S3.1.10)重铸为两个属性——ssml:ph 和ssml:alphabet——并让它们在EPUB XHTML内容文件里可用。  
