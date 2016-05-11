@@ -348,55 +348,41 @@ W3C语音合成标记语言[SSML](http://www.idpf.org/epub/301/spec/epub-content
 ssml：ph属性指定文本的音素/音标，文本由附加有本属性的元素代表。  
 
 属性名称  
-
  Ph  
 
 命名空间  
-
 ```
 http://www.w3.org/2001/10/synthesis
 ```
-
 用法  
-
- 可以加到所有的元素，只要能够把它们和音标等价物进行逻辑关联(如，含有文本信息的元素)。  
+全局属性（[Global Attribute](http://www.w3.org/TR/html5/single-page.html#global-attributes)）。可以加到所有的元素，只要能够把它们和音标等价物进行逻辑关联(如，含有文本信息的元素)。  
 不得指定给已经拥有此属性的元素的子孙。  
 
 值  
+   音素/音标表达式，必须在语法上对正在使用的[phonemic/phonetic alphabet](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-cd-ssml-alphabet-attrib)具有有效性。  
 
-   音素/音标表达式，必须在语法上对正在使用的[phonemic/phonetic alphabet](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-cd-ssml-alphabet-attrib)具有有效性。
+此属性继承SSML1.1的phoneme元素[ph]( http://www.w3.org/TR/speech-synthesis11/#S3.1.10)属性的所有语义，再加上下面的：  
+    ›当ssml:ph属性出现在有文本子节点的元素上，应用发音的对应文件文本是一个字符串，它是按照文档顺序串接文本子节点得到的。指定的音标发音因此必须在逻辑上匹配元素的全部文本数据（即，不只是其内容的一个孤立部分）。  
 
-    ›此属性继承SSML1.1的phoneme元素ph属性的所有语义，再加上下面的：  
-    当ssml:ph属性出现在有文本子节点的元素上，应用发音的对应文件文本是一个字符串，它是按照文档顺序串接文本子节点得到的。
-    指定的音标发音因此必须在逻辑上匹配元素的全部文本数据（即，不只是其内容的一个孤立部分）。
-
-   注 
+   注   
    支持SSML属性和PLS文件([PLS Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls))的阅读系统必须遵循为这两个结构定义的优先规则[（precedence rules）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-pls-rs-casc)。
 
 #####The ssml:alphabet attribute  ssml:alphabet属性  
 
-属性名称
+属性名称  
+ Alphabet  
 
- alphabet
-
-
-命名空间
-
+命名空间  
 ```
  http://www.w3.org/2001/10/synthesis
 ```
+用法  
+全局，可以加到所有的元素。  
 
-用法
-
- 全局，可以加到所有的元素。
-
-
-值
-
+值  
  用在ssml:ph值(继承的)里的发音字母名称。 
 
-此属性继承SSML1.1的phoneme元素alphabet属性的所有语义，以及下面的：
-
+此属性继承SSML1.1的phoneme元素alphabet属性的所有语义，以及下面的：  
 
     > ssml:alphabet属性的值从文件树继承而来。用在所给ssml:ph属性的发音字母的确定，是通过找到ssml:alphabet第一次出现的位置，自ssml:ph属性出现的元素开始，接着是最靠近的父元素。
 
