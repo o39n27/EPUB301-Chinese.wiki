@@ -385,63 +385,55 @@ http://www.w3.org/2001/10/synthesis
  用在[ssml:ph](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-ssml-ph)值(继承的)里的发音字母名称。 
 
 此属性继承[SSML 1.1](http://www.w3.org/TR/speech-synthesis11/#S3.1.10)的phoneme元素的[alphabet]( http://www.w3.org/TR/speech-synthesis11/#S3.1.10)属性的所有语义，外加下面的：  
-
-    > ssml:alphabet属性的值从文件树继承而来。用在所给ssml:ph属性的发音字母的确定，是通过找到ssml:alphabet第一次出现的位置，自ssml:ph属性出现的元素开始，接着是最靠近的父元素。
+ssml:alphabet属性的值从文件树继承而来。用在所给ssml:ph属性的发音字母的确定，是通过找到ssml:alphabet第一次出现的位置，自ssml:ph属性出现的元素开始，接着是最靠近的父元素。  
 
 支持本规范的[SSML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)功能的阅读系统应该支持值“ipa”所表达的IPA字母（[refIPA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refIPA)）。
 
 ####Content Switching 内容转换  
-
 #####Introduction 介绍  
 
-本节信息只是说明
+本节信息只是说明  
 
-switch元素提供一个简单的机制，通过它作者可以裁剪显示给用户的出版物内容。这个机制不需要阅读系统具有脚本能力。 
+switch元素提供一个简单的机制，通过它作者可以裁剪显示给用户的出版物内容。这个机制不需要阅读系统具有脚本能力。  
 
-阅读系统开发人员可以选择支持在XHTML内容文件里无效的XML词汇和新的HTML元素。switch机制鼓励这一类的开发和实验，但与此同时也为希望利用它的作者提供了保障，知道自己的内容依然会在所有兼容的阅读系统上显示出来(即，在这些专门的标记一个都不被支持的情况下，还能够维持一个底线，使所有的XHTML内容文件都有效）。
+阅读系统开发人员可以选择支持在[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)里无效的XML词汇和新的HTML元素。switch机制鼓励这一类的开发和实验，但与此同时也为希望利用它的作者提供了保障，知道自己的内容依然会在所有兼容的阅读系统上显示出来(即，在这些专门的标记一个都不被支持的情况下，还能够维持一个底线，使所有的XHTML内容文件都有效）。  
  
-然而，内容切换不只是鼓励将来的开发，它还能够用来生成良好兼容性的出版物，兼容不能够处理EPUB3新特性的老式阅读系统。例如，现在是本地类型的MathML实例，可以用switch元素来添加，使得EPUB2阅读系统能够提供备选图像或文本。
+然而，内容切换不只是鼓励将来的开发，它还能够用来生成良好兼容性的出版物，兼容不能够处理EPUB3新特性的老式阅读系统。例如，现在是本地类型的MathML实例，可以用switch元素来添加，使得EPUB2阅读系统能够提供备选图像或文本。  
 
-#####Definition 定义#####
+#####Definition 定义  
 
-######The epub:switch Element epub:switch元素######
-switch元素允许将XML碎片有条件地插入到XHTML内容文件的内容模型里。  
+######The epub:switch Element，epub:switch元素  
+switch元素允许将XML碎片有条件地插入到[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)的内容模型里。  
 
-属性名称
-
+属性名称  
    switch
 
-
-命名空间
-
+命名空间  
 ```
     http://www.idpf.org/2007/ops 
 ```
+用法  
+    用在[Flow](http://www.w3.org/TR/html5/Overview.html#flow-content-0)和[Inline]([http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 Inline])的内容里面，可重复。  
 
-用法
+属性  
 
-    用在[http://www.w3.org/TR/html5/Overview.html#flow-content-0 Flow]和[http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 Inline]的内容里面，可重复 。
-
-
-属性
-
-    id [可选]
+    id [可选]  
 
         本元素的ID，在文件范围内必须唯一。
 
 内容模式
 
-    按这个顺序:[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-epub-case case][1或多个],[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-epub-default default][正好1个]。
+    按这个顺序[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-case)[1或多个]，[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-default)[正好1个]。  
 
-阅读系统必须单独处理文档中的每个switch元素，以确定它是否可以渲染[http://idpf.org/epub/30/spec/epub30-contentdocs.html#elemdef-case case]子元素（由其所需的命名空间[http://idpf.org/epub/30/spec/epub30-contentdocs.html#attrdef-case-required-namespace (required-namespace)]属性值而确定的）。
+阅读系统必须单独处理文档中的每个switch元素，以确定它是否可以渲染[case](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-case)子元素（由其所需的命名空间[required-namespace](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-case-required-namespace)属性值而确定的）。
 
-对于每个遇到的switch，阅读系统应渲染它支持的第一个case的内容，但可以从可用的选项进行自由选择。如果阅读系统对所有case子元素里面的标记都不支持，它必须渲染默认[http://idpf.org/epub/30/spec/epub30-contentdocs.html#elemdef-default (default)]元素的内容。
+对于每个遇到的switch，阅读系统应渲染它支持的第一个case的内容，但可以从可用的选项进行自由选择。如果阅读系统对所有case子元素里面的标记都不支持，它必须渲染[default](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-default)元素的内容。  
 
-[HTML5]的object元素应该使用XHTML内容的文件中嵌入自定义（非核心）的内容类型。自定义标记应当被包裹在一个switch，只有当它代表的内容是文件的组成部分，并取决于的文件，要妥善处理中。
+[HTML5]的object元素应该使用XHTML内容的文件中嵌入自定义（非核心）的内容类型。自定义标记应当被包裹在一个switch，只有当它代表的内容是文件的组成部分，并取决于的文件，要妥善处理中。  
+  
+例子  
 
-例子
-
-''由switch元素插入的ChemML标记。''
+''由switch元素插入的ChemML标记。''  
 ```
 <epub:switch id="cmlSwitch">
    
@@ -460,7 +452,7 @@ switch元素允许将XML碎片有条件地插入到XHTML内容文件的内容模
 </epub:switch>
 ```
 
-''为了兼容EPUB2阅读系统加入MathML标记的例子。''
+''为了兼容EPUB2阅读系统加入MathML标记的例子。''  
 ```
 <epub:switch id="mathmlSwitch">
    
@@ -487,51 +479,38 @@ switch元素允许将XML碎片有条件地插入到XHTML内容文件的内容模
 </epub:switch>
 ```
 
-######The epub:case Element epub:case元素######
-case元素包含XML词汇表的标记实例。包含的标记可以是XHTML内容文件本地支持的(MathML、SVG情形)，不过这样的支持不作为要求。
+######The epub:case Element epub:case元素  
+case元素包含XML词汇表的标记实例。包含的标记可以是XHTML内容文件本地支持的(MathML、SVG情形)，不过这样的支持不作为要求。  
 
-
-属性名称
-
+属性名称  
    case
 
-
-命名空间
-
+命名空间  
    http://www.idpf.org/2007/ops
 
-用法
+用法  
+   switch要求的子元素，可重复 。  
 
-   switch要求的子元素，可重复 。
+属性  
+   id [可选]  
+       本元素的ID，在文件范围内必须唯一。  
 
+   required-namespace [要求]  
+       URI形式的扩展标识符[RFC2046](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC2046)，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。  
 
-属性
+内容模式  
+   XML碎片，符合required-namespace属性所识别的标记词汇。  
 
-   id [可选]
+每个case元素必须为同一个内容提供替代表达。为确保内容得到最佳渲染，作者应当按其最佳渲染格式对各case元素排序。  
 
-       本元素的ID，在文件范围内必须唯一。
+如果case元素包含有标记，而此标记在XHTML内容文档（例如，MATHML）里也是有效的，那么那个内容在switch元素的插入点必须是有效的（即，它的增加不得导致一个无效的文件）。  
 
-   required-namespace [要求]
+case元素里面的外来标记应该格式良好，但并不一定要在插入点有效。作者应确保外来标记匹配使用它的上下文（例如，插入在內链上下文里的swtich元素里，不应该出现block元素）。  
 
-       URI形式的扩展标识符[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC2046 [RFC2046，识别XML词汇或扩展名，阅读系统必须支持它们才能够处理case元素的内容。
+  注  
+  IDPF在http://www.idpf.org/epub/switch/ 维护有用于required-namespace属性的常用扩展标识符。  
 
-内容模式
-
-   XML碎片，符合required-namespace属性所识别的标记词汇。
-
-
-每个case元素必须为同一个内容提供替代表达。为确保内容得到最佳渲染，作者应当按其最佳渲染格式对各case元素排序。
-
-
-如果case元素包含有标记，而此标记在XHTML内容文档（例如，MATHML）里也是有效的，那么那个内容在switch元素的插入点必须是有效的（即，它的增加不得导致一个无效的文件）。
-
-
-case元素里面的外来标记应该格式良好，但并不一定要在插入点有效。作者应确保外来标记匹配使用它的上下文（例如，插入在內链上下文里的swtich元素里，不应该出现block元素）。
-
-  注
-  IDPF在http://www.idpf.org/epub/switch/ 维护有用于required-namespace属性的常用扩展标识符。
-
-######The epub:default Element epub:default元素######
+######The epub:default Element epub:default元素  
 default元素提供适用于任意XHTML内容文件的标记用于阅读系统不能够渲染某个case元素的情形。
 
 
