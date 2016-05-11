@@ -274,8 +274,8 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 例子：  
 
 ''下面的例子说明epub:type属性用于变化出footnote和note reference的语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)。''   
-
-```<html … xmlns:epub="http://www.idpf.org/2007/ops">
+```
+<html … xmlns:epub="http://www.idpf.org/2007/ops">
     …
     <p> … <a epub:type="noteref" href="#n1">1</a> … </p>    
     …
@@ -284,10 +284,10 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
     </aside>
     …
 </html>  
-   
 ```  
 
-''下面的例子说明epub:type属性用于往HTML5的定义清单上变化出glossary语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)。'' 
+''下面的例子说明epub:type属性用于往HTML5的定义清单上变化出glossary语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)。''  
+
 ```
 <html … xmlns:epub="http://www.idpf.org/2007/ops"
     …
@@ -296,11 +296,11 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
     </dl>        
     …
 </html>    
-```   
+```
 
 ''下面的例子说明epub:type属性用于变化出出版物源pagebreak语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)(注：[dc:source](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素提供识别出版物的手段，分页信息用在其上)。''   
 
-```  
+```
 <html … xmlns:epub="http://www.idpf.org/2007/ops">
    …
   <p> … <span epub:type="pagebreak" title="234"/> … </p>    
@@ -308,7 +308,7 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 </html>   
 ```
 
-#####Processing Requirements 处理要求   
+#####Processing Requirements， 处理要求   
 
 阅读系统应该如下处理epub：type属性：
 
@@ -318,53 +318,49 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 
 当某个给定epub:type值所关联的阅读系统行为与携带元素的行为相冲突的时候，优先权给与元素的行为。
 
-####SSML Attributes SSML属性####
+####SSML Attributes SSML属性  
 
-#####Overview 概述#####
-W3C语音合成标记语言[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSSML [SSML是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。 
+#####Overview 概述   
+W3C语音合成标记语言[SSML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSSML)是用于帮助TTS引擎生成合成语音的语言。虽然SSML被设计成独立的文件类型，它也定义了适用于其它宿主语言的语义。   
 
-本规范把[http://www.w3.org/TR/speech-synthesis11/#S3.1.10 SSML 1.1 phoneme 元素]重铸为两个属性——ssml:ph 和ssml:alphabet——并让它们在EPUB XHTML内容文件里可用。 
+本规范把[SSML 1.1 phoneme 元素](http://www.w3.org/TR/speech-synthesis11/#S3.1.10)重铸为两个属性——ssml:ph 和ssml:alphabet——并让它们在EPUB XHTML内容文件里可用。  
 
-支持TTS的阅读系统应该如下面定义的支持SSML属性。
+支持TTS的阅读系统应该如下面定义的支持SSML属性。  
 
   注
-  更多关于EPUB3与语音合成方面的特性，请参考[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-speech] [http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUB3Overview EPUB3Overview]。
+  更多关于EPUB3与语音合成方面的特性，请参考[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts) [EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)。
 
-#####The ssml:ph attribute ssml:ph属性#####
+#####The ssml:ph attribute ssml:ph属性   
 
-ssml：ph属性指定文本的音素/音标，文本由附加有本属性的元素代表。
+ssml：ph属性指定文本的音素/音标，文本由附加有本属性的元素代表。  
 
+属性名称  
 
-属性名称
+ Ph  
 
- ph
-
-
-命名空间
+命名空间  
 
 ```
 http://www.w3.org/2001/10/synthesis
 ```
 
-用法
+用法  
 
- 可以加到所有的元素，只要能够把它们和音标等价物进行逻辑关联(如，含有文本信息的元素)。
-不得指定给已经拥有此属性的元素的子孙。
+ 可以加到所有的元素，只要能够把它们和音标等价物进行逻辑关联(如，含有文本信息的元素)。  
+不得指定给已经拥有此属性的元素的子孙。  
 
+值  
 
-值
+   音素/音标表达式，必须在语法上对正在使用的[phonemic/phonetic alphabet](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-cd-ssml-alphabet-attrib)具有有效性。
 
-   音素/音标表达式，必须在语法上对正在使用的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-cd-ssml-alphabet-attrib phonemic/phonetic alphabet]具有有效性。
-
-    ›此属性继承SSML1.1的phoneme元素ph属性的所有语义，再加上下面的：
-
+    ›此属性继承SSML1.1的phoneme元素ph属性的所有语义，再加上下面的：  
     当ssml:ph属性出现在有文本子节点的元素上，应用发音的对应文件文本是一个字符串，它是按照文档顺序串接文本子节点得到的。
     指定的音标发音因此必须在逻辑上匹配元素的全部文本数据（即，不只是其内容的一个孤立部分）。
 
    注 
-   支持SSML属性和PLS文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls PLS Documents])的阅读系统必须遵循为这两个结构定义的优先规则[http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-pls-rs-casc （precedence rules）]。
+   支持SSML属性和PLS文件([PLS Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls))的阅读系统必须遵循为这两个结构定义的优先规则[（precedence rules）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-pls-rs-casc)。
 
-#####The ssml:alphabet attribute  ssml:alphabet属性#####
+#####The ssml:alphabet attribute  ssml:alphabet属性  
 
 属性名称
 
@@ -1304,7 +1300,7 @@ EPUB 3 CSS规则为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS2
 *    -epub-voice-family 
 
    注
-   有关EPUB3合成语音的更多信息，请参看[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-speech]http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUB3Overview EPUB3Overview.
+   有关EPUB3合成语音的更多信息，请参看[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts)http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUB3Overview EPUB3Overview.
 
 ###CSS Fonts Level 3###
 
@@ -1438,7 +1434,7 @@ inter-character
 
 本节只是说明 
 
-W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS为基于XML的发音词典定义语义和语法，以用于自动语音识别和[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts Text-to-Speech](TTS)引擎。
+W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS为基于XML的发音词典定义语义和语法，以用于自动语音识别和[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts)(TTS)引擎。
 
 下面的各节为放在EPUB出版物里的PLS文件定义合规指标，也为如何把PLS文件和XHTML内容文件进行关联定义了规则。 
 
