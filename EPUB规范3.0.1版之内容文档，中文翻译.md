@@ -273,61 +273,42 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 
 例子：  
 
-''下面的例子说明epub:type属性用于变化出footnote和note reference的语义。引用的属性都定义在默认词汇表[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab (default vocabulary)]。''   
+''下面的例子说明epub:type属性用于变化出footnote和note reference的语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)。''   
 
-```  
-<html … xmlns:epub="http://www.idpf.org/2007/ops">
-
+```<html … xmlns:epub="http://www.idpf.org/2007/ops">
     …
-
     <p> … <a epub:type="noteref" href="#n1">1</a> … </p>    
-
     …
-
     <aside epub:type="footnote" id="n1">
-
         …    
-
     </aside>
-
     …
-
-</html>    
+</html>  
+   
 ```  
 
-''下面的例子说明epub:type属性用于往HTML5的定义清单上变化出glossary语义。引用的属性都定义在默认词汇表[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab (default vocabulary)]。'' 
+''下面的例子说明epub:type属性用于往HTML5的定义清单上变化出glossary语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)。'' 
 ```
-
-<html … xmlns:epub="http://www.idpf.org/2007/ops">
-
+<html … xmlns:epub="http://www.idpf.org/2007/ops"
     …
-
     <dl epub:type="glossary">
-
         …    
-
     </dl>        
-
     …
-
 </html>    
 ```   
 
-''下面的例子说明epub:type属性用于变化出出版物源pagebreak语义。引用的属性都定义在默认词汇表[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab (default vocabulary)](注：[http://idpf.org/epub/30/spec/epub30-publications.html#sec-opf-dcsource dc:source]元素提供识别出版物的手段，分页信息用在其上)。'' 
+''下面的例子说明epub:type属性用于变化出出版物源pagebreak语义。引用的属性都定义在默认词汇表[default vocabulary](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab)(注：[dc:source](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素提供识别出版物的手段，分页信息用在其上)。''   
 
 ```  
 <html … xmlns:epub="http://www.idpf.org/2007/ops">
-
    …
-
   <p> … <span epub:type="pagebreak" title="234"/> … </p>    
-
    … 
-
 </html>   
 ```
 
-#####Processing Requirements 处理要求##### 
+#####Processing Requirements 处理要求   
 
 阅读系统应该如下处理epub：type属性：
 
