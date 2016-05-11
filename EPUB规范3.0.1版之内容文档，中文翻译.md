@@ -540,8 +540,7 @@ EPUB阅读系统必须支持switch元素。
 
 本规范对switch元素不要求具体的渲染途径。阅读系统可以选择，例如，应用CSS样式表来渲染每个switch，也可以使用其它合适的途径。对每个switch，所有的阅读系统必须只表达一个case元素或default元素的内容。   
 
-对switch元素的处理，要仿佛它只有一个子元素没有HTML5的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性组(即，应该把为hidden属性规定的全部处理规则和要求同样地应用到不被渲染的内容)。意思复杂，原文如下：  
-The switch element must be processed as though all of its children but one have the HTML5 hidden attribute set (i.e., all the same processing rules and requirements outlined for that attribute should be applied to the content not to be rendered). [换个译法：处理switch元素必须假设它的所有子元素全部都有hidden属性组，唯有一个子元素是例外（也就是说，为那个元素制定的所有处理规则以及要求，都应该应用到不在渲染之列的内容）]。
+处理switch元素必须假设它的所有子元素全部都有HTML5的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性组，唯有一个子元素是例外（也就是说，为那个元素制定的所有处理规则以及要求，都应该应用到不在渲染之列的内容。或译：也就是说，应该把为hidden属性规定的全部处理规则和要求，同样地应用到不被渲染的内容。原文如下：The switch element must be processed as though all of its children but one have the HTML5 hidden attribute set(i.e., all the same processing rules and requirements outlined for that attribute should be applied to the content not to be rendered.)）。  
    注  
    由于可以渲染的内容取决于用户阅读系统的能力，只能够保证到switch元素的链接。不建议进到switch元素内部的深引用。  
 
