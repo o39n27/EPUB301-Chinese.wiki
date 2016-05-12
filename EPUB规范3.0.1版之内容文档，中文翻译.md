@@ -752,22 +752,21 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 
 在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refUnicode5 Unicode里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-fonts 嵌入字体]含有适合于那个编码点的字型。
 
-####''Discouraged Constructs 不鼓励的构造''####
+####''Discouraged Constructs 不鼓励的构造''   
 
+rp元素  
+› 
+在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5的[http://www.w3.org/TR/html5/Overview.html#the-rp-element rp]元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
+     由于EPUB3阅读系统考虑了旁注，并能提供备选，所以不鼓励在内容文件里使用rp元素。  
 
-rp元素
+embed元素  
+› 
+由于[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-embed-element embed]元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。  
 
-    › 在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5的[http://www.w3.org/TR/html5/Overview.html#the-rp-element rp]元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
-     由于EPUB3阅读系统考虑了旁注，并能提供备选，所以不鼓励在内容文件里使用rp元素。
+##EPUB Navigation Documents EPUB导航文件  
 
-embed元素
-    
-    › 由于[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-embed-element embed]元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。
-
-##EPUB Navigation Documents EPUB导航文件##
-
-###Introduction 介绍### 
-本节只是说明 
+###Introduction 介绍   
+本节只是说明   
 
 EPUB导航文件是EPUB出版物的必须组件。为作者提供了手段，可以在出版物里包括一个人机可读的全局导航层。这样就为用户保障了更好的使用和访问性能。 
 
@@ -1043,11 +1042,11 @@ http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:title元�
 
 spine-level  
 
-    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。   
+[HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。   
 
 container-constrained
 
-    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用[HTML5]的object、iframe或embed元素之一嵌入在父内容文件里。  
+[HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用[HTML5]的object、iframe或embed元素之一嵌入在父内容文件里。  
 
 上面定义的两个上下文，无论JavaScript代码是直接嵌入在script元素，还是通过src属性引用，对文本的执行都是一样的。  
  
@@ -1118,7 +1117,7 @@ container-constrained
 
 从这些例子里，可见：  
 
-    scripted01.xhtml文件里head的script元素的代码是一个spine-level脚本，因为文件引用自spine;  
+scripted01.xhtml文件里head的script元素的代码是一个spine-level脚本，因为文件引用自spine;  
 
     scripted02.xhtml文件里head的script元素的代码是一个container-constrained脚本，因为它出现的HTML文件是通过iframe元素包含在scripted01.xhtml里面的。  
 
@@ -1150,10 +1149,10 @@ Fallbacks 备选
 EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必须满足下面的指标：  
 
     › 它必须支持容器限制脚本（container-constrained），也可以支持spine-level脚本。
-    › 它可能把脚本化内容文件根据HTML5渲染成互动、脚本化的用户代理。 
+    › 它feature可能把脚本化内容文件根据HTML5渲染成互动、脚本化的用户代理。 
 › 
 它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸  
-      (注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制(请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#feature-dom-manipulation dom-manipulation feature]))。  
+      (注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制(请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#feature-dom-manipulation dom-manipulation]))。  
 › 
 它可以在执行过程中对提供的脚本施加其它限制（如限制网络）。  
 › 
@@ -1206,7 +1205,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 作者往出版物里添加脚本功能的时候，应考虑到各种可能的阅读系统实现（例如，不是所有的设备都有物理键盘，在许多情况下只为文本输入元素才激活软键盘）。因此，不推荐单靠键盘事件的做法；应始终为触发希望的行动提供替代方法。  
 
-#EPUB Style Sheets EPUB样式表
+#EPUB Style Sheets EPUB样式表  
 
 本节定义CSS，以用于XHTML内容文件的样式。符合本节的一个CSS样式表实例，是核心媒体类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-core-media-type Core Media Type]），在本规范以及[相关规范（sibling specifications）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs))中叫做EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）。  
 
@@ -1220,7 +1219,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 ##Content Conformance 内容合规   
 
 合规的EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）必须满足下面所有的指标：  
-    › 它必须遵循EPUB 3 CSS规则([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile])给出的全部内容限制。
+    › 它必须遵循EPUB 3 CSS规则([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile])给出的全部内容限制。  
 › 
 它可以包含EPUB 3 CSS Profile没有明确指定的构造，但创作出来后的渲染保真度不取决于这些另外的构造。   
 ›  
@@ -1231,8 +1230,8 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 ##Reading System Conformance 阅读系统合规  
 
-    › 有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile]）另外有规定。 
-    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的定义处理所有不受支持的构造。
+    › 有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile]）另外有规定。  
+    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的定义处理所有不受支持的构造。  
 
    注
    就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。  
