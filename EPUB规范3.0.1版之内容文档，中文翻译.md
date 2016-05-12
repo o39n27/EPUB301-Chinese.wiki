@@ -1,4 +1,4 @@
-›› 	 	 [原文](http://www.idpf.org/epub/301/spec/epub-contentdocs.html)  ››
+›› 	 	 [原文](http://www.idpf.org/epub/301/spec/epub-contentdocs.html)  ››、››  [旧版本]( http://www.idpf.org/epub/30/spec/epub30-contentdocs.html)  ››  
 #综述  
 ##Purpose and Scope 目的与范围   
 本节是说明性信息  
@@ -316,7 +316,7 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
     › 它可以把专门的行为与非默认词汇里面定义的术语相关联。 
     › 它必须忽略不认识的术语。
 
-当某个给定epub:type值所关联的阅读系统行为与携带元素的行为相冲突的时候，优先权给与元素的行为。
+当某个给定epub:type值所关联的阅读系统行为与携带元素的行为相冲突的时候，优先权给与元素的行为。  
 
 ####Semantic Enrichment，语义增添  
 #####Introduction，引言   
@@ -328,7 +328,7 @@ prefix属性的定义没有变化，但是，当用在内容文件里面的时�
 	 它必须许可[Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)各属性的使用，定义见该规范；  
 	 它必须允许使用[HTML+RDFa11](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTMLRDFa)所规定的各[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)属性。  
 
-#####Processing Requirements， 处理要求   
+#####Processing Requirements，处理要求   
 阅读系统可以处理[Microdata]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMicrodata)和[RDFa11]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRDFa)规定的各个属性。不过，这样的支持非必须。
 
 
@@ -551,8 +551,7 @@ EPUB阅读系统必须支持switch元素。
 trigger元素能够生成由标记定义的用户界面，用于控制多媒体对象，例如在脚本化或非脚本上下文里面的声频、音频播放。  
 
 属性名称  
-  trigger
-
+  Trigger  
 
 命名空间  
   http://www.idpf.org/2007/ops  
@@ -635,36 +634,44 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 
 ####''Alternate Style Tags''  
 
-根据[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refAlternateStyleTags AltStyleTags]，link元素的class属性可以取下面的任意值：horizontal、vertical、day和night。这些值继承那个规范定义的语义，用于对它们的使用。  
+根据[AltStyleTags](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refAlternateStyleTags)，link元素的class属性可以取下面的任意值：horizontal、vertical、day和night。这些值继承那个规范定义的语义，用于对它们的使用。  
 
-阅读系统应适当选择和利用这些标签样式集，视其为有效、且按照那个规范描述的（执行）。
+阅读系统应适当选择和利用这些标签样式集，视其为有效、且按照那个规范描述的（执行）。  
 
-###HTML5 Deviations and Constraints HTML5 差异和约束###
+####Custom Attributes，定制属性  
+阅读系统可以引入本规范未曾定义的功能，以增强对EPUB出版物的渲染。为了实现这个尝试，开发人员可以自定义属性给XHTML内容文件使用。  
+定制属性可以加给XHTML内容文件的任意元素，前提是这样的属性来自外部命名空间，它被定义为一个命名空间（[XMLNS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)）但不可映射到下面的URI：http://www.w3.org/1999/xhtml、http://www.idpf.org/2007/ops。  
+定制属性，以及相关的行为，不得破坏EPUB出版物的完整性。不论在什么样的阅读系统上渲染，内容都必须对用户保持可消费、没有信息丢失或者是明显的恶化。  
+	 注  
+	 为了保证定制属性在各个阅读系统间的交互可操作性，墙裂建议开发人员把实施的扩展建档在：http://www.idpf.org/epub/extensions/attributes。  
 
-本节定义EPUB3 XHTML内容文件对[HTML5]基本文件模型的差异和约束。
- 
+####aria-describedatAttributes，aria-describedat属性  
 
-####Embedded MathML 嵌入的MathML####
-#####Introduction 介绍#####
+###HTML5 Deviations and Constraints HTML5 差异和约束  
 
-本节只是说明 
+本节定义EPUB3 XHTML内容文件对[HTML5]基本文件模型的差异和约束。  
+
+####Embedded MathML 嵌入的MathML  
+#####Introduction 介绍  
+
+本节只是说明   
 
 XHTML内容文件支持嵌入的http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML，但是把它的用法局限于整个MathML标记语言的一个有限子集。
 
 该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML HTML5用户代理的兼容性。
 
-    注
+    注  
     manifest的item元素的mathml属性，表明XHTML内容文件含有嵌入的MathML。
 
-#####Content Conformance 内容合规#####
+#####Content Conformance 内容合规   
 
 XHTML内容文件里面出现的任何MathML标记都必须符合MathML规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML里的约束。外加下面的限制： 
  
-'''Presentation MathML'''
+'''Presentation MathML'''  
 
-    › m:math必须只含有[http://www.w3.org/TR/MathML/chapter3.html Presentation MathML]，下面定义的m:annotation-xml元素除外。
+    › m:math必须只含有[http://www.w3.org/TR/MathML/chapter3.html Presentation MathML]，下面定义的m:annotation-xml元素除外。  
 
-[http://www.w3.org/TR/MathML/chapter4.html Content MathML]
+[http://www.w3.org/TR/MathML/chapter4.html Content MathML]  
 
     › Content MathML可以包含在XHTML内容文件的MathML标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。
 
@@ -915,7 +922,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 
 本规范对这样的额外nav元素不加以任何限制：可以用它们为任何信息域表达导航语义，它们也可以包含链接目标，不管这些目标链接的语义是否有差异。
 
-####The hidden attribute hidden属性#### 
+####The hidden attribute hidden属性    
 
 在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-pagelist list of page breaks]），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。
 
@@ -1490,45 +1497,42 @@ epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件
 该对象暴露有关本阅读系统的一些属性，如名称、版本，也提供了hasFeature方法，调用hasFeature可以确定它支持的特性。 
 
 
-''例子：显示当前阅读系统名称的JavaScript函数：''
- alert("Reading System name: " + navigator.epubReadingSystem.name);
+''例子：显示当前阅读系统名称的JavaScript函数：''  
+ alert("Reading System name: " + navigator.epubReadingSystem.name);  
 
-##Properties 属性##
+##Properties，属性  
 
-必须提供下面的属性，可用来提取关于阅读系统的信息。
+必须提供下面的属性，可用来提取关于阅读系统的信息。  
 
-要求的epubReadingSystem属性
+要求的epubReadingSystem属性  
 
  Name 	     ：Description
  name 	     ：返回代表阅读系统名称的字符串值(如：AnReader，iBooks， Kindle)。
  version      ：返回代表阅读系统版本的字符串值(如：1.0, 2.1.1)。 
  layoutStyle  ：返回代表阅读系统内容布局风格的字符串值； 
-              ：阅读系统通常返回paginated或scrolling其中一个值，但也可能为它支持的所有其它标记格式定义值。
+              ：阅读系统通常返回paginated或scrolling其中一个值，但也可能为它支持的所有其它标记格式定义值。  
 
-##Methods 方法##
+##Methods，方法  
 
-###hasFeature###
+###hasFeature  
 
-####Syntax 语法####
+####Syntax，语法  
 
-hasFeature(feature[, version])
+hasFeature(feature[, version])  
 
-####Description 说明####
+####Description，说明  
 
+对于识别的功能性，hasFeature方法返回一个boolean值，表明是否有支持的版本。  
 
-对于识别的功能性，hasFeature方法返回一个boolean值，表明是否有支持的版本。
+如果含有可选的version参数，返回值表明仅仅支持指定的版本。   
 
-
-如果含有可选的version参数，返回值表明仅仅支持指定的版本。 
-
-
-''例子，显示当前阅读系统是否支持脚本对DOM进行操作的JavaScript函数。''
+''例子，显示当前阅读系统是否支持脚本对DOM进行操作的JavaScript函数。'  '
 
  var feature = "dom-manipulation";
  var conformTest = navigator.epubReadingSystem.hasFeature(feature);
- alert("Feature " + feature + " supported?: " + conformTest);
+ alert("Feature " + feature + " supported?: " + conformTest); 
 
-####Features 功能####
+####Features 功能  
   
 下表详细列明支持脚本([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-context spine-level]或[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-context container-constrained])的所有阅读系统必须识别的功能。阅读系统可能支持这些功能的某些或全部(更多信息请参看：[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs))：
 
