@@ -640,13 +640,13 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 
 ####Custom Attributes，定制属性  
 阅读系统可以引入本规范未曾定义的功能，以增强对EPUB出版物的渲染。为了实现这个尝试，开发人员可以自定义属性给XHTML内容文件使用。  
-定制属性可以加给XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的任意元素，前提是这样的属性来自外部命名空间，它被定义为一个命名空间（[XMLNS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)）但不可映射到下面的URI：http://www.w3.org/1999/xhtml、http://www.idpf.org/2007/ops。  
+定制属性可以加给XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的任意元素，前提是这样的属性来自外部命名空间，它被定义为一个命名空间（[XMLNS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)）但不可映射到下面的URI：http://www.w3.org/1999/xhtml，或者http://www.idpf.org/2007/ops。  
 定制属性，以及相关的行为，不得破坏EPUB出版物的完整性。不论在什么样的阅读系统上渲染，内容都必须对用户保持可消费、没有信息丢失或者是明显的恶化。  
 	 注  
 	 为了保证定制属性在各个阅读系统间的交互可操作性，墙裂建议开发人员把实施的扩展建档在：http://www.idpf.org/epub/extensions/attributes。  
 
 ####aria-describedat Attributes，aria-describedat属性  
-	 小心 
+	 小心   
 	 aria-describedat属性已经从ARIA1.1里除去了。其在EPUB里的使用已被废止。更多信息请见[errata]( http://www.idpf.org/epub/301/spec/epub-contentdocs-errata/index.html)。  
 
 来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见）。
@@ -775,59 +775,62 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 
 本改编的导航功能通过对[HTML5]nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的[HTML5]文件。
 
-为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。
+为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。  
 
    注
-   EPUB导航文件在包文件的manifest里由[http://idpf.org/epub/30/spec/epub30-publications.html#nav nav]Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性指定。 
+   EPUB导航文件在包文件的manifest里由[http://idpf.org/epub/30/spec/epub30-publications.html#nav nav]Publications301]([http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPublications3 Publications30])]属性指定。   
 
    注
    EPUB导航文件取代定义在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOPF2 OPF2里的NCX文件。 
-   在[http://idpf.org/epub/30/spec/epub30-publications.html#ncx-superseded NCX Superseded][Publications30]里有EPUB3出版物怎么样包括NCX文件来向上兼容EPUB2阅读系统。
+   在[http://idpf.org/epub/30/spec/epub30-publications.html#ncx-superseded NCX Superseded][Publications30]里有EPUB3出版物怎么样包括NCX文件来向上兼容EPUB2阅读系统。   
 
-###Content Conformance 内容合规### 
+###Content Conformance 内容合规    
 
-一个合规的EPUB导航文件，必须符合以下所有指标：
+一个合规的EPUB导航文件，必须符合以下所有指标：  
 
-文件属性
-    
-    › 它必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-conf-content XHTML Content Documents — Content Conformance]所有关于XHTML内容文件的合规约束。
+文件属性  
+› 
+它必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-conf-content XHTML Content Documents — Content Conformance]所有关于XHTML内容文件的合规约束。  
 
-    › 它必须对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-nav-schema EPUB Nav Document Schema]里面定义的EPUB导航文档构造有效，也满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def EPUB Nav Document Definition]专门为EPUB导航文件规定的所有内容合规约束。
+› 
+它必须对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-nav-schema EPUB Nav Document Schema]里面定义的EPUB导航文档构造有效，也满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def EPUB Nav Document Definition]专门为EPUB导航文件规定的所有内容合规约束。  
+› 
+作为合规的XHTML内容文件，它可以放在出版物的spine里，但也可独立于spine加以提供。   
 
-    › 作为合规的XHTML内容文件，它可以放在出版物的spine里，但也可独立于spine加以提供。
+###Reading System Conformance 阅读系统合规  
 
-###Reading System Conformance 阅读系统合规###
+合规的EPUB阅读系统必须符合下面所有处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-nav EPUB Navigation Document]的指标：  
+› 
+遇到用户请求，阅读系统必须提供到EPUB导航文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types nav]元素里的链接和链接标签的通道，允许用户激活所提供的链接。   
+      当链接被激活时，阅读系统必须把应用程序的当前阅读位置重新定位到该链接确定的目标。   
+› 
+不论出版物里的导航文件是否是spine的一部分，阅读系统必须遵守上述规定。   
 
+###EPUB Navigation Document Definition EPUB导航文件定义   
 
-合规的EPUB阅读系统必须符合下面所有处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-nav EPUB Navigation Document]的指标：
- 
-    › 遇到用户请求，阅读系统必须提供到EPUB导航文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types nav]元素里的链接和链接标签的通道，允许用户激活所提供的链接。
-      当链接被激活时，阅读系统必须把应用程序的当前阅读位置重新定位到该链接确定的目标。
+####''The nav Element: Restrictions nav元素：限制''  
 
-    › 不论出版物里的导航文件是否是spine的一部分，阅读系统必须遵守上述规定。
-
-###EPUB Navigation Document Definition EPUB导航文件定义###
-
-####''The nav Element: Restrictions nav元素：限制''####
- 
-
-本规范对nav元素的内容模式及其在EPUB导航文档里的子元素做如下限制：
-
-    › 每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是HTML5的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。
-    › 可选标题后面必须就跟单个[http://www.w3.org/TR/html5/Overview.html#the-ol-element ol]有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。
-    › 有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。
-     链接所指向的内容文档里面的目标由a元素描述。span元素起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。
+本规范对nav元素的内容模式及其在EPUB导航文档里的子元素做如下限制：  
+› 
+每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是HTML5的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。  
+› 
+可选标题后面必须就跟单个[http://www.w3.org/TR/html5/Overview.html#the-ol-element ol]有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。  
+› 
+有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。   
+     链接所指向的内容文档里面的目标由a元素描述。span元素起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。  
     › 每个列表项的a元素或span子元素可以包含任意有效的HTML5 [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
-    › 如果a元素包含不提供内在替代文本的HTML5 [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。 
-    › 在a元素的href属性里提供的相对IRI引用，必须落实到EPUB内容文件或其中的片段。
-    › 可以选择给a元素附加一个ol有序列表，表达该标题下面的附属内容层（例如，一节的所有小标题）。span元素必须后接ol有序列表：它不能用在“leaf（叶瓣？）”li元素里。
-      不论是否a或span元素取代它，此子表单必须服从本节为构造主导航清单关于内容方面所定义的全部要求，以此类推（按照这种方式表达的更多出版物层次）。
-    › ol元素代表一个有序列表。在本规范的情况下，列表项的默认显示样式必须同等于CSS list-style：none（不支持CSS的阅读系统不得显示列表项的编号）。
-      作者们可以用CSS指定替代的列表项样式，但这些显然会被不支持层叠样式表（CSS）的阅读系统忽略。
+› 
+如果a元素包含不提供内在替代文本的HTML5 [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。   
+› 
+在a元素的href属性里提供的相对IRI引用，必须落实到EPUB内容文件或其中的片段。  
+› 
+可以选择给a元素附加一个ol有序列表，表达该标题下面的附属内容层（例如，一节的所有小标题）。span元素必须后接ol有序列表：它不能用在“leaf（叶瓣？）”li元素里。  
+      不论是否a或span元素取代它，此子表单必须服从本节为构造主导航清单关于内容方面所定义的全部要求，以此类推（按照这种方式表达的更多出版物层次）。   
+› 
+ol元素代表一个有序列表。在本规范的情况下，列表项的默认显示样式必须同等于CSS list-style：none（不支持CSS的阅读系统不得显示列表项的编号）。  
+      作者们可以用CSS指定替代的列表项样式，但这些显然会被不支持层叠样式表（CSS）的阅读系统忽略。  
 
-
-''下面的例子说明一个部分目录表（lot，"list of tables")nav元素，把span元素用作无链接标题来分组出小清单。''
-
+''下面的例子说明一个部分目录表（lot，"list of tables")nav元素，把span元素用作无链接标题来分组出小清单。''  
 ```
 <nav epub:type="lot">
     <h2>List of tables, broken down into individual groups, one per major section of the publication content</h2>
@@ -860,49 +863,49 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 </nav>
 ```
 
-####''The nav Element: Types nav元素：types''####
+####''The nav Element: Types nav元素：types''  
 
-EPUB导航文件里面定义的nav元素由它们的epub:type属性值进行语义上的区分。默认情况下，epub:type属性的各值取自EPUB3结构化语义词汇http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab StructureVocab，但也允许取自其它词汇。更多信息请看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-content-type-attribute epub:type]属性。
+EPUB导航文件里面定义的nav元素由它们的epub:type属性值进行语义上的区分。默认情况下，epub:type属性的各值取自EPUB3结构化语义词汇http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab StructureVocab，但也允许取自其它词汇。更多信息请看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-content-type-attribute epub:type]属性。  
 
-#####''The toc nav Element''#####
+#####''The toc nav Element''   
 
-toc nav元素定义EPUB出版物的主导航。它在概念上对应于印刷品的目录(即，它提供到出版物章节的导航）。
+toc nav元素定义EPUB出版物的主导航。它在概念上对应于印刷品的目录(即，它提供到出版物章节的导航）。  
 
-出于可用性和辅助访问的原因，作者们应该提供一个全面的目录：toc nav不应该排除有些引用，这些引用完全基于它们在文件层次的嵌套深度（或：toc nav不应该仅基于它们在文件层次的嵌套深度就排除这些引用？原文:the toc nav should not exclude references based solely on their nesting depth within the document hierarchy...），就像是印刷品经常做的（尤其是简化目录的情形）。
+出于可用性和辅助访问的原因，作者们应该提供一个全面的目录：toc nav不应该排除有些引用，这些引用完全基于它们在文件层次的嵌套深度（或：toc nav不应该仅基于它们在文件层次的嵌套深度就排除这些引用？原文:the toc nav should not exclude references based solely on their nesting depth within the document hierarchy...），就像是印刷品经常做的（尤其是简化目录的情形）。  
 
-对于只从spine引用XHTML内容文件的出版物，toc nav通常对那些文件的[http://www.w3.org/TR/html5/Overview.html#headings-and-sections HTML5提纲]汇总作出反应（对出版物基本提纲没有贡献的子目录，都不包括）。
+对于只从spine引用XHTML内容文件的出版物，toc nav通常对那些文件的[http://www.w3.org/TR/html5/Overview.html#headings-and-sections HTML5提纲]汇总作出反应（对出版物基本提纲没有贡献的子目录，都不包括）。  
 
-toc nav元素里面li元素的顺序必须与每个目标EPUB内容文档[http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-nav-a-href (targeted EPUB Content Document)]的目标元素的顺序相符，还必须按照出版物spine里面的内容文件顺序。
+toc nav元素里面li元素的顺序必须与每个目标EPUB内容文档[http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-nav-a-href (targeted EPUB Content Document)]的目标元素的顺序相符，还必须按照出版物spine里面的内容文件顺序。  
 
-toc nav元素必须在EPUB导航文档正好出现一次。
+toc nav元素必须在EPUB导航文档正好出现一次。  
  
    注
-   toc nav元素对应于被取代的NCX[OPF2]的navMap元素。
+   toc nav元素对应于被取代的NCX[OPF2]的navMap元素。  
 
-#####''The page-list nav Element''#####
+#####''The page-list nav Element''   
 
 page-list nav元素是分页信息容器。它提供到出版物内容里面的位置，对应于渲染源里面的页面边界位置，渲染源是本EPUB出版物所代表的。  
 EPUB导航文件里page-list nav元素是可选的，而且不得超过一个。
 
 page-list nav结构里面所含的li元素顺序应该与每个EPUB目标内容文件的实际页面顺序相匹配，并且按照出版物spine里面的内容文件顺序。 
 
-page-list nav元素只包含一个单独的ol子元素(即，它应该是平清单，而不是导航项目的嵌套结构）。
+page-list nav元素只包含一个单独的ol子元素(即，它应该是平清单，而不是导航项目的嵌套结构）。  
 
    注
-   page-list nav元素对应于被取代了的NCX的pageList元素。
+   page-list nav元素对应于被取代了的NCX的pageList元素。  
 
    注
-   dc:source元素提供手段，指定所给分页信息要加载到的出版物源。
+   dc:source元素提供手段，指定所给分页信息要加载到的出版物源。   
 
 #####''The landmarks nav Element''#####
  
-landmarks nav元素标识出版物的基本结构件，以便阅读系统为用户提供高效的访问。
+landmarks nav元素标识出版物的基本结构件，以便阅读系统为用户提供高效的访问。  
 
-landmarks nav元素里面的每个链接目标的结构语义，由a元素各子元素的epub:type属性值来确定。epub:type属性是landmarks nav元素的a元素各子元素所必须的。
+landmarks nav元素里面的每个链接目标的结构语义，由a元素各子元素的epub:type属性值来确定。epub:type属性是landmarks nav元素的a元素各子元素所必须的。  
 
-landmarks nav元素从EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）扩展出推荐的HTML上下文术语，引入a元素。 
+landmarks nav元素从EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）扩展出推荐的HTML上下文术语，引入a元素。  
 
-''以下示例显示了一个landmarks nav，其结构语义引自EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）。'' 
+''以下示例显示了一个landmarks nav，其结构语义引自EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）。''   
 ```
 <nav epub:type="landmarks">
     <h2>Guide</h2>
@@ -914,23 +917,22 @@ landmarks nav元素从EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/
 </nav>
 ```
 
-landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超过一次。
+landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超过一次。  
 
    注
-   元素对应于被废弃的OPF guide元素。更多信息请看[http://idpf.org/epub/30/spec/epub30-publications.html#sec-guide-elem guide]。
+   元素对应于被废弃的OPF guide元素。更多信息请看[http://idpf.org/epub/30/spec/epub30-publications.html#sec-guide-elem guide]。  
 
-#####''Other nav Elements''#####
+#####''Other nav Elements''   
 
-除了上面定义的toc、page-list和landmarks nav元素，EPUB导航文件还可以选择一个或多个nav元素。这样添加的nav元素应该有一个epub:type属性提供机器可读的语义，而且有一个供人阅读的标题作为一级子元素。
+除了上面定义的toc、page-list和landmarks nav元素，EPUB导航文件还可以选择一个或多个nav元素。这样添加的nav元素应该有一个epub:type属性提供机器可读的语义，而且有一个供人阅读的标题作为一级子元素。  
 
-本规范对这样的额外nav元素不加以任何限制：可以用它们为任何信息域表达导航语义，它们也可以包含链接目标，不管这些目标链接的语义是否有差异。
+本规范对这样的额外nav元素不加以任何限制：可以用它们为任何信息域表达导航语义，它们也可以包含链接目标，不管这些目标链接的语义是否有差异。  
 
 ####The hidden attribute hidden属性    
 
-在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-pagelist list of page breaks]），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。
+在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-pagelist list of page breaks]），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。  
 
-虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。
-
+虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。  
 
 ''下面的例子显示一个部分的page-list nav元素。hidden属性在根目录的出现表示整个清单都被排除在内容流的渲染之外。''  
 ```
@@ -943,7 +945,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 </nav>
 ```
 
-''下面的例子显示一个部分的toc nav元素，这里的hidden属性被用来限制内容流的渲染限于两个顶级层次。'' 
+''下面的例子显示一个部分的toc nav元素，这里的hidden属性被用来限制内容流的渲染限于两个顶级层次。''   
 ```
 <nav epub:type="toc" id="toc">
   <h1>Table of contents</h1>
@@ -974,81 +976,86 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 </nav>
 ```
 
-##SVG Content Documents SVG内容文件##
+##SVG Content Documents SVG内容文件  
 
-###Introduction 介绍###
+###Introduction 介绍  
  
-本节是说明信息 
+本节是说明信息  
 
 可伸缩矢量图（Scalable Vector Graphics，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG])1.1规范(第二版)定义格式，用于表达终稿（final-form）矢量图和文本。  
 
-虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。 
+虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。  
 
 本节为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
 
    注
-   本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg Embedded SVG]。
+   本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg Embedded SVG]。  
 
-###Content Conformance 内容合规###
+###Content Conformance 内容合规  
 
-SVG内容文件必须满足下列所有指标： 
+SVG内容文件必须满足下列所有指标：   
 
-文件属性（Document Properties）
-
-    › 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)对XML文件定义的合规约束。 
+文件属性（Document Properties）  
+› 
+必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)对XML文件定义的合规约束。 
     › 必须是按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-svg-schema SVG Content Document schema]定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-restrictions Restrictions on SVG 1.1]里规定的全部内容合规约束。
-    › 应该遵守[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVGAccess SVG Access]的辅助功能准则。
+    › 应该遵守[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVGAccess SVG Access]的辅助功能准则。  
 
-文件属性（File Properties）
-
-    › SVG内容文件名应该使用.svg扩展名。
+文件属性（File Properties）  
+› 
+SVG内容文件名应该使用.svg扩展名。  
 
    注
-   从SVG内容文件里引用的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)([Publications30])里面规定的出版物资源约束。
+   从SVG内容文件里引用的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)([Publications30])里面规定的出版物资源约束。  
 
-###Restrictions on SVG 1.1 对SVG 1.1的限制###
+###Restrictions on SVG 1.1 对SVG 1.1的限制   
  
-对SVG内容文件的内容模式和嵌在XHTML内容文件里面的SVG，本规范做如下限制：
-    › 不得出现http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的动画元素和动画属性。
-    › http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:foreignObject元素只能够包含有效的XHTML内容文件流式内容，它如果有的requiredExtensions属性，必须设置为http://www.idpf.org/2007/ops。
-    › http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。
+对SVG内容文件的内容模式和嵌在XHTML内容文件里面的SVG，本规范做如下限制：  
+› 
+不得出现http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的动画元素和动画属性。  
+› 
+http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:foreignObject元素只能够包含有效的XHTML内容文件流式内容，它如果有的requiredExtensions属性，必须设置为http://www.idpf.org/2007/ops。  
+› 
+http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。  
 
-###Reading System Conformance 阅读系统合规###
+###Reading System Conformance 阅读系统合规   
 
-处理SVG内容文件和嵌在XHTML里的SVG的时候，合规的EPUB阅读系统必须满足以下所有条件： 
+处理SVG内容文件和嵌在XHTML里的SVG的时候，合规的EPUB阅读系统必须满足以下所有条件：   
 
-    › 它必须支持SVG语言特性,响应特性字符串 http://www.w3.org/TR/SVG11/feature#SVG-dynamic ，除了 http://www.w3.org/TR/SVG11/feature#Animation 和
-     http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG。
-    › 它必须满足[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)规定的阅读系统合规条件。
-    › 如果有一个SVG视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-svg Viewport]），它必须支持按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG第六节定义的方式，使用CSS对SVG做视觉渲染，
-      也应该支持那个规范附录N([http://www.w3.org/TR/SVG11/propidx.html Appendix N])里面的所有规定。有嵌入SVG的情况下，它还必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg-css Embedded SVG and CSS]里面规定的约束。 
-    › 它应该支持用户对SVG元素里文本的选择和搜索。 
-    › 出现在svg:switch和svg:foreignObject元素上的 requiredExtensions属性，取值为 http://www.idpf.org/2007/ops 的时候，阅读系统必须视为出现了XHTML内容文件片段。
-    › 它必须把包文件manifest里item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#svg svg]属性看作权威定义，判断XHTML内容文件是否内嵌有SVG。
+› 
+它必须支持SVG语言特性,响应特性字符串 http://www.w3.org/TR/SVG11/feature#SVG-dynamic ，除了 http://www.w3.org/TR/SVG11/feature#Animation 和
+     http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG。  
+› 
+它必须满足[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)规定的阅读系统合规条件。  
+› 
+如果有一个SVG视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-svg Viewport]），它必须支持按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG第六节定义的方式，使用CSS对SVG做视觉渲染，   
+      也应该支持那个规范附录N([http://www.w3.org/TR/SVG11/propidx.html Appendix N])里面的所有规定。有嵌入SVG的情况下，它还必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg-css Embedded SVG and CSS]里面规定的约束。   
+    › 它应该支持用户对SVG元素里文本的选择和搜索。   
+    › 出现在svg:switch和svg:foreignObject元素上的 requiredExtensions属性，取值为 http://www.idpf.org/2007/ops 的时候，阅读系统必须视为出现了XHTML内容文件片段。  
+    › 它必须把包文件manifest里item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#svg svg]属性看作权威定义，判断XHTML内容文件是否内嵌有SVG。  
 
-##Scripted Content Documents 脚本化内容文件##
+##Scripted Content Documents 脚本化内容文件  
 
-利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。 
-###Scripting Contexts 脚本上下文### 
+利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。   
+###Scripting Contexts 脚本上下文   
 
-本规范定义了脚本可以出现的两种上下文：
+本规范定义了脚本可以出现的两种上下文：  
 
-spine-level
+spine-level  
 
-    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。 
+    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。   
 
 container-constrained
 
-    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用[HTML5]的object、iframe或embed元素之一嵌入在父内容文件里。
+    [HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用[HTML5]的object、iframe或embed元素之一嵌入在父内容文件里。  
 
 上面定义的两个上下文，无论JavaScript代码是直接嵌入在script元素，还是通过src属性引用，对文本的执行都是一样的。  
  
- 
-脚本放在哪个上下文决定了阅读系统可以加给它的权利和限制。关于必须遵循的一些具体要求，请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-content-reqs Content Conformance]和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Reading System Conformance]（不是所有阅读系统都可以提供相同的脚本功能）。
+脚本放在哪个上下文决定了阅读系统可以加给它的权利和限制。关于必须遵循的一些具体要求，请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-content-reqs Content Conformance]和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Reading System Conformance]（不是所有阅读系统都可以提供相同的脚本功能）。  
 
-例子
+例子  
 
-考虑下面的包文件例子： 
+考虑下面的包文件例子：   
 
 ```
 <package …>
@@ -1095,7 +1102,7 @@ container-constrained
 </html>
 ```
 
-以及下面的scripted02.xhtml文件：
+以及下面的scripted02.xhtml文件：  
 
 ```
 <html …>
@@ -1109,138 +1116,139 @@ container-constrained
 </html>
 ```
 
-从这些例子里，可见：
+从这些例子里，可见：  
 
-    scripted01.xhtml文件里head的script元素的代码是一个spine-level脚本，因为文件引用自spine;
+    scripted01.xhtml文件里head的script元素的代码是一个spine-level脚本，因为文件引用自spine;  
 
-    scripted02.xhtml文件里head的script元素的代码是一个container-constrained脚本，因为它出现的HTML文件是通过iframe元素包含在scripted01.xhtml里面的。
+    scripted02.xhtml文件里head的script元素的代码是一个container-constrained脚本，因为它出现的HTML文件是通过iframe元素包含在scripted01.xhtml里面的。  
 
-###Content Conformance 内容合规###
+###Content Conformance 内容合规   
 
+Container-constrained scripts 容器约束脚本  
+› 
+容器约束的脚本不得包含指令，修改父内容文件DOM或出版物里的其它内容。也不得包含对显示尺寸进行调节的指令。  
 
-Container-constrained scripts 容器约束脚本
+Spine-level scripts Spine-level脚本  
+› 
+含有spine-level脚本的EPUB内容文件必须利用渐进增强技术（progressive enhancement technique），为了用于本规范，对其作了如下的定义: 当文件被无脚本支持或
+      禁用脚本的阅读系统渲染的时候，顶级文件内容（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level top-level document content]）必须保持完整性，仍然能够为用户所用，且没有任何信息丢失或明显的恶化。  
 
-    › 容器约束的脚本不得包含指令，修改父内容文件DOM或出版物里的其它内容。也不得包含对显示尺寸进行调节的指令。
+Accessibility 辅助功能  
+› 
+有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，应该采用相关的辅助技术以确保内容能够被所有用户使用。（[WAI-ARIA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA)）[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refWCAG20 WCAG20]   
 
-Spine-level scripts Spine-level脚本
+Fallbacks 备选  
+› 
+含有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，可以为这些内容提供备选。或者通过使用内在备选机制(比如[HTML5]的object和canvas 元素)，  
+     或者在内在备选机制行不通的情况下，使用manifest级别（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow-manifest manifest-level]）的备选。   
 
-    › 含有spine-level脚本的EPUB内容文件必须利用渐进增强技术（progressive enhancement technique），为了用于本规范，对其作了如下的定义: 当文件被无脚本支持或
-      禁用脚本的阅读系统渲染的时候，顶级文件内容（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level top-level document content]）必须保持完整性，仍然能够为用户所用，且没有任何信息丢失或明显的恶化。
+  注  
+  manifest里item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#scripted scripted]属性表明EPUB内容文件是脚本化内容文件。  
 
-Accessibility 辅助功能
-
-    › 有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，应该采用相关的辅助技术以确保内容能够被所有用户使用。（[WAI-ARIA](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA)）[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refWCAG20 WCAG20] 
-
-Fallbacks 备选
-
-    › 含有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，可以为这些内容提供备选。或者通过使用内在备选机制(比如[HTML5]的object和canvas 元素)，
-     或者在内在备选机制行不通的情况下，使用manifest级别（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow-manifest manifest-level]）的备选。 
-
-  注
-  manifest里item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#scripted scripted]属性表明EPUB内容文件是脚本化内容文件。
-
-###Reading System Conformance 阅读系统合规###
-
+###Reading System Conformance 阅读系统合规   
 
 EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必须满足下面的指标：  
 
     › 它必须支持容器限制脚本（container-constrained），也可以支持spine-level脚本。
     › 它可能把脚本化内容文件根据HTML5渲染成互动、脚本化的用户代理。 
-    › 它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸
-      (注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制(请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#feature-dom-manipulation dom-manipulation feature]))。
-    › 它可以在执行过程中对提供的脚本施加其它限制（如限制网络）。
-    › 它必须实施epubReadingSystem对象，它根据[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-epubReadingSystem Appendix B, JavaScript epubReadingSystem Object]里的定义由JavaScript的navigator扩展而来。
-      在容器限制脚本上下文里，它也必须支持[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-ers-hasFeature-features Features]里定义的dom-manipulation和layout-change特性。
-    › 它必须把manifest里item元素的scripted属性视为EPUB内容文件是否应该包含脚本的权威定义。 
+› 
+它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸  
+      (注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制(请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#feature-dom-manipulation dom-manipulation feature]))。  
+› 
+它可以在执行过程中对提供的脚本施加其它限制（如限制网络）。  
+› 
+它必须实施epubReadingSystem对象，它根据[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-epubReadingSystem Appendix B, JavaScript epubReadingSystem Object]里的定义由JavaScript的navigator扩展而来。  
+      在容器限制脚本上下文里，它也必须支持[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-ers-hasFeature-features Features]里定义的dom-manipulation和layout-change特性。  
+› 
+它必须把manifest里item元素的scripted属性视为EPUB内容文件是否应该包含脚本的权威定义。   
 
-不支持脚本的阅读系统必须满足下面的指标：
+不支持脚本的阅读系统必须满足下面的指标：  
 
-    › 必须按照脚本化内容文件备选([http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-cd-scripted-flbk Fallbacks for Scripted Content Documents])的定义为脚本化内容提供备选。 
+    › 必须按照脚本化内容文件备选([http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-cd-scripted-flbk Fallbacks for Scripted Content Documents])的定义为脚本化内容提供备选。  
 
    注
-   阅读系统渲染脚本化内容文件的方式，可能禁用其它的EPUB能力，且/或提供一个不同的渲染和用户经历(如：通过禁止分页)。
-   选择容器约束模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-type-container-constrained container-constrained model]）来限制脚本的作者，要保证脚本和非脚本内容之间的用户经历的连贯性（比如连贯的分页行为）。
-   为了增加出版物的交互操作性、使用寿命和访问性，只要有可能，作者就应该使用声明手段。而且，只要有可能，就应该避免包含脚本。
+   阅读系统渲染脚本化内容文件的方式，可能禁用其它的EPUB能力，且/或提供一个不同的渲染和用户经历(如：通过禁止分页)。  
+   选择容器约束模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-type-container-constrained container-constrained model]）来限制脚本的作者，要保证脚本和非脚本内容之间的用户经历的连贯性（比如连贯的分页行为）。  
+   为了增加出版物的交互操作性、使用寿命和访问性，只要有可能，作者就应该使用声明手段。而且，只要有可能，就应该避免包含脚本。  
 
-###Security Considerations 安全考虑###
+###Security Considerations 安全考虑  
 
-本节只是说明
+本节只是说明  
 
-所有的EPUB作者和阅读系统开发人员都需要意识到，脚本内容一经阅读系统执行就会产生安全问题。由于阅读系统和浏览器采用的基本脚本模型是一样的，必须考虑在Web环境中遇到过的同样问题。
+所有的EPUB作者和阅读系统开发人员都需要意识到，脚本内容一经阅读系统执行就会产生安全问题。由于阅读系统和浏览器采用的基本脚本模型是一样的，必须考虑在Web环境中遇到过的同样问题。   
  
 每个阅读系统都应该确定具体文件中的脚本是否可以信任。建议把所有的脚本都视为不可信的（并且潜在是恶意的），并检查、防范一切攻击向量（vectors of attack）。特别是，应考虑以下因素：
 *    对运行环境的攻击（如，从用户硬盘偷窃文件）；  
-*    对阅读系统自身的攻击（如，偷窃用户书单或导致非预期行为）； 
-*    一个内容文件对另一个内容文件的攻击（如，偷窃另外一个文件生成的数据）；  
-*    未加密脚本对一个文件的的加密部分的攻击（如，注入的恶意脚本提取受保护的内容）； 
-*    对局域网的攻击（如，从防火墙后面偷窃服务器的数据）； 
+*    对阅读系统自身的攻击（如，偷窃用户书单或导致非预期行为）；  
+*    一个内容文件对另一个内容文件的攻击（如，偷窃另外一个文件生成的数据）；   
+*    未加密脚本对一个文件的的加密部分的攻击（如，注入的恶意脚本提取受保护的内容）；  
+*    对局域网的攻击（如，从防火墙后面偷窃服务器的数据）；  
 
 对这些未经信任的脚本提出下面的指导性建议： 
 
-*    阅读系统的表现，应该仿佛给每一个内容文件分配了专门域，道理就在于基于浏览器的安全性很大程度上依赖于文档的URL和域。采用这种方法，将把文件彼此隔离，也与其它互联网域隔离，从而限制对外部URL，cookies，DOM存储等等的访问。
-  启用脚本和网络访问的阅读系统，还应该考虑提供方法，提醒用户网络活动在进行，和/或允许他们加以禁用。
+*    阅读系统的表现，应该仿佛给每一个内容文件分配了专门域，道理就在于基于浏览器的安全性很大程度上依赖于文档的URL和域。采用这种方法，将把文件彼此隔离，也与其它互联网域隔离，从而限制对外部URL，cookies，DOM存储等等的访问。  
+  启用脚本和网络访问的阅读系统，还应该考虑提供方法，提醒用户网络活动在进行，和/或允许他们加以禁用。  
 
     注意
     在实践中，阅读系统可以跨文档共享域，但他们还是应该保持文件之间的隔离。 
-    如果文件部分加密部分不加密，或文件的不同部分使用了不同的加密密钥，一个文件一个专门域的方法可能无法提供足够的保护。
+    如果文件部分加密部分不加密，或文件的不同部分使用了不同的加密密钥，一个文件一个专门域的方法可能无法提供足够的保护。  
 
 *    如果阅读系统允许存储持久数据，这些数据应作为敏感处理。脚本可以通过cookies和DOM保存持久性数据，阅读系统则可以阻止此类尝试。确实允许保存数据的阅读系统，必须确保不相关的文件（例如，那些有可能已被做手脚的文件）访问不到这些保存的数据。特别是，对文件标识符（或类似的元数据）的匹配检查不是控制对持久数据访问的有效方法。 
-  允许本地存储的阅读系统，也应该提供方法，让用户检查、禁用或删除这些数据。如果相应的EPUB出版物被删除，这些数据也应该被销毁。
+  允许本地存储的阅读系统，也应该提供方法，让用户检查、禁用或删除这些数据。如果相应的EPUB出版物被删除，这些数据也应该被销毁。  
 
-需要注意的是，遵守这些建议并不能保证免遭上面列出的可能攻击；开发人员必须在阅读系统上下文里检查每一个潜在的弱点。
+需要注意的是，遵守这些建议并不能保证免遭上面列出的可能攻击；开发人员必须在阅读系统上下文里检查每一个潜在的弱点。  
 
-###Event Model Considerations 事件模式考虑###
+###Event Model Considerations 事件模式考虑  
 
-
-本节只是说明 
+本节只是说明   
 
 阅读系统应根据[HTML5]遵循DOM事件模型（DOM Event model），先传递UI事件给脚本环境，再进行与这些事件相关的默认操作。阅读系统实施者应该确保脚本无法禁用关键功能（如导航），以限制潜在的恶意脚本对其阅读系统的冲击程度。这样，虽然脚本环境应该可以取消任何事件的默认操作，有些事件要么不会被通过，要么不能够被撤销。  
 
-作者往出版物里添加脚本功能的时候，应考虑到各种可能的阅读系统实现（例如，不是所有的设备都有物理键盘，在许多情况下只为文本输入元素才激活软键盘）。因此，不推荐单靠键盘事件的做法；应始终为触发希望的行动提供替代方法。
+作者往出版物里添加脚本功能的时候，应考虑到各种可能的阅读系统实现（例如，不是所有的设备都有物理键盘，在许多情况下只为文本输入元素才激活软键盘）。因此，不推荐单靠键盘事件的做法；应始终为触发希望的行动提供替代方法。  
 
-=EPUB Style Sheets EPUB样式表=
+#EPUB Style Sheets EPUB样式表
 
-本节定义CSS，以用于XHTML内容文件的样式。符合本节的一个CSS样式表实例，是核心媒体类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-core-media-type Core Media Type]），在本规范以及[相关规范（sibling specifications）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs))中叫做EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）。
+本节定义CSS，以用于XHTML内容文件的样式。符合本节的一个CSS样式表实例，是核心媒体类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-core-media-type Core Media Type]），在本规范以及[相关规范（sibling specifications）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs))中叫做EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）。  
 
   注意
-  EPUB 3 CSS规则引用了还在讨论中的CSS规范，有可能按照不兼容的方式改变。当利用这些规范的功能的时候，作者应该考虑一些固有危险，构成对交互可操作性和文件寿命的潜在冲击。
+  EPUB 3 CSS规则引用了还在讨论中的CSS规范，有可能按照不兼容的方式改变。当利用这些规范的功能的时候，作者应该考虑一些固有危险，构成对交互可操作性和文件寿命的潜在冲击。  
 
   注
-  EPUB 3 CSS规则把"-epub-"前缀 ([http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords prefix])用在下面列出的一些CSS3属性上。随着定义这些属性的CSS3模块的成熟和稳定，
-  将来EPUB创作指南可能鼓励作者们在EPUB3样式表里也包括这些属性的无前缀等价体。 
+  EPUB 3 CSS规则把"-epub-"前缀 ([http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords prefix])用在下面列出的一些CSS3属性上。随着定义这些属性的CSS3模块的成熟和稳定，  
+  将来EPUB创作指南可能鼓励作者们在EPUB3样式表里也包括这些属性的无前缀等价体。  
 
-##Content Conformance 内容合规## 
+##Content Conformance 内容合规   
 
-合规的EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）必须满足下面所有的指标：
+合规的EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）必须满足下面所有的指标：  
     › 它必须遵循EPUB 3 CSS规则([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile])给出的全部内容限制。
-    › 它可以包含EPUB 3 CSS Profile没有明确指定的构造，但创作出来后的渲染保真度不取决于这些另外的构造。 
-    › 必须是UTF-8或UTF-16编码。
+› 
+它可以包含EPUB 3 CSS Profile没有明确指定的构造，但创作出来后的渲染保真度不取决于这些另外的构造。   
+›  
+必须是UTF-8或UTF-16编码。  
 
    注
-   引自CSS样式表的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)对出版物资源所作的限制。
+   引自CSS样式表的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)对出版物资源所作的限制。  
 
-##Reading System Conformance 阅读系统合规##
+##Reading System Conformance 阅读系统合规  
 
     › 有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile]）另外有规定。 
     › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的定义处理所有不受支持的构造。
 
    注
-   就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。
-   此外，即使是阅读系统有CSS Viewport，也可能以不同于HTML5用户代理的方式渲染内容（如，将内容分页，而不是提供一个无限滚动的界面）。 
+   就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。  
+   此外，即使是阅读系统有CSS Viewport，也可能以不同于HTML5用户代理的方式渲染内容（如，将内容分页，而不是提供一个无限滚动的界面）。   
 
-##EPUB 3 CSS Profile EPUB 3 CSS规则##
+##EPUB 3 CSS Profile EPUB 3 CSS规则  
 
+###CSS 2.1   
 
-###CSS 2.1###
-
-EPUB 3 CSS规则的样式基础是http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1。本规则包括了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1规范化定义的所有样式表构造，下面的除外：
+EPUB 3 CSS规则的样式基础是http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1。本规则包括了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1规范化定义的所有样式表构造，下面的除外：  
 
     position属性的fixed值不是EPUB 3 CSS规则的一部分。为了避免渲染和交互操作性方面的潜在问题，不应该把它放在EPUB样式表里。  
 
-    direction和unicode-bidi属性不应该放在EPUB样式表里。作者应该另外使用合宜的HTML5标记来表达方向信息。 
-  
+    direction和unicode-bidi属性不应该放在EPUB样式表里。作者应该另外使用合宜的HTML5标记来表达方向信息。  
 
-带CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统必须支持font-family属性。
+带CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统必须支持font-family属性。  
 
    注
    不保证阅读系统能够对绝对定位的布局进行分页。因此，不鼓励对绝对定位的依赖。阅读系统有可能不支持这些属性值。
