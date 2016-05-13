@@ -758,10 +758,13 @@ rp元素
 
 embed元素  
 › 
-由于[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-embed-element embed]元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。  
+由于[HTML5]的[embed](http://www.w3.org/TR/html5/Overview.html#the-embed-element)元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。  
+
+####Special Considerations，特殊考虑  
+Body元素  
+在编排的时候，假如对[HTML5]的body元素的默认渲染与值被设为always的page-break-before属性[CSS2.1]相一致，但这个默认可以用合适的样式表所改写。  
 
 ##EPUB Navigation Documents EPUB导航文件  
-
 ###Introduction 介绍   
 本节只是说明   
 
