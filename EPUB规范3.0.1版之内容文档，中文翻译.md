@@ -768,13 +768,15 @@ Body元素
 ###Introduction 介绍   
 本节只是说明   
 
-EPUB导航文件是EPUB出版物的必须组件[required component]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conformance-nav) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。为作者提供了手段，可以在出版物里包括一个人机可读的全局导航层。这样就为用户保障了更好的使用和访问性能。 
+EPUB导航文件是EPUB出版物的必须组件[required component]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conformance-nav) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。为作者提供了手段，可以在出版物里包括一个人机可读的全局导航层。这样就为用户保障了更好的使用和访问性能。   
 
-EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效的XHTML内容文件。所有加给XHTML内容文件的关于内容和阅读系统的合规要求，也适用于EPUB导航文件。 
+EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效的XHTML内容文件。所有加给XHTML内容文件的关于内容和阅读系统的合规要求，也适用于EPUB导航文件。   
 
-本改编的导航功能通过对[HTML5]nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的[HTML5]文件。
+本改编的导航功能通过对[HTML5]nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的[HTML5]文件。  
 
 为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。  
+请注意导航文件不只是单单为了机器处理。把（导航）文件做成一个XHTML内容文件，可以让它也在EPUB出版物的线性阅读次序里也有用处，不需要生成额外的目录（也就是说，也可以把它加到[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)[[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)]里）。导航文件里定义的组件的显示，可以用[hidden]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性加以控制。[hidden]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性在spine之外对渲染不起作用（即：把组件藏起来不在[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)里显现不是把组件藏起来在阅读系统的定制控制里也不显示）。  
+不过，设计像这样双重用途的导航文件的时候，得留意机器在提取内容的时候有可能漏掉格式控制。阅读系统在生成定制控制，比如目录，的时候，它有可能从标记里剥离掉脚本、样式和其它HTML格式。如果使用了这样的格式和功能，需要把导航文件也放在线性阅读次序里。另一个设计考虑，是给导航文件的脚本和样式使用渐进增强（[progressive enhancement]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-spine)）技术，以便于内容在非浏览器环境里渲染的时候也保持完整性。  
 
    注
    EPUB导航文件在包文件的manifest里由[nav]( http://www.idpf.org/epub/301/spec/epub-publications.html#nav) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性指定。   
