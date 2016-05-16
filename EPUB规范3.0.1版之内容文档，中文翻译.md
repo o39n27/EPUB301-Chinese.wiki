@@ -651,47 +651,47 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见）。
 ###HTML5 Deviations and Constraints HTML5 差异和约束  
 
-本节定义EPUB3 XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）对[HTML5]基本文件模型的差异和约束。  
+EPUB3的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）有些适用的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）基本文件模型，由它们而出的演化、以及对它们的约束，在本节予以定义。  
 
 ####Embedded MathML 嵌入的MathML  
 #####Introduction 介绍  
 
 本节只是说明   
 
-XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）支持嵌入的http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML，但是把它的用法局限于整个MathML标记语言的一个有限子集。  
+XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）支持嵌入的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)，但是把它的用法局限于整个[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记语言的一个有限子集。  
 
-该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML HTML5用户代理的兼容性。
+该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与HTML5用户代理的兼容性。  
 
     注  
-manifest的item元素的mathml属性（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），表明XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）含有嵌入的MathML。  
+manifest的item元素的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)属性（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），表明XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）含有嵌入的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)。  
 
 #####Content Conformance 内容合规   
 
-XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里面出现的任何MathML标记都必须符合MathML规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML MATHML里的约束。外加下面的限制：  
+XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里面出现的任何[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记都必须符合[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)规范[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)里的约束。外加下面的限制：  
 
-'''Presentation MathML'''  
+'''Presentation [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)'''  
 › 
-m:math必须只含有[http://www.w3.org/TR/MathML/chapter3.html Presentation MathML]，下面定义的m:annotation-xml元素除外。  
+m:math必须只含有[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)，下面定义的m:annotation-xml元素除外。  
 
 [http://www.w3.org/TR/MathML/chapter4.html Content MathML]  
 › 
-Content MathML可以包含在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的MathML标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。  
+Content [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)可以包含在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。  
 › 
-当按照前面的条件包含[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML Content MathML]，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的MathML-Content，  
+当按照前面的条件包含[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML Content MathML]，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-Content，  
       或设置为application/mathml-content+xml，而且其name属性必须设置为contentequiv。  
 
-'''Deprecated MathML'''  
+'''Deprecated [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)'''  
 › 
-标记为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML 弃用的MATHML]的元素和属性不得放在XHTML内容文件的MathML标记里。  
+标记为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML 弃用的[MATHML](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFMATHML)]的元素和属性不得放在XHTML内容文件的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里。  
 
 '''XHTML Content Document fragments'''  
 › 
-XHTML内容文件片段可以包含在XHTML内容文件的MathML标记里，且必须，当有的时候，必须出现在m:semantics元素的m:annotation-xml子元素里面。   
+XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须，当有的时候，必须出现在m:semantics元素的m:annotation-xml子元素里面。   
 › 
-当按照上一段包含XHTML内容文件片段的时候，给定的m:annotation-xml元素的encoding属性必须设置为application/mathml-content+xml，  
+当按照上一段包含XHTML内容文件片段的时候，给定的m:annotation-xml元素的encoding属性必须设置为application/[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-content+xml，  
       而且其name属性必须设置为alternate-representation。  
 › 
-任何被包含的XHTML内容文件片段，自身不得包含MathML标记。   
+任何被包含的XHTML内容文件片段，自身不得包含[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记。   
 › 
 所有添加的XHTML内容文件片段必须符合父元素m:math出现的地方的内容模式，保证m:math元素被给定的XHTML内容文件片段取代之后文件仍然有效。   
 
@@ -702,7 +702,7 @@ XHTML内容文件片段可以包含在XHTML内容文件的MathML标记里，且�
 #####Reading System Conformance 阅读系统合规  
  
 一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件： 
-    › 它必须支持对[http://www.w3.org/TR/MathML/chapter3.html Presentation MathML]的处理，而且可以支持对[http://www.w3.org/TR/MathML/chapter4.html Content MathML]的处理，采用的是MathML 3.0规范里定义的语义。 
+    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[http://www.w3.org/TR/MathML/chapter4.html Content MathML]的处理，采用的是MathML 3.0规范里定义的语义。 
     › 如果它有一个[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport Viewport]，必须支持对Presentation MathML的视觉渲染。
     › 当为MathML标记生成可选文本内容的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，
       就必须把优先权交给[http://idpf.org/epub/30/spec/epub30-contentdocs.html#math-xhtml XHTML内容文件片段]，然后是m:math元素上面的alttext属性。 
@@ -739,7 +739,7 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 通过inclusion嵌入XHTML内容文件的SVG，为了给它添加样式，阅读系统不得把主文档的CSS样式规则应用到被引用的SVG文档。   
 
   注
-  通过引用加入的SVG，被当作一个单独的文件来处理，并可能——就像SVG内容文件会做的那样——包括它自己的CSS样式规则。请注意，这与[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-object-element object]元素引用外部的[HTML5]元素的情况是一致的。  
+  通过引用加入的SVG，被当作一个单独的文件来处理，并可能——就像SVG内容文件会做的那样——包括它自己的CSS样式规则。请注意，这与（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[http://www.w3.org/TR/html5/Overview.html#the-object-element object]元素引用外部的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）元素的情况是一致的。  
 
 ####''Unicode Restrictions 对Unicode的限制''   
 
@@ -747,22 +747,22 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 
 '''私有字符和嵌入字体（Private Use Characters and Embedded Fonts）'''  
 
-在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refUnicode5 Unicode里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-fonts 嵌入字体]含有适合于那个编码点的字型。  
+在[Unicode]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refUnicode5)里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[嵌入字体]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)含有适合于那个编码点的字型。  
 
 ####''Discouraged Constructs 不鼓励的构造''   
 
 rp元素  
 › 
-在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5的[http://www.w3.org/TR/html5/Overview.html#the-rp-element rp]元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
+在[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[rp](http://www.w3.org/TR/html5/Overview.html#the-rp-element)元素，旨在给不认识旁注标记的旧版本阅读系统提供一个备选——围绕旁注标记的括号内可选显示。
      由于EPUB3阅读系统考虑了旁注，并能提供备选，所以不鼓励在内容文件里使用rp元素。  
 
 embed元素  
 › 
-由于[HTML5]的[embed](http://www.w3.org/TR/html5/Overview.html#the-embed-element)元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。  
+由于[HTML5]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[embed](http://www.w3.org/TR/html5/Overview.html#the-embed-element)元素没有为不支持脚本的阅读系统提供内在手段加载备选，当引用的资源含有脚本组件的时候，不鼓励使用embed元素。作者们应该使用object元素。  
 
 ####Special Considerations，特殊考虑  
 Body元素  
-在编排的时候，假如对[HTML5]的body元素的默认渲染与值被设为always的page-break-before属性[CSS2.1]相一致，但这个默认可以用合适的样式表所改写。  
+在编排的时候，假如对（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[body]( http://www.w3.org/TR/html5/Overview.html#the-body-element)元素的默认渲染与值被设为always的page-break-before属性[CSS2.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)相一致，但这个默认可以用合适的样式表所改写。  
 
 ##EPUB Navigation Documents EPUB导航文件  
 ###Introduction 介绍   
@@ -772,7 +772,7 @@ EPUB导航文件是EPUB出版物的必须组件[required component]( http://www.
 
 EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效的XHTML内容文件。所有加给XHTML内容文件的关于内容和阅读系统的合规要求，也适用于EPUB导航文件。   
 
-本改编的导航功能通过对[HTML5]nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的[HTML5]文件。  
+本改编的导航功能通过对（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）文件。  
 
 为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。  
 请注意导航文件不只是单单为了机器处理。把（导航）文件做成一个XHTML内容文件，可以让它也在EPUB出版物的线性阅读次序里也有用处，不需要生成额外的目录（也就是说，也可以把它加到[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)[[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)]里）。导航文件里定义的组件的显示，可以用[hidden]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性加以控制。[hidden]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性在spine之外对渲染不起作用（即：把组件藏起来不在[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)里显现不是把组件藏起来在阅读系统的定制控制里也不显示）。  
@@ -813,15 +813,15 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 
 本规范对nav元素的内容模式及其在EPUB导航文档里的子元素做如下限制：  
 › 
-每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是HTML5的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。  
+每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。  
 › 
 可选标题后面必须就跟单个[http://www.w3.org/TR/html5/Overview.html#the-ol-element ol]有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。  
 › 
 有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。   
      链接所指向的内容文档里面的目标由a元素描述。span元素起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。  
-    › 每个列表项的a元素或span子元素可以包含任意有效的HTML5 [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
+    › 每个列表项的a元素或span子元素可以包含任意有效的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
 › 
-如果a元素包含不提供内在替代文本的HTML5 [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。   
+如果a元素包含不提供内在替代文本的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。   
 › 
 在a元素的href属性里提供的相对IRI引用，必须落实到EPUB内容文件或其中的片段。  
 › 
@@ -933,7 +933,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 
 在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types-pagelist list of page breaks]），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。  
 
-虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refHTML5 HTML5]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。  
+虽然可以使用CSS的display属性在具有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewports]）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。  
 
 ''下面的例子显示一个部分的page-list nav元素。hidden属性在根目录的出现表示整个清单都被排除在内容流的渲染之外。''  
 ```
@@ -1037,7 +1037,7 @@ http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG的svg:title元�
 
 ##Scripted Content Documents 脚本化内容文件  
 
-利用相关的基本规范([HTML5]、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含HTML5表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。   
+利用相关的基本规范(（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。   
 ###Scripting Contexts 脚本上下文   
 
 本规范定义了脚本可以出现的两种上下文：  
@@ -1048,7 +1048,7 @@ spine-level
 
 container-constrained
 
-[HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用[HTML5]的object、iframe或embed元素之一嵌入在父内容文件里。  
+（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）[http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的object、iframe或embed元素之一嵌入在父内容文件里。  
 
 上面定义的两个上下文，无论JavaScript代码是直接嵌入在script元素，还是通过src属性引用，对文本的执行都是一样的。  
  
@@ -1140,7 +1140,7 @@ Accessibility 辅助功能
 
 Fallbacks 备选  
 › 
-含有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，可以为这些内容提供备选。或者通过使用内在备选机制(比如[HTML5]的object和canvas 元素)，  
+含有脚本——不论何种引用模式（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-models inclusion model]）——的EPUB内容文件，可以为这些内容提供备选。或者通过使用内在备选机制(比如（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的object和canvas 元素)，  
      或者在内在备选机制行不通的情况下，使用manifest级别（[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow-manifest manifest-level]）的备选。   
 
   注  
@@ -1151,7 +1151,7 @@ Fallbacks 备选
 EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必须满足下面的指标：  
 
     › 它必须支持容器限制脚本（container-constrained），也可以支持spine-level脚本。
-    › 它feature可能把脚本化内容文件根据HTML5渲染成互动、脚本化的用户代理。 
+    › 它feature可能把脚本化内容文件根据[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)渲染成互动、脚本化的用户代理。 
 › 
 它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸  
       (注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制(请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#feature-dom-manipulation dom-manipulation]))。  
@@ -1203,7 +1203,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 本节只是说明   
 
-阅读系统应根据[HTML5]遵循DOM事件模型（DOM Event model），先传递UI事件给脚本环境，再进行与这些事件相关的默认操作。阅读系统实施者应该确保脚本无法禁用关键功能（如导航），以限制潜在的恶意脚本对其阅读系统的冲击程度。这样，虽然脚本环境应该可以取消任何事件的默认操作，有些事件要么不会被通过，要么不能够被撤销。  
+阅读系统应根据（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）遵循DOM事件模型（DOM Event model），先传递UI事件给脚本环境，再进行与这些事件相关的默认操作。阅读系统实施者应该确保脚本无法禁用关键功能（如导航），以限制潜在的恶意脚本对其阅读系统的冲击程度。这样，虽然脚本环境应该可以取消任何事件的默认操作，有些事件要么不会被通过，要么不能够被撤销。  
 
 作者往出版物里添加脚本功能的时候，应考虑到各种可能的阅读系统实现（例如，不是所有的设备都有物理键盘，在许多情况下只为文本输入元素才激活软键盘）。因此，不推荐单靠键盘事件的做法；应始终为触发希望的行动提供替代方法。  
 
@@ -1237,7 +1237,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
    注
    就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。  
-   此外，即使是阅读系统有CSS Viewport，也可能以不同于HTML5用户代理的方式渲染内容（如，将内容分页，而不是提供一个无限滚动的界面）。   
+   此外，即使是阅读系统有CSS Viewport，也可能以不同于[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)用户代理的方式渲染内容（如，将内容分页，而不是提供一个无限滚动的界面）。   
 
 ##EPUB 3 CSS Profile EPUB 3 CSS规则  
 
@@ -1247,7 +1247,7 @@ EPUB 3 CSS规则的样式基础是http://idpf.org/epub/30/spec/epub30-contentdoc
 
     position属性的fixed值不是EPUB 3 CSS规则的一部分。为了避免渲染和交互操作性方面的潜在问题，不应该把它放在EPUB样式表里。  
 
-    direction和unicode-bidi属性不应该放在EPUB样式表里。作者应该另外使用合宜的HTML5标记来表达方向信息。  
+    direction和unicode-bidi属性不应该放在EPUB样式表里。作者应该另外使用合宜的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向信息。  
 
 带CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统必须支持font-family属性。  
 
@@ -1323,7 +1323,7 @@ EPUB 3 CSS 规则采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refC
 
 除了[http://idpf.org/epub/30/spec/epub30-contentdocs.html#css-writing-modes-excl 下面说的]的direction、unicode-bidi属性，EPUB 3 CSS规则引入CSS Writing Modes Module Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes规范定义的全部特性，用的是加“-epub-”前缀的属性名称、http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule-dated CSS3WritingModes-20110428定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes定义的语义。
 
-http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes的unicode-bidi和direction属性没有包括在EPUB 3 CSS规则。作者应该使用适当的HTML5标记来表达方向性信息。
+http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes的unicode-bidi和direction属性没有包括在EPUB 3 CSS规则。作者应该使用适当的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向性信息。
 
 ###Media Queries###
 
@@ -1423,7 +1423,7 @@ W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS
 包含PLS文件的时候，合规的阅读系统必须满足所有下面的指标：  
 
     › PLS文件可以和XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。 
-    › PLS文件和它应用到的XHTML内容文件相关联，必须使用[HTML5]的[http://www.w3.org/TR/html5/Overview.html#the-link-element link]元素，设其rel属性为pronunciation，设其type属性为[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-pls PLS media type](application/pls+xml)。
+    › PLS文件和它应用到的XHTML内容文件相关联，必须使用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[http://www.w3.org/TR/html5/Overview.html#the-link-element link]元素，设其rel属性为pronunciation，设其type属性为[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-pls PLS media type](application/pls+xml)。
     › 应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[http://www.w3.org/TR/pronunciation-lexicon/#S4.1 the language for which the pronunciation lexicon is relevant]）http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS。 
     › PLS文件必须满足定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容合规条件。
     › PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)[Publications30]的定义进行表达和定位。
