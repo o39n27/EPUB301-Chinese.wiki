@@ -669,13 +669,13 @@ manifest的item元素的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentd
 
 XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里面出现的任何[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记都必须符合[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)规范[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)里的约束。外加下面的限制：  
 
-**Presentation [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)**  
+**[Presentation MATHML]( http://www.w3.org/TR/MathML/chapter3.html)**  
 › 
 m:math必须只含有[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)，下面定义的m:annotation-xml元素除外。  
 
-[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)  
+**[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)**  
 › 
-Content [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)可以包含在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。  
+[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)可以包含在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。  
 › 
 当按照前面的条件包含[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-Content，  
       或设置为application/mathml-content+xml，而且其name属性必须设置为contentequiv。  
@@ -695,20 +695,19 @@ XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.id
 › 
 所有添加的XHTML内容文件片段必须符合父元素m:math出现的地方的内容模式，保证m:math元素被给定的XHTML内容文件片段取代之后文件仍然有效。   
 
-**Alternative Content**  
+**[Alternative Content](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)**  
 › 
-应该包含可选内容，必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-mathml-alt Alternative Content]的定义加以表达。  
+应该包含可选内容，必须按照[Alternative Content](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)的定义加以表达。  
 
 #####Reading System Conformance 阅读系统合规  
  
 一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件： 
-    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范里定义的语义。 
-    › 如果它有一个[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport Viewport]，必须支持对Presentation MathML的视觉渲染。
-    › 当为MathML标记生成可选文本内容的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，
-      就必须把优先权交给[http://idpf.org/epub/30/spec/epub30-contentdocs.html#math-xhtml XHTML内容文件片段]，然后是m:math元素上面的alttext属性。 
-    › 它必须把包文件manifest的item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#mathml mathml] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性看作是XHTML内容文件是否要包含内嵌MathML的权威定义。   
+    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范（[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)）里定义的语义。  
+    › 如果它有一个[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)，必须支持对Presentation MathML的视觉渲染。
+    › 当为MathML标记生成替代文本内容（[Alternative textual content]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)）的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，就必须把优先权交给[XHTML 内容文件碎片](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)，然后是m:math元素上面的alttext属性。  
+    › 它必须把[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)manifest的item元素的[mathml]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性看作是XHTML内容文件是否要包含内嵌MathML的权威定义。   
 
-#####''Alternative Content 替代内容''  
+#####**[Alternative Content](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt) 替代内容**  
 
 阅读系统必须能够使用给定的Presentation MathML标记动态生成所有需要的替代文本渲染（如输出到TTS引擎）。为了支持不能够这样做的阅读系统，应该给XHTML内容文件里的每个m:math元素包括替代文本内容。
  
