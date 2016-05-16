@@ -648,7 +648,7 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 	 小心   
 	 aria-describedat属性已经从ARIA1.1里除去了。其在EPUB里的使用已被废止。更多信息请见[errata]( http://www.idpf.org/epub/301/spec/epub-contentdocs-errata/index.html)。  
 
-来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations) [Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
+来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)，[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 ###HTML5 Deviations and Constraints HTML5 差异和约束  
 
 EPUB3的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）有些适用的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）基本文件模型，由它们而出的演化、以及对它们的约束，在本节予以定义。  
@@ -680,7 +680,7 @@ m:math必须只含有[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.
 当按照前面的条件包含[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-Content，  
       或设置为application/mathml-content+xml，而且其name属性必须设置为contentequiv。  
 
-**Deprecated [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)，弃用的MATHML**  
+**[ Deprecated MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)，弃用的MATHML**  
 › 
 在[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)里标记为弃用的元素和属性，不得把它们放在XHTML内容文件的MathML标记里。  
 
@@ -701,33 +701,35 @@ XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.id
 
 #####Reading System Conformance 阅读系统合规  
  
-一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件： 
-    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范（[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)）里定义的语义。  
-    › 如果它有一个[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)，必须支持对Presentation MathML的视觉渲染。
-    › 当为MathML标记生成替代文本内容（[Alternative textual content]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)）的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，就必须把优先权交给[XHTML 内容文件碎片](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)，然后是m:math元素上面的alttext属性。  
-    › 它必须把[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)manifest的item元素的[mathml]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性看作是XHTML内容文件是否要包含内嵌MathML的权威定义。   
+一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件：  
+
+› 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范（[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)）里定义的语义。  
+
+    › 如果它有一个[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)，必须支持对Presentation MathML的视觉渲染。  
+
+› 当为MathML标记生成替代文本内容（[Alternative textual content]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)）的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，就必须把优先权交给[XHTML 内容文件碎片](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)，然后是m:math元素上面的alttext属性。   
+
+    › 它必须把[包文件](http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)manifest的item元素的[mathml]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性看作是XHTML内容文件是否要包含内嵌MathML的权威定义。   
 
 #####**[Alternative Content](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt) 替代内容**  
 
-阅读系统必须能够使用给定的Presentation MathML标记动态生成所有需要的替代文本渲染（如输出到TTS引擎）。为了支持不能够这样做的阅读系统，应该给XHTML内容文件里的每个m:math元素包括替代文本内容。
- 
-当简短的替代文本就足以应付的时候，应该首先考虑m:math的alttext属性来实现这个目的。当要求更大量的替代文本的时候，则应该使用XHTML内容文件片段（注意，阅读系统按照定义的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#confreq-mathml-rs-alt-text 优先顺序]查找这两个替代文本的位置）。
- 
-为了阅读系统向前兼容性的目的，可以利用m：math元素的altimg属性来提供备选图像。建议结合altimg属性使用尺寸和对齐属性(altimg-width、altimg-height和altimg-valign)。 
+阅读系统必须能够使用给定的[Presentation MathML]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-mathml-pres)标记动态生成所有需要的替代文本渲染（如输出到[TTS]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts)引擎）。为了支持不能够这样做的阅读系统，应该给XHTML内容文件里的每个m:math元素包括替代文本内容。  
+
+当简短的替代文本就足以应付的时候，应该首先考虑m:math的alttext属性来实现这个目的。当要求更大量的替代文本的时候，则应该使用[XHTML内容文件碎片]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)（注意，阅读系统按照[优先顺序（preference order）]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-mathml-rs-alt-text)所定义的查找这两个替代文本的位置）。  
+
+为了阅读系统向前兼容性的目的，可以利用m：math元素的altimg属性来提供备选图像。建议结合altimg属性使用尺寸和对齐属性(altimg-width、altimg-height和altimg-valign)。  
 
    注
-   所有引用的出版物资源必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对出版物资源的限制。  
+   所有引用的[出版物资源](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对出版物资源的限制。  
 
-####''Embedded SVG 嵌入的SVG''  
+####''Embedded SVG，嵌入的SVG''  
 
-XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包括(通过在XHTML内容文件里直接包括svg:svg元素来进行嵌入) 两种方式嵌入[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragments][http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG].
+XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包括(通过在XHTML内容文件里直接包括svg:svg元素来进行嵌入) 两种方式嵌入[SVG1.1 document fragments](http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment)[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG).  
 
+嵌入XHTML内容文件的SVG的内容合规约束，和[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里为SVG内容文件的定义是一样的。  
 
-嵌入XHTML内容文件的SVG的内容合规约束，和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-restrictions Restrictions on SVG 1.1]里为SVG内容文件的定义是一样的。
-
-
-阅读系统处理XHTML内容文件里嵌入的SVG，必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-rs-conf SVG Content Documents — Reading System Conformance]。
-
+阅读系统处理XHTML内容文件里嵌入的SVG，必须按照[SVG Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-rs-conf)。 
+ 
   注 
   manifest的item元素的svg属性表明XHTML内容文件含有嵌入的SVG。  
 
@@ -982,11 +984,11 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
  
 本节是说明信息  
 
-可伸缩矢量图（Scalable Vector Graphics，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG])1.1规范(第二版)定义格式，用于表达终稿（final-form）矢量图和文本。  
+可伸缩矢量图（Scalable Vector Graphics，[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG))1.1规范(第二版)定义格式，用于表达终稿（final-form）矢量图和文本。  
 
 虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。  
 
-本节为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG]文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
+本节为[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
 
    注
    本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg Embedded SVG]。  
@@ -998,7 +1000,7 @@ SVG内容文件必须满足下列所有指标：
 文件属性（Document Properties）  
 › 
 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)对XML文件定义的合规约束。 
-    › 必须是按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-svg-schema SVG Content Document schema]定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg-restrictions Restrictions on SVG 1.1]里规定的全部内容合规约束。
+    › 必须是按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-svg-schema SVG Content Document schema]定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里规定的全部内容合规约束。
     › 应该遵守[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVGAccess SVG Access]的辅助功能准则。  
 
 文件属性（File Properties）  
