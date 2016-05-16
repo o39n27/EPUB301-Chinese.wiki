@@ -631,7 +631,7 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 </html>
 ```
 
-####''Alternate Style Tags''  
+####**Alternate Style Tags**  
 
 根据[AltStyleTags](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refAlternateStyleTags)，link元素的class属性可以取下面的任意值：horizontal、vertical、day和night。这些值继承那个规范定义的语义，用于对它们的使用。  
 
@@ -702,12 +702,12 @@ XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.id
 #####Reading System Conformance 阅读系统合规  
  
 一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件：  
-
-› 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范（[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)）里定义的语义。  
-
-    › 如果它有一个[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)，必须支持对Presentation MathML的视觉渲染。  
-
-› 当为MathML标记生成替代文本内容（[Alternative textual content]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)）的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，就必须把优先权交给[XHTML 内容文件碎片](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)，然后是m:math元素上面的alttext属性。   
+›  
+它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范（[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)）里定义的语义。  
+› 
+如果它有一个[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)，必须支持对Presentation MathML的视觉渲染。  
+› 
+当为MathML标记生成替代文本内容（[Alternative textual content]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-mathml-alt)）的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，就必须把优先权交给[XHTML 内容文件碎片](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#math-xhtml)，然后是m:math元素上面的alttext属性。   
 
     › 它必须把[包文件](http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)manifest的item元素的[mathml]( http://www.idpf.org/epub/301/spec/epub-publications.html#mathml)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性看作是XHTML内容文件是否要包含内嵌MathML的权威定义。   
 
@@ -722,7 +722,7 @@ XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.id
    注
    所有引用的[出版物资源](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对出版物资源的限制。  
 
-####''Embedded SVG，嵌入的SVG''  
+####**Embedded SVG，嵌入的SVG**  
 
 XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包括(通过在XHTML内容文件里直接包括svg:svg元素来进行嵌入) 两种方式嵌入[SVG1.1 document fragments](http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment)[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG).  
 
@@ -733,7 +733,7 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
   注 
   manifest的item元素的svg属性表明XHTML内容文件含有嵌入的SVG。  
 
-#####''Embedded SVG and CSS 嵌入的SVG和CSS''   
+#####**Embedded SVG and CSS 嵌入的SVG和CSS**   
  
 通过引用方式嵌入在XHTML内容文件的SVG，为了给它添加样式，阅读系统不得把主文档的CSS样式规则应用到引用的SVG文档。  
 
@@ -742,7 +742,7 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
   注
   通过引用加入的SVG，被当作一个单独的文件来处理，并可能——就像SVG内容文件会做的那样——包括它自己的CSS样式规则。请注意，这与（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[http://www.w3.org/TR/html5/Overview.html#the-object-element object]元素引用外部的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）元素的情况是一致的。  
 
-####''Unicode Restrictions 对Unicode的限制''   
+####**Unicode Restrictions 对Unicode的限制**   
 
 本节列出对Unicode字符集的限制。  
 
@@ -750,7 +750,7 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 
 在[Unicode]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refUnicode5)里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[嵌入字体]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)含有适合于那个编码点的字型。  
 
-####''Discouraged Constructs 不鼓励的构造''   
+####**Discouraged Constructs 不鼓励的构造**   
 
 rp元素  
 › 
@@ -780,11 +780,11 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 不过，设计像这样双重用途的导航文件的时候，得留意机器在提取内容的时候有可能漏掉格式控制。阅读系统在生成定制控制，比如目录，的时候，它有可能从标记里剥离掉脚本、样式和其它HTML格式。如果使用了这样的格式和功能，需要把导航文件也放在线性阅读次序里。另一个设计考虑，是给导航文件的脚本和样式使用渐进增强（[progressive enhancement]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-spine)）技术，以便于内容在非浏览器环境里渲染的时候也保持完整性。  
 
    注
-   EPUB导航文件在包文件的manifest里由[nav]( http://www.idpf.org/epub/301/spec/epub-publications.html#nav) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性指定。   
+   EPUB导航文件在包文件的manifest里由[nav](http://www.idpf.org/epub/301/spec/epub-publications.html#nav) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性指定。   
 
-   注
-   EPUB导航文件取代定义在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refOPF2 OPF2里的NCX文件。 
-   在[http://idpf.org/epub/30/spec/epub30-publications.html#ncx-superseded NCX Superseded] （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）里有EPUB3出版物怎么样包括NCX文件来向上兼容EPUB2阅读系统。   
+   注  
+   EPUB导航文件取代定义在[OPF2](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOPF2)里的NCX文件。 
+   在[NCX Superseded](http://www.idpf.org/epub/301/spec/epub-publications.html#ncx-superseded) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）里有EPUB3出版物怎么样包括NCX文件来向上兼容EPUB2阅读系统。   
 
 ###Content Conformance 内容合规    
 
@@ -793,46 +793,45 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 文件属性  
 › 
 它必须符合[XHTML Content Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-content)所有关于XHTML内容文件的合规约束。  
-
-› 
-它必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-nav-schema EPUB Nav Document Schema]里面定义的EPUB导航文档构造有效，规定的所有内容合规约束。  
+›  
+它必须符合[EPUB Nav Document Definition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def)里面定义的EPUB导航文档构造有效，规定的所有内容合规约束。  
 › 
 作为合规的XHTML内容文件，它可以放在rendition的spine里。   
 
 ###Reading System Conformance 阅读系统合规  
 
-合规的EPUB阅读系统必须符合下面所有处理[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-nav EPUB Navigation Document]的指标：  
+合规的EPUB阅读系统必须符合下面所有处理[EPUB Navigation Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-nav)的指标：  
 › 
-遇到用户请求，阅读系统必须提供到EPUB导航文件的[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def-types nav]元素里的链接和链接标签的通道，允许用户激活所提供的链接。   
+遇到用户请求，阅读系统必须提供到EPUB导航文件的[nav](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-types)元素里的链接和链接标签的通道，允许用户激活所提供的链接。   
       当链接被激活时，阅读系统必须把应用程序的当前阅读位置重新定位到该链接确定的目标。   
 › 
-不论出版物里的导航文件是否是spine的一部分，阅读系统必须遵守上述规定。   
+不论rendition里的导航文件是否是spine的一部分，阅读系统必须遵守上述规定。   
 
-###EPUB Navigation Document Definition EPUB导航文件定义   
+###EPUB Navigation Document，Definition EPUB导航文件定义   
 
-####''The nav Element: Restrictions nav元素：限制''  
+####**The nav Element: Restrictions，nav元素：限制**  
 
 本规范对nav元素的内容模式及其在EPUB导航文档里的子元素做如下限制：  
 › 
-每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-h1-h6-elements h1～h6]元素里面的一个，或一个[http://www.w3.org/TR/html5/Overview.html#the-hgroup-element hgroup]。  
+每个nav元素可以包括一个可选标题，表明导航列表的标题。标题必须是[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)的一个[标题内容元素（HTML5heading content）](http://www.w3.org/TR/html5/dom.html#heading-content)。  
 › 
-可选标题后面必须就跟单个[http://www.w3.org/TR/html5/Overview.html#the-ol-element ol]有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。  
+可选标题后面必须就跟单个[ol](http://www.w3.org/TR/html5/Overview.html#the-ol-element)有序列表；不允许任何其它元素作为nav元素的直接子元素。这个有序列表代表内容导航的主干层次。  
 › 
-有序列表的每个列表项（[http://www.w3.org/TR/html5/Overview.html#the-li-element li，list item])代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[http://www.w3.org/TR/html5/Overview.html#the-span-element span]子元素。   
-     链接所指向的内容文档里面的目标由a元素描述。span元素起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。  
-    › 每个列表项的a元素或span子元素可以包含任意有效的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
+有序列表的每个列表项（[li](http://www.w3.org/TR/html5/Overview.html#the-li-element))代表出版物里面的一个主标题、结构或其它兴趣点，并必须包含一个[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或[span](http://www.w3.org/TR/html5/Overview.html#the-span-element)子元素。   
+     链接所指向的内容文档里面的目标由[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)描述。[span](http://www.w3.org/TR/html5/Overview.html#the-span-element)起标题的作用，把清单分解成不同的组（例如，一个插图大清单可以分割成几个清单，给每章一个清单）。  
+    › 每个列表项的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)或span子元素可以包含任意有效的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://www.w3.org/TR/html5/Overview.html#phrasing-content-0 HTML5 phrasing content]，但在串接全部在元素并应用空格规范化之后必须不会导致零长度的文本字符串。
+›  
+如果[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)包含不提供内在替代文本的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。   
 › 
-如果a元素包含不提供内在替代文本的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5) [http://dev.w3.org/html5/spec/Overview.html#embedded-content-0 embedded content]，它必须也包括一个title属性，属性有对链接标签的备用文本渲染（方式）。   
+在[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)的href属性里提供的相对IRI引用，必须落实到EPUB内容文件或其中的片段。  
 › 
-在a元素的href属性里提供的相对IRI引用，必须落实到EPUB内容文件或其中的片段。  
-› 
-可以选择给a元素附加一个ol有序列表，表达该标题下面的附属内容层（例如，一节的所有小标题）。span元素必须后接ol有序列表：它不能用在“leaf（叶瓣？）”li元素里。  
-      不论是否a或span元素取代它，此子表单必须服从本节为构造主导航清单关于内容方面所定义的全部要求，以此类推（按照这种方式表达的更多出版物层次）。   
+可以选择给[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)附加一个ol有序列表，表达该标题下面的附属内容层（例如，一节的所有小标题）。[span](http://www.w3.org/TR/html5/Overview.html#the-span-element)必须后接ol有序列表：它不能用在“leaf（叶瓣？）”li元素里。  
+      不论是否a或[span](http://www.w3.org/TR/html5/Overview.html#the-span-element)取代它，此子表单必须服从本节为构造主导航清单关于内容方面所定义的全部要求，以此类推（按照这种方式表达的更多出版物层次）。   
 › 
 ol元素代表一个有序列表。在本规范的情况下，列表项的默认显示样式必须同等于CSS list-style：none（不支持CSS的阅读系统不得显示列表项的编号）。  
       作者们可以用CSS指定替代的列表项样式，但这些显然会被不支持层叠样式表（CSS）的阅读系统忽略。  
 
-''下面的例子说明一个部分目录表（lot，"list of tables")nav元素，把span元素用作无链接标题来分组出小清单。''  
+''下面的例子说明一个部分目录表（lot，"list of tables")nav元素，把[span](http://www.w3.org/TR/html5/Overview.html#the-span-element)用作无链接标题来分组出小清单。''  
 ```
 <nav epub:type="lot">
     <h2>List of tables, broken down into individual groups, one per major section of the publication content</h2>
@@ -865,11 +864,11 @@ ol元素代表一个有序列表。在本规范的情况下，列表项的默认
 </nav>
 ```
 
-####''The nav Element: Types nav元素：types''  
+####**The nav Element: Types nav元素：types**  
 
 EPUB导航文件里面定义的nav元素由它们的epub:type属性值进行语义上的区分。默认情况下，epub:type属性的各值取自EPUB3结构化语义词汇http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab StructureVocab，但也允许取自其它词汇。更多信息请看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-content-type-attribute epub:type]属性。  
 
-#####''The toc nav Element''   
+#####**The toc nav Element**   
 
 toc nav元素定义EPUB出版物的主导航。它在概念上对应于印刷品的目录(即，它提供到出版物章节的导航）。  
 
@@ -884,7 +883,7 @@ toc nav元素必须在EPUB导航文档正好出现一次。
    注
    toc nav元素对应于被取代的NCX[OPF2]的navMap元素。  
 
-#####''The page-list nav Element''   
+#####**The page-list nav Element**   
 
 page-list nav元素是分页信息容器。它提供到出版物内容里面的位置，对应于渲染源里面的页面边界位置，渲染源是本EPUB出版物所代表的。  
 EPUB导航文件里page-list nav元素是可选的，而且不得超过一个。
@@ -899,13 +898,13 @@ page-list nav元素只包含一个单独的ol子元素(即，它应该是平清�
    注
    dc:source元素http://www.idpf.org/epub/301/spec/epub-publications.html#nav提供手段，指定所给分页信息要加载到的出版物源。   
 
-#####''The landmarks nav Element''  
+#####**The landmarks nav Element**  
  
 landmarks nav元素标识出版物的基本结构件，以便阅读系统为用户提供高效的访问。  
 
-landmarks nav元素里面的每个链接目标的结构语义，由a元素各子元素的epub:type属性值来确定。epub:type属性是landmarks nav元素的a元素各子元素所必须的。  
+landmarks nav元素里面的每个链接目标的结构语义，由[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)各子元素的epub:type属性值来确定。epub:type属性是landmarks nav元素的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)各子元素所必须的。  
 
-landmarks nav元素从EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）扩展出推荐的HTML上下文术语，引入a元素。  
+landmarks nav元素从EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）扩展出推荐的HTML上下文术语，引入[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)。  
 
 ''以下示例显示了一个landmarks nav，其结构语义引自EPUB结构化语义词汇（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refEPUBStructureVocab EPUB Structural Semantics Vocabulary]）。''   
 ```
@@ -924,7 +923,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
    注
    元素对应于被废弃的OPF guide元素。更多信息请看[http://idpf.org/epub/30/spec/epub30-publications.html#sec-guide-elem guide] http://www.idpf.org/epub/301/spec/epub-publications.html#nav。  
 
-#####''Other nav Elements''   
+#####**Other nav Elements**   
 
 除了上面定义的toc、page-list和landmarks nav元素，EPUB导航文件还可以选择一个或多个nav元素。这样添加的nav元素应该有一个epub:type属性提供机器可读的语义，而且有一个供人阅读的标题作为一级子元素。  
 
