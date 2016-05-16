@@ -791,12 +791,12 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 
 文件属性  
 › 
-它必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-conf-content XHTML Content Documents — Content Conformance]所有关于XHTML内容文件的合规约束。  
+它必须符合[XHTML Content Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-content)所有关于XHTML内容文件的合规约束。  
 
 › 
-它必须对[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-nav-schema EPUB Nav Document Schema]里面定义的EPUB导航文档构造有效，也满足[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav-def EPUB Nav Document Definition]专门为EPUB导航文件规定的所有内容合规约束。  
+它必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-xhtml-nav-schema EPUB Nav Document Schema]里面定义的EPUB导航文档构造有效，规定的所有内容合规约束。  
 › 
-作为合规的XHTML内容文件，它可以放在出版物的spine里，但也可独立于spine加以提供。   
+作为合规的XHTML内容文件，它可以放在rendition的spine里。   
 
 ###Reading System Conformance 阅读系统合规  
 
