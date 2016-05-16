@@ -648,7 +648,7 @@ hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.htm
 	 小心   
 	 aria-describedat属性已经从ARIA1.1里除去了。其在EPUB里的使用已被废止。更多信息请见[errata]( http://www.idpf.org/epub/301/spec/epub-contentdocs-errata/index.html)。  
 
-来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见）。
+来自[WAI-ARIA-1.1]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refARIA11)的aria-describedat属性可以加在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里的所有元素，只要是使用那里的语法和语义。这个属性可以引用EPUB容器外面的说明（见[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations) [Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。
 ###HTML5 Deviations and Constraints HTML5 差异和约束  
 
 EPUB3的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）有些适用的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）基本文件模型，由它们而出的演化、以及对它们的约束，在本节予以定义。  
@@ -660,31 +660,31 @@ EPUB3的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/3
 
 XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）支持嵌入的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)，但是把它的用法局限于整个[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记语言的一个有限子集。  
 
-该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与HTML5用户代理的兼容性。  
+该子集被设计来缓解在阅读系统上面实施的负担和提高访问性，同时保持与[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)用户代理的兼容性。  
 
-    注  
+    注:
 manifest的item元素的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)属性（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），表明XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）含有嵌入的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)。  
 
 #####Content Conformance 内容合规   
 
 XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）里面出现的任何[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记都必须符合[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)规范[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)里的约束。外加下面的限制：  
 
-'''Presentation [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)'''  
+**Presentation [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)**  
 › 
 m:math必须只含有[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)，下面定义的m:annotation-xml元素除外。  
 
-[http://www.w3.org/TR/MathML/chapter4.html Content MathML]  
+[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)  
 › 
 Content [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)可以包含在XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须出现在m:semantics元素的m:annotation-xml子元素里面。  
 › 
-当按照前面的条件包含[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML Content MathML]，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-Content，  
+当按照前面的条件包含[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)，给定的m:annotation-xml元素的encoding属性必须设置为功能等价的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)-Content，  
       或设置为application/mathml-content+xml，而且其name属性必须设置为contentequiv。  
 
-'''Deprecated [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)'''  
+**Deprecated [MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)，弃用的MATHML**  
 › 
-标记为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refMathML 弃用的[MATHML](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFMATHML)]的元素和属性不得放在XHTML内容文件的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里。  
+在[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)里标记为弃用的元素和属性，不得把它们放在XHTML内容文件的MathML标记里。  
 
-'''XHTML Content Document fragments'''  
+**XHTML Content Document fragments**  
 › 
 XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMathML)标记里，且必须，当有的时候，必须出现在m:semantics元素的m:annotation-xml子元素里面。   
 › 
@@ -695,14 +695,14 @@ XHTML内容文件片段可以包含在XHTML内容文件的[MATHML](http://www.id
 › 
 所有添加的XHTML内容文件片段必须符合父元素m:math出现的地方的内容模式，保证m:math元素被给定的XHTML内容文件片段取代之后文件仍然有效。   
 
-'''Alternative Content'''  
+**Alternative Content**  
 › 
 应该包含可选内容，必须按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-mathml-alt Alternative Content]的定义加以表达。  
 
 #####Reading System Conformance 阅读系统合规  
  
 一个合规的EPUB阅读系统必须满足以下所有处理XHTML内容文件里内嵌MathML的条件： 
-    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[http://www.w3.org/TR/MathML/chapter4.html Content MathML]的处理，采用的是MathML 3.0规范里定义的语义。 
+    › 它必须支持对[Presentation MathML](http://www.w3.org/TR/MathML/chapter3.html)的处理，而且可以支持对[Content MathML](http://www.w3.org/TR/MathML/chapter4.html)的处理，采用的是MathML 3.0规范里定义的语义。 
     › 如果它有一个[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport Viewport]，必须支持对Presentation MathML的视觉渲染。
     › 当为MathML标记生成可选文本内容的时候，它应该能够从给定的Presentation MathML动态生成这样的内容。如果不能，
       就必须把优先权交给[http://idpf.org/epub/30/spec/epub30-contentdocs.html#math-xhtml XHTML内容文件片段]，然后是m:math元素上面的alttext属性。 
@@ -745,7 +745,7 @@ XHTML内容文件支持按照引用(例如，从img或object元素) 和按照包
 
 本节列出对Unicode字符集的限制。  
 
-'''私有字符和嵌入字体（Private Use Characters and Embedded Fonts）'''  
+**私有字符和嵌入字体（Private Use Characters and Embedded Fonts）**  
 
 在[Unicode]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refUnicode5)里定义有私人使用区域（Private Use Area，PUA)。任何被包含的字符，如果其映射的编码点落在PUA内，都必须作成字符串的形式，字符串内含对嵌入字体的引用，而[嵌入字体]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)含有适合于那个编码点的字型。  
 
