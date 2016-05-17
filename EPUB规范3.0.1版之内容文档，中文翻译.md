@@ -1000,15 +1000,15 @@ SVG内容文件必须满足下列所有指标：
 › 
 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对XML文件定义的合规约束。  
 
-› 必须是按照[SVG1.1 Document gragment](http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment)定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里规定的全部内容合规约束。  
-
-    › 应该遵守[SVG Access](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVGAccess)的可访问准则。  
+› 必须是[SVG1.1文件碎片（Document gragment）](http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment)，其构造合乎规范，并且满足在[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里各项内容合规约束。  
+›  
+应该遵守[SVG Access](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVGAccess)的可访问准则。  
 
 文件属性（File Properties）  
 › 
 SVG内容文件名应该使用.svg扩展名。  
 
-   注
+   注  
    从SVG内容文件里引用的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)（[Publications301]）里面规定的出版物资源约束。  
 
 ###Restrictions on SVG 1.1，对SVG 1.1的限制   
@@ -1019,41 +1019,41 @@ SVG内容文件名应该使用.svg扩展名。
 › 
 [SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)的svg:foreignObject元素，必须要么含有HTML5的流内容（[flow content](http://www.w3.org/TR/html5/single-page.html#flow-content)）、要么含有单个HTML5的body元素（[body element](http://www.idpf.org/epub/301/spec/epub-contentdocs.html)）。这个内容必须表达一个XHTML内容文件的有效文件碎片。有关定义在[XHTML Content Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-content)。svg:foreignObject元素如果有requiredExtensions属性，必须设置为http://www.idpf.org/2007/ops.  
 
-[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)的:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。  
+[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)的[svg:title]( http://www.w3.org/TR/SVG11/struct.html#TitleElement)元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。  
 
 ###Reading System Conformance，阅读系统合规   
 
 处理SVG内容文件和嵌在XHTML里的SVG的时候，合规的EPUB阅读系统必须满足以下所有条件：   
-› 
-它必须支持SVG语言特性,响应特性字符串 http://www.w3.org/TR/SVG11/feature#SVG-dynamic ，除了 http://www.w3.org/TR/SVG11/feature#Animation 和
-     http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG。  
+›  
+它必须支持SVG的语言功能，对http://www.w3.org/TR/SVG11/feature#SVG-dynamic特征字符串做出响应，http://www.w3.org/TR/SVG11/feature#Animation和http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性除外（见[Feature strings](http://www.w3.org/TR/SVG/feature.html)）（[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)）。  
 › 
 它必须满足[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)规定的阅读系统合规条件。  
-› 
-如果有一个SVG视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-svg Viewport]），它必须支持按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG第六节定义的方式，使用CSS对SVG做视觉渲染，   
-      也应该支持那个规范附录N([http://www.w3.org/TR/SVG11/propidx.html Appendix N])里面的所有规定。有嵌入SVG的情况下，它还必须符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg-css Embedded SVG and CSS]里面规定的约束。   
+›  
+如果有一个SVG视口（[SVG Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport-svg)），它必须支持按照[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)第六节（[section 6]( http://www.w3.org/TR/SVG11/styling.html)）定义的方式，使用CSS对SVG做视觉渲染，   
+      也应该支持那个规范[附录N](http://www.w3.org/TR/SVG11/propidx.html)里面的所有规定。有嵌入SVG的情况下，它还必须符合[Embedded SVG and CSS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-svg-css)里面规定的约束。   
     › 它应该支持用户对SVG元素里文本的选择和搜索。   
-    › 出现在svg:switch和svg:foreignObject元素上的 requiredExtensions属性，取值为 http://www.idpf.org/2007/ops 的时候，阅读系统必须视为出现了XHTML内容文件片段。  
-    › 它必须把包文件manifest里item元素的[http://idpf.org/epub/30/spec/epub30-publications.html#svg svg]属性看作权威定义，判断XHTML内容文件是否内嵌有SVG。  
+    › 出现在svg:switch和svg:foreignObject元素上的 requiredExtensions属性，取值为 http://www.idpf.org/2007/ops 的时候，阅读系统必须视为出现了XHTML内容文件碎片。  
+    › 它必须把包文件manifest里item元素的[svg](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)属性看作权威定义，判断XHTML内容文件是否内嵌有SVG。  
 
 ##Scripted Content Documents 脚本化内容文件  
 
-利用相关的基本规范(（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）、[SVG])里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document])。当包含[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。   
+利用相关的基本规范（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)和[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)）里定义的手段，EPUB内容文件可以包含脚本。EPUB内容文件包含脚本时，在本规范和相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）里称之为脚本化内容文件（[Scripted Content Document-Reading Sysytem Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs))。当包含[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)表单（[http://www.w3.org/TR/html5/Overview.html#forms  HTML5 forms])实例时，这个标签也适用于XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml))。   
+
 ###Scripting Contexts 脚本上下文   
 
 本规范定义了脚本可以出现的两种上下文：  
 
 spine-level  
 
-[HTML5][http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。   
+[HTML5][script](http://www.w3.org/TR/html5/Overview.html#the-script-element)元素的实例，包含在顶级内容文件([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-top-level Top-level Content Document])里。   
 
-container-constrained
+container-constrained  
 
-（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）[http://www.w3.org/TR/html5/Overview.html#the-script-element script]元素的实例，包含在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub EPUB Content Document]里，利用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的object、iframe或embed元素之一嵌入在父内容文件里。  
+（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）[script](http://www.w3.org/TR/html5/Overview.html#the-script-element)元素的实例，包含在[Epub Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)里，利用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的object、iframe或embed元素之一嵌入在父内容文件里。  
 
 上面定义的两个上下文，无论JavaScript代码是直接嵌入在script元素，还是通过src属性引用，对文本的执行都是一样的。  
  
-脚本放在哪个上下文决定了阅读系统可以加给它的权利和限制。关于必须遵循的一些具体要求，请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-content-reqs Content Conformance]和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-content-rs-reqs Reading System Conformance]（不是所有阅读系统都可以提供相同的脚本功能）。  
+脚本放在哪个上下文决定了阅读系统可以加给它的权利和限制。关于必须遵循的一些具体要求，请参看[Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-content-reqs)和[Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)（不是所有阅读系统都可以提供相同的脚本功能）。  
 
 例子  
 
@@ -1505,7 +1505,7 @@ ReadingSystem = navigator.epubReadingSystem;
 
 ##Description 描述##
 
-epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-scripted Scripted Content Document]）可以查询关于用户的阅读系统的信息。  
+epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件（[Scripted Content Document-Reading Sysytem Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）可以查询关于用户的阅读系统的信息。  
 
 该对象暴露有关本阅读系统的一些属性，如名称、版本，也提供了hasFeature方法，调用hasFeature可以确定它支持的特性。 
 
