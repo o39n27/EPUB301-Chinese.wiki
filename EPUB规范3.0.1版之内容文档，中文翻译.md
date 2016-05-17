@@ -983,33 +983,35 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
  
 本节是说明信息  
 
-可伸缩矢量图（Scalable Vector Graphics，[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG))1.1规范(第二版)定义格式，用于表达终稿（final-form）矢量图和文本。  
+可伸缩矢量图（Scalable Vector Graphics，[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)）1.1规范(第二版)定义格式，用于表达终稿（final-form）矢量图和文本。  
 
-虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。  
+虽然EPUB出版物通常使用XHTML内容文件作为顶级文件类型，SVG内容文件（[SVG Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg)）的使用也是许可的。SVG通常只是在特殊情况下使用，比如当可表达的内容只有页面图像终稿（final-form page images）的时候(比如，漫画、漫画书内容）。  
 
-本节为[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-content-document-epub-svg SVG Content Document])。  
+本节为[SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)文件定义准则。合乎本准则的XML文件实例是核心媒体类型。在本规范以及相关规范（[sibling specifications](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs)）称之为SVG内容文件（[SVG Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg)）。  
 
    注
-   本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-svg Embedded SVG]。  
+   本节为SVG内容文件定义合规要求。关于嵌在XHTML内容文件里的SVG的合规要求，请参看：[Embedded SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-svg)。  
 
-###Content Conformance 内容合规  
+###Content Conformance，内容合规  
 
 SVG内容文件必须满足下列所有指标：   
 
 文件属性（Document Properties）  
 › 
-必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)对XML文件定义的合规约束。 
-    › 必须是按照[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-svg-schema SVG Content Document schema]定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里规定的全部内容合规约束。
-    › 应该遵守[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVGAccess SVG Access]的辅助功能准则。  
+必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对XML文件定义的合规约束。  
+
+› 必须是按照[SVG1.1 Document gragment](http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment)定义的有效SVG1.1文件片段[http://www.w3.org/TR/SVG/intro.html#TermSVGDocumentFragment SVG 1.1 document fragment ]，并且满足在[Restrictions on SVG1.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-restrictions)里规定的全部内容合规约束。  
+
+    › 应该遵守[SVG Access](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVGAccess)的可访问准则。  
 
 文件属性（File Properties）  
 › 
 SVG内容文件名应该使用.svg扩展名。  
 
    注
-   从SVG内容文件里引用的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)([Publications30])里面规定的出版物资源约束。  
+   从SVG内容文件里引用的所有出版物资源，都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)（[Publications301]）里面规定的出版物资源约束。  
 
-###Restrictions on SVG 1.1 对SVG 1.1的限制   
+###Restrictions on SVG 1.1，对SVG 1.1的限制   
  
 对[SVG内容文件](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-svg)的内容模式以及[XHTML内容文件内嵌SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-svg)，本规范做如下限制：  
 › 
@@ -1019,10 +1021,9 @@ SVG内容文件名应该使用.svg扩展名。
 
 [SVG](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)的:title元素只能包含有效的XHTML内容文件句式内容（Phrasing content）。  
 
-###Reading System Conformance 阅读系统合规   
+###Reading System Conformance，阅读系统合规   
 
 处理SVG内容文件和嵌在XHTML里的SVG的时候，合规的EPUB阅读系统必须满足以下所有条件：   
-
 › 
 它必须支持SVG语言特性,响应特性字符串 http://www.w3.org/TR/SVG11/feature#SVG-dynamic ，除了 http://www.w3.org/TR/SVG11/feature#Animation 和
      http://www.w3.org/TR/SVG11/feature#AnimationEventsAttribute 这两个特性(见[http://www.w3.org/TR/SVG/feature.html Feature strings]) http://idpf.org/epub/30/spec/epub30-contentdocs.html#refSVG SVG。  
