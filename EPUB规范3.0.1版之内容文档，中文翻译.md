@@ -165,7 +165,7 @@ URI使用海军蓝单格字体。
 
 本规范的所有例子都是说明性的。
 
-##Namespace prefix mappings，命名空间的前缀映射##
+##Namespace prefix mappings，命名空间的前缀映射  
 为方便，整个规范都使用下面的命名空间的前缀映射[XMLNS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)：   
 ![XMLNS，贴图回避表格制作，图片内容和表格内容相同](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
 
@@ -1265,7 +1265,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
   EPUB 3 CSS规则引用了还在讨论中的CSS规范，有可能按照不兼容的方式改变。当利用这些规范的功能的时候，作者应该考虑一些固有危险，构成对交互可操作性和文件寿命的潜在冲击。  
 
   注  
-  EPUB 3 CSS规则把"-epub-"前缀（[http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords prefix]）用在下面列出的一些CSS3属性上。随着定义这些属性的CSS3模块的成熟和稳定，  
+  EPUB 3 CSS规则把"-epub-"前缀（[prefix](http://www.w3.org/TR/CSS21/syndata.html#vendor-keywords)）用在下面列出的一些CSS3属性上。随着定义这些属性的CSS3模块的成熟和稳定，  
   将来EPUB创作指南可能鼓励作者们在EPUB3样式表里也包括这些属性的无前缀等价体。  
 
 ##Content Conformance，内容合规   
@@ -1282,9 +1282,9 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 ##Reading System Conformance，阅读系统合规  
 › 
-有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[EPUB3 CSS Profile](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-profile)）另外有规定。  
+有CSS视口（[CSS Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport-css)）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[EPUB3 CSS Profile](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-profile)）另外有规定。  
 › 
-阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的定义（[defined]( http://www.w3.org/TR/CSS21/conform.html#ignore)）处理所有不受支持的构造。  
+阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的定义（[defined](http://www.w3.org/TR/CSS21/conform.html#ignore)）处理所有不受支持的构造。  
 
    注  
    就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。  
@@ -1300,7 +1300,7 @@ EPUB 3 CSS规则的样式基础是[CSS2.1](http://www.idpf.org/epub/301/spec/epu
 	 position属性的fixed值不是EPUB 3 CSS规则的一部分。为了避免渲染和交互操作性方面的潜在问题，不应该把它放在EPUB样式表里。  
 	 direction和unicode-bidi属性不应该放在EPUB样式表里。作者应该另外使用合宜的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向信息。  
 
-带CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统必须支持font-family属性。  
+带CSS视口（[CSS Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport-css)）的阅读系统必须支持font-family属性。  
 
 ###CSS 2.0   
 
@@ -1365,7 +1365,7 @@ EPUB 3 CSS 规则采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refC
 .* -epub-hyphens属性不包括对all值的支持。
 
 此外，利用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text定义的语义和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412定义的语法，EPUB 3 CSS 规则从CSS Text Level 3引入了无前缀的text-transform属性。
-例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀(分别是-epub-fullwidth和-epub-fullsize-kana）。
+例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀（分别是-epub-fullwidth和-epub-fullsize-kana）。
 ###CSS Text Decoration Level 3，CSS文本三级装饰  
 3.3.6 CSS Text Decoration Level 3
 
