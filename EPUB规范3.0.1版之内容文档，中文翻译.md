@@ -89,9 +89,9 @@ XHTML内容文件使用[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdoc
 ####Top-level Content Document，顶级内容文件  
 从[spine](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助于备选链（[fallback chain](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）  
 
-####Fixed-Layout Document 固定格式文档  
+####Fixed-Layout Document 固定布局文档  
 由spine直接引入的[EPUB 内容文件（Content Document）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）。spine在包文件（[Package Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-package-document)）里赋值pre-paginated。定义见：[rendition:layout Property](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）
-用于渲染固定格式文件的尺寸，定义在[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
+用于渲染固定布局文件的尺寸，定义在[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 ####Core Media Type，核心媒体类型  
 一组不需要备选的[Publication Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt-or-foreign)类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。   
@@ -1195,8 +1195,9 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
     在实践中，阅读系统可以跨文档共享域，但他们还是应该保持文件之间的隔离。 
     如果文件部分加密部分不加密，或文件的不同部分使用了不同的加密密钥，一个文件一个专门域的方法可能无法提供足够的保护。  
 
-*    如果阅读系统允许存储持久数据，这些数据应作为敏感处理。脚本可以通过cookies和DOM保存持久性数据，阅读系统则可以阻止此类尝试。确实允许保存数据的阅读系统，必须确保不相关的文件（例如，那些有可能已被做手脚的文件）访问不到这些保存的数据。特别是，对文件标识符（或类似的元数据）的匹配检查不是控制对持久数据访问的有效方法。 
-  允许本地存储的阅读系统，也应该提供方法，让用户检查、禁用或删除这些数据。如果相应的EPUB出版物被删除，这些数据也应该被销毁。  
+*    如果阅读系统允许存储持久数据，这些数据应作为敏感处理。脚本可以通过cookies和DOM保存持久性数据，阅读系统则可以阻止此类尝试。确实允许保存数据的阅读系统，必须确保不相关的文件（例如，那些有可能已被做手脚的文件）访问不到这些保存的数据。特别是，对文件标识符（或类似的元数据）的匹配检查不是控制对持久数据访问的有效方法。  
+
+     允许本地存储的阅读系统，也应该提供方法，让用户检查、禁用或删除这些数据。如果相应的EPUB出版物被删除，这些数据也应该被销毁。  
 
 需要注意的是，遵守这些建议并不能保证免遭上面列出的可能攻击；开发人员必须在阅读系统上下文里检查每一个潜在的弱点。  
 
@@ -1204,9 +1205,47 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 本节只是说明   
 
-阅读系统应根据（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）遵循DOM事件模型（DOM Event model），先传递UI事件给脚本环境，再进行与这些事件相关的默认操作。阅读系统实施者应该确保脚本无法禁用关键功能（如导航），以限制潜在的恶意脚本对其阅读系统的冲击程度。这样，虽然脚本环境应该可以取消任何事件的默认操作，有些事件要么不会被通过，要么不能够被撤销。  
+阅读系统应根据（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）遵循DOM事件模型（DOM Event model），先传递UI事件给脚本环境，再进行与这些事件相关的默认操作。阅读系统实施者应该确保脚本无法禁用关键功能（如导航），以限制[潜在的恶意]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-events)脚本对其阅读系统的冲击程度。这样，虽然脚本环境应该可以取消任何事件的默认操作，有些事件要么不会被通过，要么不能够被撤销。  
 
 作者往出版物里添加脚本功能的时候，应考虑到各种可能的阅读系统实现（例如，不是所有的设备都有物理键盘，在许多情况下只为文本输入元素才激活软键盘）。因此，不推荐单靠键盘事件的做法；应始终为触发希望的行动提供替代方法。  
+
+##Fixed-Layout Documents ，固定布局文件  
+###Introduction，介绍  
+本节是说明。  
+
+
+###Reading System Conformance，阅读系统合规  
+
+###Viewport Rendering，视口渲染  
+
+###Content Dimensions for XHTML and SVG  
+
+####
+
+
+Expressing ICB Dimensions in XHTML
+
+For XHTML Content Documents, the ICB dimensions must be expressed in a viewport meta tag using the syntax defined in [MetaTags]. In this version of this specification, only the width and height expressions must be recognized by Reading Systems.
+
+The following example shows a viewport meta tag.
+<head>
+   …
+   <meta name="viewport" content="width=1200, height=600"/>
+   …
+</head>
+	
+Reading Systems must clip XHTML content to the ICB dimensions declared in the viewport meta tag; content positioned outside of the initial containing block will not be visible. When the ICB aspect ratio does not match the aspect ratio of the Reading System content display area, Reading Systems may position the ICB inside the area to accommodate the user interface; in other words, added letter-boxing space may appear on either side (or both) of the content.
+
+####Expressing ICB Dimensions in SVG
+
+For SVG Content Documents, the ICB dimensions must be expressed using the viewBox attribute [SVG].
+
+The following example shows a viewBox attribute declaration.
+<svg xmlns="http://www.w3.org/2000/svg"
+     version="1.1" width="100%" height="100%"
+     viewBox="0 0 844 1200">
+   …
+</svg>
 
 #EPUB Style Sheets EPUB样式表  
 
