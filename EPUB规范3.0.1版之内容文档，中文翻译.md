@@ -1230,35 +1230,34 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 ###Content Dimensions for XHTML and SVG，XHTML和SVG的内容尺寸  
 每个引自spine项目的EPUB内容文件，如果spine项目设有pre-oaginated值，文件就必须含有viewport（供XHTML使用）或者viewBox（供SVG）表达，方法定义在下面，而不管该值是通过rendition的全局[rendition:layout](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout)属性（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），还是spine级别的改写（[spine-level override]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout-overrides)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
-对于XHTML和SVG两种内容文件来说，尺寸表达式定义出CSS像素的初始包含块（ICB）（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)）。
-####
+对于XHTML和SVG两种内容文件来说，尺寸表达式定义出CSS像素的初始包含块（ICB）（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)）。  
 
-
-Expressing ICB Dimensions in XHTML
-
-For XHTML Content Documents, the ICB dimensions must be expressed in a viewport meta tag using the syntax defined in [MetaTags]. In this version of this specification, only the width and height expressions must be recognized by Reading Systems.
-
-The following example shows a viewport meta tag.
+####Expressing ICB Dimensions in XHTML，在XHTML里表达ICB尺寸  
+对于XHTML内容文件，ICB尺寸必须按照[MetaTags]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMetaTags)的定义在viewoort meta标签里表达出来。在本规范的这个版本，只有高度和宽度是阅读系统必须识别的。  
+  下面的例子演示一个viewoort meta标签。  
+``` 
 <head>
    …
    <meta name="viewport" content="width=1200, height=600"/>
    …
-</head>
-	
-Reading Systems must clip XHTML content to the ICB dimensions declared in the viewport meta tag; content positioned outside of the initial containing block will not be visible. When the ICB aspect ratio does not match the aspect ratio of the Reading System content display area, Reading Systems may position the ICB inside the area to accommodate the user interface; in other words, added letter-boxing space may appear on either side (or both) of the content.
+</head>  
+```
 
-####Expressing ICB Dimensions in SVG
+阅读系统必须按照viewoort meta标签里声明的ICB尺寸来裁剪XHTML内容。位于ICB外面的内容将不可见。当ICB的高宽比和阅读系统的内容显示面积的高宽比不配的时候，阅读系统可以把ICB放在面积里面，确保用户界面。换句话说，增加的边框空白可以出现在内容的任意一边，或者两边。  
 
-For SVG Content Documents, the ICB dimensions must be expressed using the viewBox attribute [SVG].
+####Expressing ICB Dimensions in SVG，在SVG里表达ICB尺寸  
+对于SVG内容文件，ICB尺寸必须用[viewBox]( http://www.w3.org/TR/SVG/coords.html#ViewBoxAttribute)（[SVG]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSVG)）属性予以表达。
 
-The following example shows a viewBox attribute declaration.
+  下面的例子演示一个viewBox声明。  
+``` 
 <svg xmlns="http://www.w3.org/2000/svg"
      version="1.1" width="100%" height="100%"
      viewBox="0 0 844 1200">
    …
 </svg>
+``` 
 
-#EPUB Style Sheets EPUB样式表  
+#EPUB Style Sheets，EPUB样式表  
 
 本节定义CSS，以用于XHTML内容文件的样式。符合本节的一个CSS样式表实例，是核心媒体类型（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-core-media-type Core Media Type]），在本规范以及[相关规范（sibling specifications）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sibling-specs))中叫做EPUB样式表（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-stylesheet EPUB Style Sheet]）。  
 
