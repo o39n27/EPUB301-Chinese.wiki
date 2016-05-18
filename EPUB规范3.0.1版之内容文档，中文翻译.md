@@ -1212,13 +1212,24 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 ##Fixed-Layout Documents ，固定布局文件  
 ###Introduction，介绍  
 本节是说明。  
-
+本节定义尺寸属性的表达和解释规则，供包文件里标记为pre-paginated的EPUB内容文件（[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub)）使用。  本规范不定义初始包含块（[initial containing block]( http://www.w3.org/TR/CSS2/visudet.html#containing-block-details)）该如何在阅读系统的显示区域摆放。  
+	 注  
+	 	关于[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)或者单个的spine项目该如何在预分页的方式加以渲染（即固定的高度和宽度），请参考固定布局属性（[Fixed-layout Properties](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 ###Reading System Conformance，阅读系统合规  
+一个合规的阅读系统，在处理http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)）的时候，必须满足下面所有的指标：  
+	 它必须为文件分配完整的内容渲染区域；
+	 它必须使用viewport meta标签里的尺寸来渲染XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)），然而也可以从包的 [rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性取得尺寸。  
+	它必须使用viewBox标签里的尺寸来渲染SVG内容文件（[SVG Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)），然而也可以从包的[rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性取得尺寸。  
+	 如果出现和 [rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性不一致，它必须使用内容里面的尺寸。  
 
 ###Viewport Rendering，视口渲染  
+在渲染固定布局文件的时候，默认的意图是要最大可能地利用程序的显示区域。阅读系统不得往视口或者程序里面或者视口周围注入另外的内容，如边、空、抬头、脚注，诸如此类。  
+	 注 
+	 阅读系统把控制按钮显示给用户，是具体实施的事情，不在上面的限制之列。  
 
-###Content Dimensions for XHTML and SVG  
+###Content Dimensions for XHTML and SVG，XHTML和SVG的内容尺寸  
+
 
 ####
 
