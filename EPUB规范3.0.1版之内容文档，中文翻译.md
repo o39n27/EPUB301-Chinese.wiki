@@ -1218,19 +1218,19 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 
 ###Reading System Conformance，阅读系统合规  
 一个合规的阅读系统，在处理http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)）的时候，必须满足下面所有的指标：  
-	 它必须为文件分配完整的内容渲染区域；
+	 它必须为文件分配完整的内容渲染区域；  
 	 它必须使用viewport meta标签里的尺寸来渲染XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)），然而也可以从包的 [rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性取得尺寸。  
 	它必须使用viewBox标签里的尺寸来渲染SVG内容文件（[SVG Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg)），然而也可以从包的[rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性取得尺寸。  
 	 如果出现和 [rendition:viewport]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）属性不一致，它必须使用内容里面的尺寸。  
 
 ###Viewport Rendering，视口渲染  
 在渲染固定布局文件的时候，默认的意图是要最大可能地利用程序的显示区域。阅读系统不得往视口或者程序里面或者视口周围注入另外的内容，如边、空、抬头、脚注，诸如此类。  
-	 注 
+	 注  
 	 阅读系统把控制按钮显示给用户，是具体实施的事情，不在上面的限制之列。  
 
 ###Content Dimensions for XHTML and SVG，XHTML和SVG的内容尺寸  
-
-
+每个引自spine项目的EPUB内容文件，如果spine项目设有pre-oaginated值，文件就必须含有viewport（供XHTML使用）或者viewBox（供SVG）表达，方法定义在下面，而不管该值是通过rendition的全局[rendition:layout](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout)属性（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），还是spine级别的改写（[spine-level override]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout-overrides)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
+对于XHTML和SVG两种内容文件来说，尺寸表达式定义出CSS像素的初始包含块（ICB）（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)）。
 ####
 
 
@@ -1284,17 +1284,17 @@ The following example shows a viewBox attribute declaration.
 ##Reading System Conformance 阅读系统合规  
 
     › 有CSS视口（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-viewport-css CSS Viewport]）的阅读系统应该支持——按照视口里对应规范的定义进行渲染——本规则涵盖的所有CSS构造，除非EPUB 3 CSS规则（[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-profile EPUB 3 CSS Profile]）另外有规定。  
-    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的定义处理所有不受支持的构造。  
+    › 阅读系统可以支持EPUB 3 CSS规则没有明确指定的其它CSS构造，而且必须按照[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的定义处理所有不受支持的构造。  
 
    注
    就支持CSS渲染而言，各阅读系统能力不一，因此有可能忽略EPUB样式表的某些甚至全部样式信息。  
    此外，即使是阅读系统有CSS Viewport，也可能以不同于[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)用户代理的方式渲染内容（如，将内容分页，而不是提供一个无限滚动的界面）。   
 
-##EPUB 3 CSS Profile EPUB 3 CSS规则  
+##EPUB 3 CSS Profile EPUB 3，CSS规则  
 
 ###CSS 2.1   
 
-EPUB 3 CSS规则的样式基础是http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1。本规则包括了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1规范化定义的所有样式表构造，下面的除外：  
+EPUB 3 CSS规则的样式基础是[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)。本规则包括了[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)规范化定义的所有样式表构造，下面的除外：  
 
     position属性的fixed值不是EPUB 3 CSS规则的一部分。为了避免渲染和交互操作性方面的潜在问题，不应该把它放在EPUB样式表里。  
 
@@ -1427,7 +1427,7 @@ inter-character
 
 ###Display Property Values oeb-page-head and oeb-page-foot（显示属性值 oeb-page-head、oeb-page-foot）###
 
-除了http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS21 CSS2.1的9.2.4节([http://www.w3.org/TR/CSS2/visuren.html#display-prop Section 9.2.4]为display属性定义的标准值，EPUB样式表还可以指定oeb-page-head和oeb-page-foot值。
+除了[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的9.2.4节([http://www.w3.org/TR/CSS2/visuren.html#display-prop Section 9.2.4]为display属性定义的标准值，EPUB样式表还可以指定oeb-page-head和oeb-page-foot值。
 
 
 阅读系统应该把某元素display: oeb-page-head的赋值内容只是表达为标题，把display: oeb-page-foot的赋值内容只是表达为注脚。两个都不能简单地当作inline或block加以表达。本规范没有定义阅读系统表达标题和注脚的方式(如，可以把它们根据打印布局渲染在固定的位置，或当只有有限屏幕空间可用的时候，只在需要的情况下才把它们弹出来）。
