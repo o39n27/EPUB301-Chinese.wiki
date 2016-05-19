@@ -1329,7 +1329,7 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
 
 ###CSS Fonts Level 3，CSS三级字体  
 
-采用[CSS3Fonts-20110324]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule-dated)定义的语法和 [CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)定义的语义，EPUB3的CSS规则引入@font-face规则和描述符，二者的定义见“CSS Fonts Module Level 3”（[CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)）规范的定义。  
+采用[CSS3Fonts-20110324]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule-dated)定义的语法和 [CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)定义的语义，EPUB3的CSS规则引入@font-face规则和描述符，二者的定义见“CSS Fonts Module Level 3”（[CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)）规范。  
  
 带CSS视口（[viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）的阅读系统必须支持使用@font-face规则嵌入的 [OpenType]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOpenType)和 [WOFF]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refWOFF)字体。  
 
@@ -1351,7 +1351,7 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
 
 ###CSS Text Level 3，CSS三级文本  
 
-EPUB 3 CSS 规则采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了“-epub-”前缀版（以上行文的原文，和前面“CSS三级字体”的原文句式完全一样）。
+EPUB 3 CSS 规则采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了“-epub-”前缀版（此行文的原文，和前面“CSS三级字体”的原文有完全一样的句式）。
 
 *    -epub-hyphens*
 *    -epub-line-break
@@ -1381,23 +1381,29 @@ EPUB 3 CSS 规则 为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/
 
 ###CSS Writing Modes，CSS写作模式  
 
-除了[http://idpf.org/epub/30/spec/epub30-contentdocs.html#css-writing-modes-excl 下面说的]的direction、unicode-bidi属性，EPUB 3 CSS规则引入CSS Writing Modes Module Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes规范定义的全部特性，用的是加“-epub-”前缀的属性名称、http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule-dated CSS3WritingModes-20110428定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes定义的语义。
+除了[下面说的]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#css-writing-modes-excl)的direction、unicode-bidi属性，EPUB 3 CSS规则引入定义在CSS Writing Modes Module Level 3[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)规范的所有功能，用的是带“-epub-”前缀的属性名称、[CSS3WritingModes-20110428]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-dated)定义的语法和[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)定义的语义。此外，按照[CSS3WritingModes-20121115]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的规定，"sideways"和"mixed"都可以是-epub-text-orientation属性的许可值。本属性的其它值都作废，如"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal" 以及"auto"。  
 
-http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes的unicode-bidi和direction属性没有包括在EPUB 3 CSS规则。作者应该使用适当的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向性信息。  
-### Selectors
+	 注 
+	 	"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal"和"auto"的语义分别对应于[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的"mixed"、"sideways-right"、"sideways-left"、"sideways"和"use-glyph-orientation"。  
 
-The EPUB 3 CSS Profile includes support for the Selectors Level 3 [Selectors] specification
+-epub-text-combine属性不再使用，增加了来自[CSS3WritingModes-20121115]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的-epub-text-combine-horizontal属性。  
 
+	注  
+	 -epub-text-combine属性的值可以映射到-epub-text-combine-horizontal，方式如下： 'none'到'none'、'horizontal'到'all'。'horizontal <number>'语法算出错。  
+[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的unicode-bidi和direction属性没有被引入EPUB 3 CSS规则。作者应该使用适当的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向性信息。  
+
+### Selectors  
+EPUB 3 CSS 规则引入 [Selectors]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSelectors)规范里对Selectors Level 3的支持。  
 
 ###Media Queries，媒体查询  
 
-The EPUB 3 CSS规则引入定义在Media Querieshttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refMediaQueries MediaQueries规范里面的@media和@import媒体查询规则。  
+The EPUB 3 CSS规则引入定义在[MediaQueries](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refMediaQueries)规范里面的@media和@import媒体查询规则。  
 
 ###CSS Namespaces，命名空间  
-EPUB 3 CSS规则引入定义在http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSSNamespacesModule CSS Namespaces的@namespace，用于声明样式表的默认命名空间，以及用于把前缀绑定到命名空间。
+EPUB 3 CSS规则引入定义在[CSS Namespaces](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSSNamespacesModule) Namespaces的@namespace，用于声明样式表的默认命名空间，以及用于把前缀绑定到命名空间。
 
 ###CSS Multi-Column Layout  
-EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Multicol CSSMultiCol规范的全部特性，column-span属性除外。
+EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module [CSSMultiCol](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Multicol)规范的全部特性，column-span属性除外。
 
     注意
     作者在溢出的情形下，不要依靠column行为，因为它不稳定，还有可能变化。
@@ -1420,22 +1426,22 @@ EPUB 3 CSS规则按照下面的定义引入-epub-ruby-position属性：
   Media         : 	visual
   Computed value: 	as specified
 
-这个属性控制旁注文本相对于其基础文本的摆放。值的意义如下：
+这个属性控制旁注文本相对于其基础文本的摆放。值的意义如下：  
 
 over
 
-    旁注文本放在其基础文本的上方
+    旁注文本放在其基础文本的上方(http://www.w3.org/TR/css3-writing-modes/#over)  
 
 under
 
-    旁注文本放在其基础文本的下方  
+    旁注文本放在其基础文本的下方(http://www.w3.org/TR/css3-writing-modes/#under)  
 
 inter-character
    
     旁注文本放在其基础文本的右方(该值的典型用法，是Bopomofo注音符号旁注)。  
 
    注 
-   在CSS Ruby Modulehttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Ruby CSS3Ruby，-epub-ruby-position属性将成为ruby-position属性的别名。  
+   在[CSS3Ruby]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Ruby)，-epub-ruby-position属性将成为ruby-position属性的别名。  
 
 ###Display Property Values oeb-page-head and oeb-page-foot（显示属性值 oeb-page-head、oeb-page-foot）  
 
