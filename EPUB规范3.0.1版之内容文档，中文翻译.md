@@ -1274,11 +1274,11 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
     › 它必须遵循EPUB 3 CSS规则（[EPUB3 CSS Profile](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-profile)）给出的全部内容限制。  
 › 
 它可以包含EPUB 3 CSS Profile没有明确指定的构造，但创作出来后的渲染保真度不取决于这些另外的构造。   
-›  
+› 
 必须是UTF-8或UTF-16编码。  
-
+	
    注  
-   引自CSS样式表的所有出版物资源（[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) ），都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)对出版物资源（[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) ）所作的限制。  
+   引自CSS样式表的所有出版物资源（[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) ），都必须符合[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）对出版物资源所作的限制。  
 
 ##Reading System Conformance，阅读系统合规  
 › 
@@ -1304,7 +1304,7 @@ EPUB 3 CSS规则的样式基础是[CSS2.1](http://www.idpf.org/epub/301/spec/epu
 
 ###CSS 2.0   
 
-EPUB 3 CSS规则为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS20 CSS2.0]里定义的list-style-type属性包括了下面的值：  
+EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.html#lists) （[CSS2.0](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS20)）了下面的值，供list-style-type属性使用：  
 
 *    cjk-ideographic
 *    hebrew
@@ -1313,9 +1313,9 @@ EPUB 3 CSS规则为[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS2
 *    katakana
 *    katakana-iroha
 
-###CSS 3.0 Speech CSS 3.0 语音  
+###CSS 3.0 Speech CSS 3.0 语音，CSS3.0语音  
  
-使用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech-dated CSS3Speech-20110818定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech定义的语义，EPUB 3 CSS Profile包含有CSS3语音模块http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Speech CSS3Speech的下列属性：
+使用[CSS3Speech-20110818](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech-dated)定义的语法和[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)定义的语义，EPUB 3 CSS Profile包含有CSS3语音模块[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)的下列属性：
 
 *    -epub-cue
 *    -epub-pause
