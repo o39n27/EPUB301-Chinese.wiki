@@ -1313,9 +1313,9 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
 *    katakana
 *    katakana-iroha
 
-###CSS 3.0 Speech CSS 3.0 语音，CSS3.0语音  
+###CSS 3.0 Speech，CSS3.0语音  
  
-使用[CSS3Speech-20110818](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech-dated)定义的语法和[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)定义的语义，EPUB 3 CSS Profile包含有CSS3语音模块[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)的下列属性：
+使用[CSS3Speech-20110818](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech-dated)定义的语法和[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)定义的语义，EPUB 3 CSS Profile包含有源自CSS3语音模块（[CSS3Speech](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Speech)）的下列属性的-epub-前缀版本：
 
 *    -epub-cue
 *    -epub-pause
@@ -1327,15 +1327,14 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
    注
    有关EPUB3合成语音的更多信息，请参看[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts) [EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview).  
 
-###CSS Fonts Level 3  
+###CSS Fonts Level 3，CSS三级字体  
 
-EPUB 3 CSS 规则按照CSS Fonts Module Level 3 http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts规范的定义，引入@font-face规则和描述符，采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule-dated CSS3Fonts-20110324定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3FontsModule CSS3Fonts定义的语义。
+采用[CSS3Fonts-20110324]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule-dated)定义的语法和 [CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)定义的语义，EPUB3的CSS规则引入@font-face规则和描述符，二者的定义见“CSS Fonts Module Level 3”（[CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)）规范的定义。  
  
-带CSS视口的阅读系统必须支持使用@font-face规则嵌入的OpenTypehttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refOpenType OpenType和WOFFhttp://idpf.org/epub/30/spec/epub30-contentdocs.html#refWOFF WOFF字体。
+带CSS视口（[viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）的阅读系统必须支持使用@font-face规则嵌入的 [OpenType]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOpenType)和 [WOFF]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refWOFF)字体。  
 
    注
-   关于字体备选处理要求，请参看[http://idpf.org/epub/30/spec/epub30-publications.html#confreq-resources-font-fallback Embedded Font Intrinsic Fallback]（嵌入字体固有备选）[Publications30]。 
-
+   关于字体备选处理要求，请参看[Embedded Font Intrinsic Fallback]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-resources-font-fallback)（嵌入字体固有备选）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 此外，阅读系统至少必须支持下面的@font-face字体描述符：
 
@@ -1345,31 +1344,30 @@ EPUB 3 CSS 规则按照CSS Fonts Module Level 3 http://idpf.org/epub/30/spec/epu
 *    src
 *    unicode-range 
 
-为了向前兼容不支持@font-face规则的EPUB2阅读系统，作者应该使用font-family属性引用通用字体。
+为了向前兼容不支持[@font-face]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)规则的EPUB2阅读系统，作者应该使用font-family属性引用通用字体。  
 
    注
-   关于阅读系统字体混淆方面的要求，请参看[http://idpf.org/epub/30/spec/epub30-ocf.html#font-obfuscation Font Obfuscation][OCF3]。
+   关于阅读系统字体混淆方面的要求，请参看[Resource Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)（[OCF3]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3)）。
 
-###CSS Text Level 3###
+###CSS Text Level 3，CSS三级文本  
 
-EPUB 3 CSS 规则采用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text定义的语义，为来自CSS Text Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text规范的下列属性引入了“-epub-”前缀版。
+EPUB 3 CSS 规则采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了“-epub-”前缀版（以上行文的原文，和前面“CSS三级字体”的原文句式完全一样）。
 
 *    -epub-hyphens*
 *    -epub-line-break
-*    -epub-text-align-last
-*    -epub-text-emphasis
-*    -epub-text-emphasis-color
-*    -epub-text-emphasis-style
+*    -epub-text-align-last 
 *    -epub-word-break 
 
-.* -epub-hyphens属性不包括对all值的支持。
+.* -epub-hyphens属性不包括对all值的支持。  
 
-此外，利用http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text CSS3Text定义的语义和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3Text-dated CSS3Text-20110412定义的语法，EPUB 3 CSS 规则从CSS Text Level 3引入了无前缀的text-transform属性。
-例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀（分别是-epub-fullwidth和-epub-fullsize-kana）。
+EPUB 3 CSS 规则 为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了
+此外，采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，EPUB 3 CSS 规则还从CSS Text Level 3引入了无前缀的text-transform属性。例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀（分别是-epub-fullwidth和-epub-fullsize-kana）。  
+请注意，EPUB3修订后，CSS三级文本（CSS Text Level 3）放弃了对fullsize-kana值的支持。EPUB CSS3规则保留了这个值，但对其语义做如下定义：  
+-epub-fullsize-kana  
+> 	该值表示对HIRAGANA或者KATAKANA 字符的映射，如[Appendix B, -epub-fullsize-kana Character Mapping Reference]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#fullsize-kana-char-mapping)所示。这个值专用于日语注释文本。 
+
 ###CSS Text Decoration Level 3，CSS文本三级装饰  
-3.3.6 CSS Text Decoration Level 3
-
-The EPUB 3 CSS Profile includes -epub- prefixed versions of the following properties from the CSS Text Decoration Level 3 [CSS3TextDecoration] specification using syntax as defined in [CSS3TextDecoration-20130103] and semantics as defined in [CSS3TextDecoration].
+采用[CSS3TextDecoration-20130103]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration-dated)定义的语法和[CSS3TextDecoration]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)定义的语义，EPUB 3 CSS 规则从CSS Text Decoration Level 3（[CSS3TextDecoration]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)）的下列属性引入了-epub-前缀版。   
 
 -epub-text-emphasis
 
@@ -1380,7 +1378,8 @@ The EPUB 3 CSS Profile includes -epub- prefixed versions of the following proper
 -epub-text-emphasis-style
 
 -epub-text-underline-position
-###CSS Writing Modes  
+
+###CSS Writing Modes，CSS写作模式  
 
 除了[http://idpf.org/epub/30/spec/epub30-contentdocs.html#css-writing-modes-excl 下面说的]的direction、unicode-bidi属性，EPUB 3 CSS规则引入CSS Writing Modes Module Level 3http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes规范定义的全部特性，用的是加“-epub-”前缀的属性名称、http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule-dated CSS3WritingModes-20110428定义的语法和http://idpf.org/epub/30/spec/epub30-contentdocs.html#refCSS3WritingModesModule CSS3WritingModes定义的语义。
 
