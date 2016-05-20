@@ -1523,35 +1523,9 @@ PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/
 有可能pls:grapheme匹配某个元素的文本节点（该元素带ssml:ph属性），在这样的情况下，支持PLS和SSML属性（[SML Attributes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)）的  
      阅读系统必须把优先权交给ssml：ph属性提供的任意发音指令。  
 
-#Appendixes A. Schemas，附录A：架构  
+#Appendixes A. JavaScript epubReadingSystem Object，附录A. JavaScript对象epubReadingSystem  
 
-本附录的schemas是规范性的。  
-
-   注  
-   用这些schemas做规范性验证，将需要支持[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refNVDL NVDL]、[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRelaxNG RelaxNG]和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refISOSchematron ISOSchematron]的处理器（processor）。
-   不过应注意，NVDL schema层可以用多通道验证（multi-pass validation）来代替，后者用的是嵌入RELAX NG和独立ISO Schematron schemas。
-   （或译：不过应注意，可以用嵌入RELAX NG和独立ISO Schematron schemas把NVDL schema层用多通道验证（multi-pass validation）来代替。原文：Note, however, that the NVDL schema layer can be substituted by a multi-pass validation using the embedded RELAX NG and ISO Schematron schemas alone.）  
-
-##XHTML Content Document Schema  
-
-XHTML内容文件的schema见于http://www.idpf.org/epub/30/schema/epub-xhtml-30.nvdl。
-
-注意，在验证之前必须拿掉所有的定制data属性[http://www.w3.org/TR/html5/elements.html#embedding-custom-non-visible-data-with-the-data-attributes custom data attributes] (data-*)（原文：Note that all custom data attributes (data-*) must be removed prior to validation）。  
-
-##EPUB Navigation Document Schema  
-
-
-EPUB导航文件的schema见于http://www.idpf.org/epub/30/schema/epub-nav-30.nvdl。
-
-注意，在验证之前必须拿掉所有的定制data属性(data-*)（原文：Note that all custom data attributes (data-*) must be removed prior to validation）。
-
-##SVG Content Document Schema  
-
-SVG内容文件的schema见于：http://www.idpf.org/epub/30/schema/epub-svg-30.nvdl。
-
-=B. JavaScript epubReadingSystem Object   附录B. JavaScript对象epubReadingSystem=
-
-##Syntax 语法## 
+##Syntax 语法   
 
 ReadingSystem = navigator.epubReadingSystem;
 
@@ -1559,8 +1533,7 @@ ReadingSystem = navigator.epubReadingSystem;
 
 epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件（[Scripted Content Document-Reading Sysytem Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）可以查询关于用户的阅读系统的信息。  
 
-该对象暴露有关本阅读系统的一些属性，如名称、版本，也提供了hasFeature方法，调用hasFeature可以确定它支持的特性。 
-
+该对象暴露有关本阅读系统的一些属性，如名称、版本，也提供了hasFeature方法，调用hasFeature可以确定它支持的特性。  
 
 ''例子：显示当前阅读系统名称的JavaScript函数：''  
  alert("Reading System name: " + navigator.epubReadingSystem.name);  
