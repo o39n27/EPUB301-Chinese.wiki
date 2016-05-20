@@ -168,7 +168,7 @@ URI使用海军蓝单格字体。
 ##Namespace prefix mappings，命名空间的前缀映射  
 为方便，整个规范都使用下面的命名空间的前缀映射[XMLNS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refXMLNamespaces)：   
 ![XMLNS，贴图回避表格制作，图片内容和表格内容相同](http://imglf.nosdn.127.net/img/RGwzN2lzcVJ2RGEzYkJDRTBxOWdHaWJGQy9HaGMycURFeHpnWWJUWXFKcEk2QmNLbGVmNXNnPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
-
+（图片内容和下表内容相同）  
  前缀         命名空间URI  
  epub         http://www.idpf.org/2007/ops  
  m          http://www.w3.org/1998/Math/MathML   
@@ -589,8 +589,8 @@ trigger元素把源对象(observer)里确定的事件与指定的目标对象(re
 
 所定义的action值的语义如下：  
 
-show – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为可见。  
-hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1]）属性为隐藏。  
+show – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)）属性为可见。  
+hide – 设置元素的DOM的[visibility](http://www.w3.org/TR/CSS21/visufx.html#propdef-visibility)（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)）属性为隐藏。  
 
     play – 从头开始播放关联的资源(只适用于视频、音频元素)。  
 
@@ -776,7 +776,7 @@ EPUB导航文件是对XHTML内容文件的改编，按定义，是一个有效�
 本改编的导航功能通过对（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）nav元素加以专门化来进行表达。EPUB导航文件的每个nav元素代表一个数据岛——在总体标记里汇集的特殊信息——阅读系统从这里可以提取导航信息。然而，和典型的XML数据岛不一样，nav元素里的信息是人读得懂的（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）文件。  
 
 为了机器可读，EPUB导航文件里nav元素的内容模式被加以限制，只允许常规的XHTML内容文件。  
-请注意导航文件不只是单单为了机器处理。把（导航）文件做成一个XHTML内容文件，可以让它也在EPUB出版物的线性阅读次序里也有用处，不需要生成额外的目录（也就是说，也可以把它加到[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)[[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)]里）。导航文件里定义的组件的显示，可以用[hidden](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性加以控制。[hidden](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性在spine之外对渲染不起作用（即：把组件藏起来不在[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)里显现不是把组件藏起来在阅读系统的定制控制里也不显示）。  
+请注意导航文件不只是单单为了机器处理。把（导航）文件做成一个XHTML内容文件，可以让它也在EPUB出版物的线性阅读次序里也有用处，不需要生成额外的目录（也就是说，也可以把它加到[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)，[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）里）。导航文件里定义的组件的显示，可以用[hidden](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性加以控制。[hidden](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-hidden)属性在spine之外对渲染不起作用（即：把组件藏起来不在[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-spine)里显现不是把组件藏起来在阅读系统的定制控制里也不显示）。  
 不过，设计像这样双重用途的导航文件的时候，得留意机器在提取内容的时候有可能漏掉格式控制。阅读系统在生成定制控制，比如目录，的时候，它有可能从标记里剥离掉脚本、样式和其它HTML格式。如果使用了这样的格式和功能，需要把导航文件也放在线性阅读次序里。另一个设计考虑，是给导航文件的脚本和样式使用渐进增强（[progressive enhancement](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-spine)）技术，以便于内容在非浏览器环境里渲染的时候也保持完整性。  
 
    注
@@ -933,7 +933,7 @@ landmarks nav元素在EPUB导航文件里面是可选的，而且不得出现超
 
 在一些情形下，作者可能希望隐藏内容流里面的部分数据（如阅读系统对spine内容的主要渲染）。典型的例子是分页清单（[list of page breaks](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-def-types-pagelist)），通常都不作为内容流的一部分进行渲染，而是在一个导航用户界面里单独显示给用户。  
 
-虽然可以使用CSS的display属性在具有CSS视口（[CSS Viewports](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport-css)）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)]的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。  
+虽然可以使用CSS的display属性在具有CSS视口（[CSS Viewports](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport-css)）功能的阅读系统里面控制对EPUB导航文件的可视化渲染，并不是所有的阅读系统都提供这样的视口。为了控制在所有的阅读系统上的渲染，作者必须使用[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)的[hidden](http://www.w3.org/TR/html5/Overview.html#the-hidden-attribute)属性来指示导航数据的哪一部分（如有的话）被排除在内容流的渲染之外。hidden属性不影响导航数据在内容流之外的渲染(比如阅读系统提供的专门导航用户界面）。  
 
 ''下面的例子显示一个部分的page-list nav元素。hidden属性在根目录的出现表示整个清单都被排除在内容流的渲染之外。''  
 ```
@@ -1561,7 +1561,7 @@ hasFeature(feature[, version])
 ```
 #####Features 功能  
   
-下表详细列明支持脚本（[spine-level](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)或[container-constrained](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)）的所有阅读系统必须识别的功能。阅读系统可能支持这些功能的某些或全部（更多信息请参看：[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）：
+下表详细列明支持脚本（[spine-level](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)或[container-constrained](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)）的所有阅读系统必须识别的功能。阅读系统可能支持这些功能的某些或全部（更多信息请参看：[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）：  
 
 功能名称大小写敏感。  
 要求的epubReadingSystem功能：  
@@ -1574,7 +1574,7 @@ hasFeature(feature[, version])
  keyboard-events  :装置支持键盘事件，阅读系统把键盘事件传递给文本。  
  spine-scripting  :支持Spine-level脚本。  
 （列表内容与下图重复）：  
-![ 列表内容重复](http://imglf0.nosdn.127.net/img/RGwzN2lzcVJ2RFlQOXhseFFGY1daRWlaYnN5RC9XN2NIbU9LTDVYNWpRT3RBekNta3pSeGRRPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)
+![ 列表内容重复](http://imglf0.nosdn.127.net/img/RGwzN2lzcVJ2RFlQOXhseFFGY1daRWlaYnN5RC9XN2NIbU9LTDVYNWpRT3RBekNta3pSeGRRPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
 如果阅读系统支持本节定义的功能，它都应该返回true，不管被查询的时候没有设置版本参数，还是设置为1.0。否则，它必须返回false。阅读系统开发人员不应该独立于本规范对这些功能的版本号进行修改。  
 
 阅读系统开发人员可以添加其它的功能，但是本规范的将来版本续写本清单的方式有可能导致冲突，或与这些添加不兼容。  
@@ -1587,5 +1587,5 @@ hasFeature(feature[, version])
 
 ##附录C. 致谢与贡献人  
 
-本附录不是规范内容（翻译省略，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-contributors 原文点此]）
+本附录不是规范内容（翻译省略，[原文点此]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#app-contributors)）
 
