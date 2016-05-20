@@ -1415,8 +1415,11 @@ EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module [CSSMultiCol](http
 
 ###Ruby Positioning，旁注位置  
 
-EPUB 3 CSS规则按照下面的定义引入-epub-ruby-position属性：  
+EPUB 3 CSS规则按照下面的定义引入-epub-ruby-position属性：   
 ![Ruby Positioning，注释的位置（与下表内容重复）](http://imglf2.nosdn.127.net/img/RGwzN2lzcVJ2RFoxRVMwT0ovcjVicmo4SStranpKQVZrY1NDdGZsclk4Zlh6OEpBaEVERU1RPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
+
+Ruby Positioning，注释的位置（与下表内容重复）  
+
   Name          : 	-epub-ruby-position  
   Value         : 	over | under | inter-character  
   Initial，初值       : 	over  
@@ -1430,11 +1433,11 @@ EPUB 3 CSS规则按照下面的定义引入-epub-ruby-position属性：
 
 over
 
-    旁注文本放在其基础文本的上方(http://www.w3.org/TR/css3-writing-modes/#over)  
+    旁注文本放在其基础文本的[上方](http://www.w3.org/TR/css3-writing-modes/#over)  
 
 under
 
-    旁注文本放在其基础文本的下方(http://www.w3.org/TR/css3-writing-modes/#under)  
+    旁注文本放在其基础文本的[下方](http://www.w3.org/TR/css3-writing-modes/#under)  
 
 inter-character
    
@@ -1454,22 +1457,26 @@ inter-character
 
 本节只是说明   
 
-W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS为基于XML的发音词典定义语义和语法，以用于自动语音识别和[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts)(TTS)引擎。  
+W3C发音词典规范（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）为基于XML的发音词典定义语义和语法，以用于自动语音识别和[Text-to-speech（TTS）](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-tts)(TTS)引擎。  
 
-下面的各节为放在EPUB出版物里的PLS文件定义合规指标，也为如何把PLS文件和XHTML内容文件进行关联定义了规则。  
+下面的各节为放在EPUB出版物里的PLS文件定义合规指标，也为如何把PLS文件和[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)进行关联定义了规则。  
 
-  注
-  EPUB3合成语音相关功能的更多信息请参看[http://idpf.org/epub/30/spec/epub30-overview.html#sec-tts TTS][EPUB3Overview]。  
+  注  
+  EPUB3合成语音相关功能的更多信息请参看[Text-To-Speech]( http://www.idpf.org/epub/301/spec/epub-overview.html#sec-tts)（[EPUB3Overview]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)）。  
 
-##EPUB Publication Conformance EPUB出版物合规   
+##EPUB Publication Conformance EPUB，出版物合规   
 
-包含PLS文件的时候，合规的阅读系统必须满足所有下面的指标：  
-
-    › PLS文件可以和XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。  
-    › PLS文件和它应用到的XHTML内容文件相关联，必须使用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[http://www.w3.org/TR/html5/Overview.html#the-link-element link]元素，设其rel属性为pronunciation，设其type属性为[http://idpf.org/epub/30/spec/epub30-publications.html#cmt-pls PLS media type](application/pls+xml)。  
-    › 应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[http://www.w3.org/TR/pronunciation-lexicon/#S4.1 the language for which the pronunciation lexicon is relevant]）http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS。   
-    › PLS文件必须满足定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-pls-conf-content PLS Documents — Content Conformance]的内容合规条件。  
-    › PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)[Publications30]的定义进行表达和定位。  
+包含PLS文件的时候，出版物的合规的rendition必须满足所有下面的指标：  
+› 
+PLS文件可以和XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。  
+› 
+PLS文件和它应用到的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）相关联，必须使用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[link]( http://www.w3.org/TR/html5/Overview.html#the-link-element)元素，设其rel属性为pronunciation，设其type属性为[PLS media type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-pls)（application/pls+xml）。  
+› 
+应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[the language for which the pronunciation lexicon is relevant]( http://www.w3.org/TR/pronunciation-lexicon/#S4.1)）（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。   
+› 
+PLS文件必须满足定义在[PLS Documents — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)的内容合规条件。  
+› 
+PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）的定义进行表达和定位。  
 
    例子
 
@@ -1486,17 +1493,18 @@ W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS
 </html>
 ```
 
-##Content Conformance 内容合规##
+##Content Conformance 内容合规  
 
-要能够被视为核心媒体类型资源([http://idpf.org/epub/30/spec/epub30-contentdocs.html#gloss-publication-resource-cmt Core Media Type Resource])，PLS文件必须满足下面所有的指标：<font color='red'>作为核心媒体类型资源的PLS文件必须符合下列所有条件</font>   
+要能够被视为核心媒体类型资源[Core Media Type Resource]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt)，PLS文件必须满足下面所有的指标：<font color='red'>作为核心媒体类型资源的PLS文件必须符合下列所有条件</font>   
 
 文件属性（Document Properties）  
-
-    › 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)[Publications30]里面定义的关于XML合规限制。  
-    › 对PLS文件的RELAX NG schema，它必须是有效的。见：URI http://www.w3.org/TR/pronunciation-lexicon/pls.rng [PLS]。  
+› 
+必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)[Publications30]里面定义的关于XML合规限制。  
+› 
+对PLS文件的RELAX NG schema，它必须是有效的。见：URI http://www.w3.org/TR/pronunciation-lexicon/pls.rng（[PLS]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
 
 文件属性（File Properties）  
-
+	
     › PLS文件的文件名应该使用.pls扩展名。  
 
 ##Reading System Conformance 阅读系统合规   
@@ -1504,7 +1512,7 @@ W3C发音词典规范http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS
 合规的EPUB阅读系统必须满足下面处理PLS文件的全部指标：  
 
    › 有TTS功能的阅读系统，必须支持PLS。
-   › 支持PLS的阅读系统必须按照http://idpf.org/epub/30/spec/epub30-contentdocs.html#refPLS PLS的定义处理PLS文件。  
+   › 支持PLS的阅读系统必须按照（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）的定义处理PLS文件。  
    › 支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes language]）匹配发音词汇相关的语言[PLS]。  
      匹配语言标签的算法定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC5646 BCP47]
    › 如果在给定语言里为给定的字符串目标不止一次指定发音规则，最后出现的规则优先，以这种方式重写前面的发音规则。  
