@@ -1501,29 +1501,33 @@ PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/
 › 
 必须满足[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)[Publications30]里面定义的关于XML合规限制。  
 › 
-对PLS文件的RELAX NG schema，它必须是有效的。见：URI http://www.w3.org/TR/pronunciation-lexicon/pls.rng（[PLS]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
+对PLS文件的RELAX NG schema，它必须是有效的。见：[URI](http://www.w3.org/TR/pronunciation-lexicon/pls.rng)（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
 
 文件属性（File Properties）  
 	
     › PLS文件的文件名应该使用.pls扩展名。  
 
-##Reading System Conformance 阅读系统合规   
+##Reading System Conformance，阅读系统合规   
 
 合规的EPUB阅读系统必须满足下面处理PLS文件的全部指标：  
-
-   › 有TTS功能的阅读系统，必须支持PLS。
-   › 支持PLS的阅读系统必须按照（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）的定义处理PLS文件。  
-   › 支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes language]）匹配发音词汇相关的语言[PLS]。  
-     匹配语言标签的算法定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRFC5646 BCP47]
-   › 如果在给定语言里为给定的字符串目标不止一次指定发音规则，最后出现的规则优先，以这种方式重写前面的发音规则。  
-   › 有可能pls:grapheme匹配某个元素的文本节点（该元素带ssml:ph属性），在这样的情况下，支持PLS和SSML属性([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-ssml-attrib SSML Attributes])的  
+   › 
+有TTS功能的阅读系统，必须支持PLS。
+   › 
+支持PLS的阅读系统必须按照（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）的定义处理PLS文件。  
+   › 
+支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[language]( http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes)）（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）匹配[发音词汇相关的语言]( http://www.w3.org/TR/pronunciation-lexicon/#S4.1)（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
+     匹配语言标签的算法定义在[BCP47]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC5646)  
+   › 
+如果在给定语言里为给定的字符串目标不止一次指定发音规则，最后出现的规则优先，以这种方式重写前面的发音规则。  
+   › 
+有可能pls:grapheme匹配某个元素的文本节点（该元素带ssml:ph属性），在这样的情况下，支持PLS和SSML属性（[SML Attributes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)）的  
      阅读系统必须把优先权交给ssml：ph属性提供的任意发音指令。  
 
 #Appendixes A. Schemas，附录A：架构  
 
 本附录的schemas是规范性的。  
 
-   注
+   注  
    用这些schemas做规范性验证，将需要支持[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refNVDL NVDL]、[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refRelaxNG RelaxNG]和[http://idpf.org/epub/30/spec/epub30-contentdocs.html#refISOSchematron ISOSchematron]的处理器（processor）。
    不过应注意，NVDL schema层可以用多通道验证（multi-pass validation）来代替，后者用的是嵌入RELAX NG和独立ISO Schematron schemas。
    （或译：不过应注意，可以用嵌入RELAX NG和独立ISO Schematron schemas把NVDL schema层用多通道验证（multi-pass validation）来代替。原文：Note, however, that the NVDL schema layer can be substituted by a multi-pass validation using the embedded RELAX NG and ISO Schematron schemas alone.）  
