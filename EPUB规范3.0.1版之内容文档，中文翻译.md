@@ -1304,7 +1304,7 @@ EPUB 3 CSS规则的样式基础是[CSS2.1](http://www.idpf.org/epub/301/spec/epu
 
 ###CSS 2.0   
 
-EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.html#lists) （[CSS2.0](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS20)）了下面的值，供list-style-type属性使用：  
+EPUB 3 CSS规则[定义](http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.html#lists) （[CSS2.0](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS20)）了下面的值，供list-style-type属性使用：  
 
 *    cjk-ideographic
 *    hebrew
@@ -1329,12 +1329,12 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
 
 ###CSS Fonts Level 3，CSS三级字体  
 
-采用[CSS3Fonts-20110324]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule-dated)定义的语法和 [CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)定义的语义，EPUB3的CSS规则引入@font-face规则和描述符，二者的定义见“CSS Fonts Module Level 3”（[CSS3Fonts]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)）规范。  
+采用[CSS3Fonts-20110324](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule-dated)定义的语法和 [CSS3Fonts](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)定义的语义，EPUB3的CSS规则引入@font-face规则和描述符，二者的定义见“CSS Fonts Module Level 3”（[CSS3Fonts](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3FontsModule)）规范。  
  
-带CSS视口（[viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）的阅读系统必须支持使用@font-face规则嵌入的 [OpenType]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOpenType)和 [WOFF]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refWOFF)字体。  
+带CSS视口（[viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport)）的阅读系统必须支持使用@font-face规则嵌入的 [OpenType](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOpenType)和 [WOFF](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refWOFF)字体。  
 
-   注
-   关于字体备选处理要求，请参看[Embedded Font Intrinsic Fallback]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-resources-font-fallback)（嵌入字体固有备选）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
+   注  
+   关于字体备选处理要求，请参看[Embedded Font Intrinsic Fallback](http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-resources-font-fallback)（嵌入字体固有备选）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 此外，阅读系统至少必须支持下面的@font-face字体描述符：
 
@@ -1344,14 +1344,14 @@ EPUB 3 CSS规则[定义]( http://www.w3.org/TR/2008/REC-CSS2-20080411/generate.h
 *    src
 *    unicode-range 
 
-为了向前兼容不支持[@font-face]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)规则的EPUB2阅读系统，作者应该使用font-family属性引用通用字体。  
+为了向前兼容不支持[@font-face](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-fonts)规则的EPUB2阅读系统，作者应该使用font-family属性引用通用字体。  
 
-   注
-   关于阅读系统字体混淆方面的要求，请参看[Resource Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)（[OCF3]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3)）。
+   注  
+   关于阅读系统字体混淆方面的要求，请参看[Resource Obfuscation](http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)（[OCF3](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3)）。
 
 ###CSS Text Level 3，CSS三级文本  
 
-EPUB 3 CSS 规则采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了“-epub-”前缀版（此行文的原文，和前面“CSS三级字体”的原文有完全一样的句式）。
+EPUB 3 CSS 规则采用[CSS3Text-20110412](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，为来自CSS Text Level 3[CSS3Text](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了“-epub-”前缀版（此行文的原文，和前面“CSS三级字体”的原文有完全一样的句式）。
 
 *    -epub-hyphens*
 *    -epub-line-break
@@ -1360,14 +1360,14 @@ EPUB 3 CSS 规则采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/ep
 
 .* -epub-hyphens属性不包括对all值的支持。  
 
-EPUB 3 CSS 规则 为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了
-此外，采用[CSS3Text-20110412]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，EPUB 3 CSS 规则还从CSS Text Level 3引入了无前缀的text-transform属性。例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀（分别是-epub-fullwidth和-epub-fullsize-kana）。  
+EPUB 3 CSS 规则 为来自CSS Text Level 3[CSS3Text](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)规范的下列属性引入了
+此外，采用[CSS3Text-20110412](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text-dated)定义的语法和[CSS3Text](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Text)定义的语义，EPUB 3 CSS 规则还从CSS Text Level 3引入了无前缀的text-transform属性。例外情形是fullwidth和fullsize-kana值，它们在EPUB 3 CSS 规则里有前缀（分别是-epub-fullwidth和-epub-fullsize-kana）。  
 请注意，EPUB3修订后，CSS三级文本（CSS Text Level 3）放弃了对fullsize-kana值的支持。EPUB CSS3规则保留了这个值，但对其语义做如下定义：  
 -epub-fullsize-kana  
-> 	该值表示对HIRAGANA或者KATAKANA 字符的映射，如[Appendix B, -epub-fullsize-kana Character Mapping Reference]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#fullsize-kana-char-mapping)所示。这个值专用于日语注释文本。 
+> 	该值表示对HIRAGANA或者KATAKANA 字符的映射，如[Appendix B, -epub-fullsize-kana Character Mapping Reference](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#fullsize-kana-char-mapping)所示。这个值专用于日语注释文本。 
 
 ###CSS Text Decoration Level 3，CSS文本三级装饰  
-采用[CSS3TextDecoration-20130103]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration-dated)定义的语法和[CSS3TextDecoration]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)定义的语义，EPUB 3 CSS 规则从CSS Text Decoration Level 3（[CSS3TextDecoration]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)）的下列属性引入了-epub-前缀版。   
+采用[CSS3TextDecoration-20130103](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration-dated)定义的语法和[CSS3TextDecoration](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)定义的语义，EPUB 3 CSS 规则从CSS Text Decoration Level 3（[CSS3TextDecoration](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3TextDecoration)）的下列属性引入了-epub-前缀版。   
 
 -epub-text-emphasis
 
@@ -1381,19 +1381,19 @@ EPUB 3 CSS 规则 为来自CSS Text Level 3[CSS3Text]( http://www.idpf.org/epub/
 
 ###CSS Writing Modes，CSS写作模式  
 
-除了[下面说的]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#css-writing-modes-excl)的direction、unicode-bidi属性，EPUB 3 CSS规则引入定义在CSS Writing Modes Module Level 3[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)规范的所有功能，用的是带“-epub-”前缀的属性名称、[CSS3WritingModes-20110428]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-dated)定义的语法和[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)定义的语义。此外，按照[CSS3WritingModes-20121115]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的规定，"sideways"和"mixed"都可以是-epub-text-orientation属性的许可值。本属性的其它值都作废，如"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal" 以及"auto"。  
+除了[下面说的](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#css-writing-modes-excl)的direction、unicode-bidi属性，EPUB 3 CSS规则引入定义在CSS Writing Modes Module Level 3[CSS3WritingModes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)规范的所有功能，用的是带“-epub-”前缀的属性名称、[CSS3WritingModes-20110428](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-dated)定义的语法和[CSS3WritingModes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)定义的语义。此外，按照[CSS3WritingModes-20121115](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的规定，"sideways"和"mixed"都可以是-epub-text-orientation属性的许可值。本属性的其它值都作废，如"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal" 以及"auto"。  
 
-	 注 
-	 	"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal"和"auto"的语义分别对应于[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的"mixed"、"sideways-right"、"sideways-left"、"sideways"和"use-glyph-orientation"。  
+	 注  
+	 	"vertical-right"、"rotate-right"、"rotate-left"、"rotate-normal"和"auto"的语义分别对应于[CSS3WritingModes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的"mixed"、"sideways-right"、"sideways-left"、"sideways"和"use-glyph-orientation"。  
 
--epub-text-combine属性不再使用，增加了来自[CSS3WritingModes-20121115]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的-epub-text-combine-horizontal属性。  
+-epub-text-combine属性不再使用，增加了来自[CSS3WritingModes-20121115](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule-new-dated)的-epub-text-combine-horizontal属性。  
 
 	注  
 	 -epub-text-combine属性的值可以映射到-epub-text-combine-horizontal，方式如下： 'none'到'none'、'horizontal'到'all'。'horizontal <number>'语法算出错。  
-[CSS3WritingModes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的unicode-bidi和direction属性没有被引入EPUB 3 CSS规则。作者应该使用适当的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向性信息。  
+[CSS3WritingModes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3WritingModesModule)的unicode-bidi和direction属性没有被引入EPUB 3 CSS规则。作者应该使用适当的[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)标记来表达方向性信息。  
 
 ### Selectors  
-EPUB 3 CSS 规则引入 [Selectors]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSelectors)规范里对Selectors Level 3的支持。  
+EPUB 3 CSS 规则引入 [Selectors](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refSelectors)规范里对Selectors Level 3的支持。  
 
 ###Media Queries，媒体查询  
 
@@ -1405,10 +1405,10 @@ EPUB 3 CSS规则引入定义在[CSS Namespaces](http://www.idpf.org/epub/301/spe
 ###CSS Multi-Column Layout  
 EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module [CSSMultiCol](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Multicol)规范的全部特性，column-span属性除外。
 
-    注意
+    小心  
     作者在溢出的情形下，不要依靠column行为，因为它不稳定，还有可能变化。
 
-    注意
+    小心  
     分页算法在CSS里没有完全定义。因此作者要有思想准备具体的分页点在各个阅读系统不一样。   
  
 阅读系统必须把oeb-column-number属性作为column-count属性的别名来对待。oeb-column-number属性的使用在EPUB样式表里面被废除了。下一个EPUB主要改版有可能去掉这个合规要求。  
@@ -1416,15 +1416,15 @@ EPUB 3 CSS规则引入定义在CSS Multi-column Layout Module [CSSMultiCol](http
 ###Ruby Positioning，旁注位置  
 
 EPUB 3 CSS规则按照下面的定义引入-epub-ruby-position属性：  
-
-  Name          : 	-epub-ruby-position
-  Value         : 	over | under | inter-character
-  Initial       : 	over
-  Applies to    : 	ruby text elements
-  Inherited     : 	yes
-  Percentages   : 	N/A
-  Media         : 	visual
-  Computed value: 	as specified
+![Ruby Positioning，注释的位置（与下表内容重复）](http://imglf2.nosdn.127.net/img/RGwzN2lzcVJ2RFoxRVMwT0ovcjVicmo4SStranpKQVZrY1NDdGZsclk4Zlh6OEpBaEVERU1RPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)  
+  Name          : 	-epub-ruby-position  
+  Value         : 	over | under | inter-character  
+  Initial，初值       : 	over  
+  Applies to，应用于    : 	ruby text elements  
+  Inherited，继承     : 	yes  
+  Percentages，百分百   : 	N/A  
+  Media，媒体         : 	visual  
+  Computed value，得出的值: 	as specified  
 
 这个属性控制旁注文本相对于其基础文本的摆放。值的意义如下：  
 
@@ -1440,37 +1440,13 @@ inter-character
    
     旁注文本放在其基础文本的右方(该值的典型用法，是Bopomofo注音符号旁注)。  
 
-   注 
-   在[CSS3Ruby]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Ruby)，-epub-ruby-position属性将成为ruby-position属性的别名。  
+   注   
+   在[CSS3Ruby](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Ruby)，-epub-ruby-position属性将成为ruby-position属性的别名。  
 
-###Display Property Values oeb-page-head and oeb-page-foot（显示属性值 oeb-page-head、oeb-page-foot）  
+###Display Property Values oeb-page-head and oeb-page-foot（显示属性值 oeb-page-head、oeb-page-foot，已废弃）  
 
-除了[CSS2.1](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS21)的9.2.4节([http://www.w3.org/TR/CSS2/visuren.html#display-prop Section 9.2.4]为display属性定义的标准值，EPUB样式表还可以指定oeb-page-head和oeb-page-foot值。
-
-
-阅读系统应该把某元素display: oeb-page-head的赋值内容只是表达为标题，把display: oeb-page-foot的赋值内容只是表达为注脚。两个都不能简单地当作inline或block加以表达。本规范没有定义阅读系统表达标题和注脚的方式(如，可以把它们根据打印布局渲染在固定的位置，或当只有有限屏幕空间可用的时候，只在需要的情况下才把它们弹出来）。  
-
-为了页面布局的目的，这些显示值类似于有固定位置的块框（block boxes）(即：fixed或absolute的位置值)。也就是说，把它们从正常流里面移了出来，并生成一个有自己的内容流的新块框。块框边空、填充以及其它特征的确定，是仿佛该元素有position: fixed组一样。  
-
-在同一个上下文里，如果在元素前面指定的标记正在被执行(例如，在分页上下文的同一页，或在滚动上下文的同一个视口），就不要把该元素的display: oeb-page-head或display: oeb-page-foot赋值视为有效。一旦生效，直到下面的条件之一为真才失效：  
-
-*    另一个header或footer (分别)生效，或  
-*    其父元素不再有要表达的部分。  
-
-例如，当按照合适的样式表设置渲染到一个屏幕的时候，一旦div容器前面不再有内容显示，下面例子里的myhead类div元素马上变成标题，并且当那个div不再可见的时候失效：  
-
- ```
- <div>
-   <div class="myhead" style="display: none; display: oeb-page-head">
-      The OEB Publication Structure: Introduction
-   </div>
-   <h2>Introduction</h2>
-   <p>…</p>
-</div>
- ```
-
-   注
-   在前面的例子，display属性把自己的值先设置为none，再设置为oeb-page-head，以确保不支持该特性的阅读系统不显示内容。任何时候设置oeb-page-head或oeb-page-foot的值，都建议这样做。  
+废弃了oeb-page-head和oeb-page-foot这两个值，需要这将来的EPUB版本里移除或者替代掉。  
+作者可以继续在EPUB样式表里包含这些值来定义标题和脚注。更多信息请参考[ConteentDocs30](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refContentDocs30)里的[oeb-page-head oeb-page-foot definitions](http://www.idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css-oeb-head-foot)。    
 
 #PLS Documents  
 
