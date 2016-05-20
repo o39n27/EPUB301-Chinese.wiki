@@ -1431,17 +1431,14 @@ Ruby Positioning，注释的位置（与下表内容重复）
 
 这个属性控制旁注文本相对于其基础文本的摆放。值的意义如下：  
 
-over
+Over  
+旁注文本放在其基础文本的[上方](http://www.w3.org/TR/css3-writing-modes/#over)  
 
-    旁注文本放在其基础文本的[上方](http://www.w3.org/TR/css3-writing-modes/#over)  
+Under  
+旁注文本放在其基础文本的[下方](http://www.w3.org/TR/css3-writing-modes/#under)  
 
-under
-
-    旁注文本放在其基础文本的[下方](http://www.w3.org/TR/css3-writing-modes/#under)  
-
-inter-character
-   
-    旁注文本放在其基础文本的右方(该值的典型用法，是Bopomofo注音符号旁注)。  
+inter-character   
+旁注文本放在其基础文本的右方(该值的典型用法，是Bopomofo注音符号旁注)。  
 
    注   
    在[CSS3Ruby](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refCSS3Ruby)，-epub-ruby-position属性将成为ruby-position属性的别名。  
@@ -1462,7 +1459,7 @@ W3C发音词典规范（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs
 下面的各节为放在EPUB出版物里的PLS文件定义合规指标，也为如何把PLS文件和[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)进行关联定义了规则。  
 
   注  
-  EPUB3合成语音相关功能的更多信息请参看[Text-To-Speech]( http://www.idpf.org/epub/301/spec/epub-overview.html#sec-tts)（[EPUB3Overview]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)）。  
+  EPUB3合成语音相关功能的更多信息请参看[Text-To-Speech](http://www.idpf.org/epub/301/spec/epub-overview.html#sec-tts)（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)）。  
 
 ##EPUB Publication Conformance EPUB，出版物合规   
 
@@ -1470,13 +1467,13 @@ W3C发音词典规范（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs
 › 
 PLS文件可以和XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）关联。每个XHTML内容文件可以含有0到多个PLS文件关联。  
 › 
-PLS文件和它应用到的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）相关联，必须使用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[link]( http://www.w3.org/TR/html5/Overview.html#the-link-element)元素，设其rel属性为pronunciation，设其type属性为[PLS media type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-pls)（application/pls+xml）。  
+PLS文件和它应用到的XHTML内容文件（[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-content-document-epub-xhtml)）相关联，必须使用（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）的[link](http://www.w3.org/TR/html5/Overview.html#the-link-element)元素，设其rel属性为pronunciation，设其type属性为[PLS media type](http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-pls)（application/pls+xml）。  
 › 
-应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[the language for which the pronunciation lexicon is relevant]( http://www.w3.org/TR/pronunciation-lexicon/#S4.1)）（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。   
+应该为每个PLS link指定link元素的hreflang属性，指定之后，其值必须匹配相关语音词汇的语言（[the language for which the pronunciation lexicon is relevant](http://www.w3.org/TR/pronunciation-lexicon/#S4.1)）（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。   
 › 
-PLS文件必须满足定义在[PLS Documents — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)的内容合规条件。  
+PLS文件必须满足定义在[PLS Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)的内容合规条件。  
 › 
-PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）的定义进行表达和定位。  
+PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conf)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）的定义进行表达和定位。  
 
    例子
 
@@ -1495,7 +1492,7 @@ PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/
 
 ##Content Conformance 内容合规  
 
-要能够被视为核心媒体类型资源[Core Media Type Resource]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt)，PLS文件必须满足下面所有的指标：<font color='red'>作为核心媒体类型资源的PLS文件必须符合下列所有条件</font>   
+要能够被视为核心媒体类型资源[Core Media Type Resource](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-publication-resource-cmt)，PLS文件必须满足下面所有的指标：<font color='red'>作为核心媒体类型资源的PLS文件必须符合下列所有条件</font>   
 
 文件属性（Document Properties）  
 › 
@@ -1504,7 +1501,6 @@ PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/
 对PLS文件的RELAX NG schema，它必须是有效的。见：[URI](http://www.w3.org/TR/pronunciation-lexicon/pls.rng)（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
 
 文件属性（File Properties）  
-	
     › PLS文件的文件名应该使用.pls扩展名。  
 
 ##Reading System Conformance，阅读系统合规   
@@ -1515,82 +1511,81 @@ PLS文件必须按照[EPUB Publication-Content Conformance](http://www.idpf.org/
    › 
 支持PLS的阅读系统必须按照（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）的定义处理PLS文件。  
    › 
-支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[language]( http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes)）（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）匹配[发音词汇相关的语言]( http://www.w3.org/TR/pronunciation-lexicon/#S4.1)（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
-     匹配语言标签的算法定义在[BCP47]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC5646)  
+支持PLS的阅读系统必须把提供的发音指令应用到当前XHTML内容文件的所有文本节点，该内容文件的语言（[language](http://www.w3.org/TR/html5/Overview.html#the-lang-and-xml:lang-attributes)）（[HTML5](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refHTML5)）匹配[发音词汇相关的语言](http://www.w3.org/TR/pronunciation-lexicon/#S4.1)（[PLS](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPLS)）。  
+     匹配语言标签的算法定义在[BCP47](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refRFC5646)  
    › 
 如果在给定语言里为给定的字符串目标不止一次指定发音规则，最后出现的规则优先，以这种方式重写前面的发音规则。  
    › 
-有可能pls:grapheme匹配某个元素的文本节点（该元素带ssml:ph属性），在这样的情况下，支持PLS和SSML属性（[SML Attributes]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)）的  
+有可能pls:grapheme匹配某个元素的文本节点（该元素带ssml:ph属性），在这样的情况下，支持PLS和SSML属性（[SML Attributes](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib)）的  
      阅读系统必须把优先权交给ssml：ph属性提供的任意发音指令。  
 
-#Appendixes A. JavaScript epubReadingSystem Object，附录A. JavaScript对象epubReadingSystem  
-
-##Syntax 语法   
-
+##附录A. JavaScript对象epubReadingSystem  
+###Syntax 语法   
 ReadingSystem = navigator.epubReadingSystem;
 
-##Description，描述  
+###Description，描述  
+epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件（[Scripted Content Document-Reading Sysytem Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）可以查询关于[用户](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-user)的[阅读系统](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-epub-reading-system)的信息。  
 
-epubReadingSystem对象提供一个界面，通过本界面脚本化内容文件（[Scripted Content Document-Reading Sysytem Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）可以查询关于用户的阅读系统的信息。  
-
-该对象暴露有关本阅读系统的一些属性，如名称、版本，也提供了hasFeature方法，调用hasFeature可以确定它支持的特性。  
+该对象暴露有关本阅读系统的一些属性（[properties](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#app-ers-properties)），如名称、版本，也提供了[hasFeature](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#app-ers-hasFeature)方法，调用hasFeature可以确定它支持的特性。  
 
 ''例子：显示当前阅读系统名称的JavaScript函数：''  
  alert("Reading System name: " + navigator.epubReadingSystem.name);  
 
-##Properties，属性  
-
+###Properties，属性  
 必须提供下面的属性，可用来提取关于阅读系统的信息。  
 
-要求的epubReadingSystem属性  
-
- Name 	     ：Description
- name 	     ：返回代表阅读系统名称的字符串值(如：AnReader，iBooks， Kindle)。
- version      ：返回代表阅读系统版本的字符串值(如：1.0, 2.1.1)。 
- layoutStyle  ：返回代表阅读系统内容布局风格的字符串值； 
+要求的epubReadingSystem属性:  
+![与下表内容重复](http://nos.netease.com/imglf1/img/RGwzN2lzcVJ2RFlQOXhseFFGY1daRm1tN2FCRFNMK05Wck9SQXNNYTVmTUFFS2dQMFpET1RRPT0.png?imageView&thumbnail=500x0)  
+（插图与下表内容重复）  
+ Name 	     ：Description  
+ name 	     ：返回代表阅读系统名称的字符串值(如：AnReader，iBooks， Kindle)。  
+ version      ：返回代表阅读系统版本的字符串值(如：1.0, 2.1.1)。   
+ layoutStyle  ：返回代表阅读系统内容布局风格的字符串值；   
               ：阅读系统通常返回paginated或scrolling其中一个值，但也可能为它支持的所有其它标记格式定义值。  
 
-##Methods，方法  
+###Methods，方法  
+####hasFeature，  
 
-###hasFeature，  
-
-####Syntax，语法  
-
+#####Syntax，语法  
 hasFeature(feature[, version])  
 
-####Description，说明  
-
+#####Description，说明  
 对于识别的功能性，hasFeature方法返回一个boolean值，表明是否有支持的版本。  
-
 如果含有可选的version参数，返回值表明仅仅支持指定的版本。   
-
-''例子，显示当前阅读系统是否支持脚本对DOM进行操作的JavaScript函数。'  '
-
+如阅读系统识别不了这个功能，方法返回undefined。  
+''例子，显示当前阅读系统是否支持脚本对DOM进行操作的JavaScript函数。''  
+```
  var feature = "dom-manipulation";
  var conformTest = navigator.epubReadingSystem.hasFeature(feature);
  alert("Feature " + feature + " supported?: " + conformTest); 
-
-####Features 功能  
+```
+#####Features 功能  
   
-下表详细列明支持脚本([http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-context spine-level]或[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-scripted-context container-constrained])的所有阅读系统必须识别的功能。阅读系统可能支持这些功能的某些或全部(更多信息请参看：[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs))：
+下表详细列明支持脚本（[spine-level](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)或[container-constrained](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-context)）的所有阅读系统必须识别的功能。阅读系统可能支持这些功能的某些或全部（更多信息请参看：[Scripted Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content-rs-reqs)）：
 
-特性名称大小写敏感。
+功能名称大小写敏感。  
+要求的epubReadingSystem功能：  
 
-要求的epubReadingSystem功能：
+ Name 	 	 ：Description  
+ dom-manipulation ：脚本可以改变文件DOM的结构(只适用于spine-level脚本)。  
+ layout-changes   :脚本可以修改影响内容布局的属性和CSS样式(只适用于spine-level脚本)。  
+ touch-events 	 :装置支持触摸事件，阅读系统把触摸事件传递给文本。   
+ mouse-events 	 :装置支持鼠标事件，阅读系统把鼠标事件传递给文本。  
+ keyboard-events  :装置支持键盘事件，阅读系统把键盘事件传递给文本。  
+ spine-scripting  :支持Spine-level脚本。  
+（列表内容与下图重复）：  
+![ 列表内容重复](http://imglf0.nosdn.127.net/img/RGwzN2lzcVJ2RFlQOXhseFFGY1daRWlaYnN5RC9XN2NIbU9LTDVYNWpRT3RBekNta3pSeGRRPT0.png?imageView&thumbnail=500x0&quality=96&stripmeta=0&type=jpg)
+如果阅读系统支持本节定义的功能，它都应该返回true，不管被查询的时候没有设置版本参数，还是设置为1.0。否则，它必须返回false。阅读系统开发人员不应该独立于本规范对这些功能的版本号进行修改。  
 
- Name 	 	 ：Description
- dom-manipulation ：脚本可以改变文件DOM的结构(只适用于spine-level脚本)。
- layout-changes   :脚本可以修改影响内容布局的属性和CSS样式(只适用于spine-level脚本)。
- touch-events 	 :装置支持触摸事件，阅读系统把触摸事件传递给文本。 
- mouse-events 	 :装置支持鼠标事件，阅读系统把鼠标事件传递给文本。
- keyboard-events  :装置支持键盘事件，阅读系统把键盘事件传递给文本。
- spine-scripting  :支持Spine-level脚本。
+阅读系统开发人员可以添加其它的功能，但是本规范的将来版本续写本清单的方式有可能导致冲突，或与这些添加不兼容。  
 
-如果阅读系统支持本节定义的功能，它都应该返回true，不管被查询的时候没有设置版本参数，还是设置为1.0。否则，它必须返回false。阅读系统开发人员不应该独立于本规范对这些功能的版本号进行修改。 
+##附录B.-epub-fullsize-kana字符映射参考  
+本节是说明。  
+下表为[text-transform](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#css-propdef-text-transform)属性的值-epub-fullsize-kana提供字符映射。
+（直接链接到原文，翻译略，表为日语假名字母表。）  
+[日语假名字符映射](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#fullsize-kana-char-mapping)  
 
-阅读系统开发人员可以添加其它的功能，但是本规范的将来版本续写本清单的方式有可能导致冲突，或与这些添加不兼容。
-
-=C. Acknowledgements and Contributors   附录C. 致谢与贡献人=
+##附录C. 致谢与贡献人  
 
 本附录不是规范内容（翻译省略，[http://idpf.org/epub/30/spec/epub30-contentdocs.html#app-contributors 原文点此]）
 
