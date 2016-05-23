@@ -880,22 +880,22 @@ toc nav元素里面li元素的顺序必须与每个目标EPUB内容文档（[ ta
 
 toc nav元素必须在EPUB导航文档正好出现一次。  
  
-   注
-   toc nav元素对应于被取代的NCX[OPF2](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOPF2)的navMap元素。  
+   注  
+   Toc的nav元素对应于被取代的NCX（[OPF2](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOPF2)）的navMap元素。  
 
 #####**The page-list nav Element**，page-list nav元素   
 
 page-list nav元素是分页信息容器。它提供到出版物内容里面的位置，对应于渲染源里面的页面边界位置，渲染源是本EPUB出版物所代表的。  
-EPUB导航文件里page-list nav元素是可选的，而且不得超过一个。
+EPUB导航文件里page-list nav元素是可选的，而且不得超过一个。  
 
-page-list nav结构里面所含的li元素顺序应该与每个EPUB目标内容文件（[targeted EPUB Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-nav-a-href)）的实际页面顺序相匹配，并且按照rendition的[spine](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-spine)里面的内容文件顺序。 
+page-list nav结构里面所含的li元素顺序应该与每个EPUB目标内容文件（[targeted EPUB Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#confreq-nav-a-href)）的实际页面顺序相匹配，并且按照rendition的[spine](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-spine)里面的内容文件顺序。  
 
 page-list nav元素只包含一个单独的ol子元素(即，它应该是平清单，而不是导航项目的嵌套结构）。  
 
-   注
+   注  
    page-list nav元素对应于被取代了的NCX（[OPF2](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOPF2)）的pageList元素。  
 
-   注 
+   注   
    dc:source元素提供一个手段，指定所给分页信息要加载到的出版物源。   
 
 #####**The landmarks nav Element**，landmark元素  
