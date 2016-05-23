@@ -1155,7 +1155,7 @@ EPUB阅读系统对脚本的支持是可选的。支持脚本的阅读系统必�
 › 
 它feature可能把脚本化内容文件根据[HTML5](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-CONTENTDOCS.HTML#REFHTML5)渲染成互动、脚本化的用户代理。  
 › 
-它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸（注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制（请参看[dom-manipulation feature](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#feature-dom-manipulation)））。  
+它不得允许容器限制脚本（container-constrained script）修改父内容文件的DOM，或出版物里的其它内容，也不得允许它变动容盛矩形的尺寸（注意：即使脚本不是容器限制的，阅读系统也可对修改施以限制，请参看[dom-manipulation feature](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#feature-dom-manipulation)）。  
 › 
 它可以在执行过程中对提供的脚本施加其它限制（如限制网络）。  
 › 
