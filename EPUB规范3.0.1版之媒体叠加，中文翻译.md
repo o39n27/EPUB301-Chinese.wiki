@@ -4,25 +4,20 @@
 ###Purpose and Scope，目的与范围  
 本节是说明。  
 
-本EPUB媒体覆盖规范3.0为了同步表达EPUB内容文件和声频，对[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refSMIL SMIL] (Synchronized Multimedia Integration Language，多媒体同步集成语言)、包文件、EPUB®样式表和EPUB内容文件加以规范。
+本规范，即EPUB媒体覆盖3.0.1，为了同步音频和EPUB内容文件的表达，对[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)（Synchronized Multimedia Integration Language，多媒体同步集成语言）、包文件（[Package Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)）、EPUB®样式表（[EPUB®Style Sheet]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-stylesheet)）和EPUB内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）加以规范。  
 
-本EPUB Open Container Format (OCF) 3.0规范定义文件格式和处理模式，以封装一组相关资源到单一文件容器。这组资源由一到多个EPUB®出版物组成。 
-
-本规范是构成EPUB3的一组相关规范中的一个，是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。它的阅读、理解不能离开构成EPUB3的其它规格： 
-
-*     [[EPUB 3.0 概述]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refEPUB3Overview EPUB3Overview]），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。
-
-*     [[EPUB 3.0 出版物]]（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)），为EPUB出版物定义发行级别的语义和总体合规要求；
-
-*     [[EPUB 3.0 内容文档]]（[http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3 ContentDocs30]），为用于EPUB出版物内容的XHTML，SVG和CSS加以定义。 
-
-*     [[EPUB 3.0 开放容器格式]]（OCF）（[http://idpf.org/epub/30/spec/epub30-publications.html#refOCF30 OCF3]），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器对格式和处理模型进行定义。
+本规范是构成EPUB3的一组相关规范中的一个，是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。对本规范的阅读、理解不能离开构成EPUB3的其它规格：   
+*   EPUB3 Overview，EPUB3概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
+*   EPUB Publications3.0.1，出版物301（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），为EPUB出版物的每个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)定义出版物级别的语义和总体合规要求。   
+*     EPUB内容文档3.0.1（[ContentDocs301](http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3)，为用于EPUB出版物内容的XHTML，SVG和CSS加以定义。   
+*     EPUB Open Container Format(OCF)3.0.1，开放容器格式（OCF）3.0.1（[OCF301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refOCF3)），为封装一组相关的资源到一个单一文件（ZIP）的EPUB容器（[EPUB Container](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-container)）对格式和处理模型进行定义。  
 
 ###Relationship to Other Specifications，与其它规范的关系  
 
 本节是说明。 
 
-本规范依赖于[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refSMIL SMIL]的一个子集，自其派生出EPUB媒体叠加的元素和属性，定义见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-overlays-def Media Overlay Document Definition]。
+本规范依赖于[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的一个子集，自其派生出EPUB媒体叠加的元素和属性，定义见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-overlays-def Media Overlay Document Definition]。  
+
 ###Relationship to Other Specifications，和其它规范的关系  
 ###Terminology，术语  
 
@@ -119,7 +114,7 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
 
 本节只是说明 
 
-带有同步声频叙述特色的书见于为阅读阻碍人士（制作）的主流电子书、教育工具和电子书格式。在EPUB3，这些类型的书使用媒体叠加文件来制作，对预录制的声频叙述描述定位、以及如何与EPUB内容文件标记相关联。媒体叠加的文件格式被定义为[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refSMIL SMIL]的子集，这是W3C推荐用于在XML里同步多媒体信息的。 
+带有同步声频叙述特色的书见于为阅读阻碍人士（制作）的主流电子书、教育工具和电子书格式。在EPUB3，这些类型的书使用媒体叠加文件来制作，对预录制的声频叙述描述定位、以及如何与EPUB内容文件标记相关联。媒体叠加的文件格式被定义为[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的子集，这是W3C推荐用于在XML里同步多媒体信息的。 
 
 媒体叠加特性的设计，对不支持该特性的EPUB阅读系统是透明的。在EPUB出版物里添加媒体叠加，并不影响那些不识别媒体叠加的阅读系统把该出版物作为“正常的”EPUB出版物进行渲染的能力。
 
