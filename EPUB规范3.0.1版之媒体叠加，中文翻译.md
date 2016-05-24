@@ -88,86 +88,8 @@ EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用
 使用EPUB阅读系统消费EPUB出版物的个体。   
 
 #### EPUB Reading System (or Reading System)，EPUB阅读系统   
-按照与EPUB3本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
- 
+按照与EPUB3本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
 
-
-'''EPUB Publication， EPUB出版物'''  
-
-含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 成套规范sibling specifications]定义 。
-
-'''Publication Resource，出版物资源'''
-
-包含内容或指导的资源，用于EPUB出版物的逻辑和渲染。缺了这些资源，出版物有可能不按照作者所打算的渲染。出版物资源的例子有包文件（Package Document）、EPUB内容文件（Content Documents）、 EPUB 样式表（Style Sheets）、声频视频、图像、嵌入字体和脚本 。
-
-除了包文件本身，出版物资源都应该列在manifest，且必须——除非在[http://idpf.org/epub/30/spec/epub30-publications.html#sec-resource-locations Publication Resource Locations]另有规定——捆绑在EPUB容器文件。 
-
-不是出版物资源的资源例子包括：[http://idpf.org/epub/30/spec/epub30-publications.html#sec-link-elem Package Document link]元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
-(例如，由[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-a-element a]元素的href属性引用的)。
-
-'''EPUB Content Document，EPUB内容文件'''
-
-符合EPUB内容文件定义之一([http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-xhtml XHTML] 或 [http://idpf.org/epub/30/spec/epub30-overview.html#gloss-content-document-epub-svg SVG])的出版物资源。
-EPUB内容文件是核心媒体类型资源，因此可以不加[http://idpf.org/epub/30/spec/epub30-publications.html#sec-fallback-processing-flow fallbacks]就放入EPUB出版(Publication)。
-
-'''XHTML Content Document，XHTML内容文件'''
-
-符合[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)描述，定义在[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml XHTML Content Documents]的EPUB内容文件。
-
-XHTML内容文件使用[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)的[http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax XHTML syntax]语法. 
-
-'''SVG Content Document，SVG内容文件''' 
-符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-svg SVGContent Document]里所列明之限制的EPUB内容文件。
-
-'''EPUB Navigation Document，EPUB导航文件''' 
-专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-nav EPUB Navigation Documents]里面所写的限制。
-
-'''Core Media Type，核心媒体类型''' 
-一组不需要fallback的[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign Publication Resource]类型。更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-publication-resources Publication Resources]。
-
-'''Package Document，包文件''' 
-如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-package-documents Package Documents]所定义，带有关于EPUB出版物的书目、结构元数据的出版(Publication)资源。
-
-'''Manifest，布置清单''' 
-构成EPUB出版物的所有出版(Publication)资源列表。
-更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-manifest-elem Manifest]
-
-'''Spine'''
-出版物资源的有序列表，代表出版物的默认阅读顺序，EPUB内容文件就是典型。
-
-'''Media Overlay Document，媒体叠加文件  
-'''
-属于XML文件，它把XHTML内容文件与事先录制的旁白声频相关联，以便同步播放，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOverlays3 MediaOverlays30]。
-
-'''Text-to-Speech (TTS)，语音合成''' 
-使用合成声音对EPUB出版物的文本内容进行处理。
-
-'''EPUB Style Sheet (or Style Sheet)，EPUB样式表'''  
-
-是符合[EPUB Style Sheets](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。
-
-'''Viewport，视口'''  
-
-EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户。
-
-'''CSSViewport，CSS视口'''   
-能够显示CSS样式内容的视口。
-
-'''EPUB Container (or Container)，EPUB容器'''
-
-用于EPUB出版物、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3]. 
-
-'''Author，作者'''  
-
-负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。
-
-'''User，用户'''
-
-使用EPUB阅读系统消费EPUB出版(Publication)的个体。 
-'''
-EPUB Reading System (or Reading System)，EPUB阅读系统'''
- 
-按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
 ###Typographic Conventions，排字约定  
 ## 排字协议     
 
