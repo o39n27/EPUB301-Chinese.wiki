@@ -16,12 +16,83 @@
 
 本节是说明。 
 
-本规范依赖于[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的一个子集，自其派生出EPUB媒体叠加的元素和属性，定义见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-overlays-def Media Overlay Document Definition]。  
-
-###Relationship to Other Specifications，和其它规范的关系  
+本规范依赖于[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的一个子集，自其派生出EPUB媒体叠加的元素和属性，定义见[Media Overlay Document Definition](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-overlays-def)。  
+ 
 ###Terminology，术语  
+#### EPUB Publication，EPUB出版物  
+打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。  
 
-'''EPUB Publication， EPUB出版物'''
+#### Rendition，渲染  
+逻辑文件的一个实体，由一组相互关联的资源组成，表达对某个EPUB出版物的特定处理。  
+ 
+#### Default Rendition，默认渲染   
+[Container – META-INF/container.xml]( Container – META-INF/container.xml)  [OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)文件里第一个rootfile元素里所列的Rendition。  .
+
+#### Publication Resource，出版物资源  
+包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有包文件（[Package Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)、EPUB内容文件（[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）、EPUB 样式表（[Style Sheets]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)）、音频、视频、图像、嵌入字体和脚本。  
+除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）另有规定）。   
+不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
+（例如，由[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的）。  
+
+#### EPUB Content Document，EPUB内容文件   
+符合EPUB内容文件定义之一（[XHTML]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)）的出版物资源。  
+EPUB内容文件是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)）类型资源，因此可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）就放入EPUB出版物。  
+
+#### XHTML Content Document，XHTML内容文件   
+符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件。  
+XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。  
+
+#### SVG Content Document，SVG内容文件   
+符合[SVGContent Document]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。   
+
+#### EPUB Navigation Document，EPUB导航文件   
+专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。  
+  
+#### Core Media Type，核心媒体类型  
+一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。   
+
+#### Package Document，包文件  
+如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。  
+ 
+ 
+#### Manifest，仓单  
+所有出版物资源的列表，它们构成某个EPUB出版物的规定rendition。 
+更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
+
+#### Spine，书脊  
+出版物资源--EPUB内容文件（[Content Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）就是典型例子--的有序列表，代表出版物的给定rendition的默认阅读顺序。  
+更多信息请参[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
+
+#### Media Overlay Document，媒体叠加文件  
+属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，如本节所定义。  
+
+#### Text-to-Speech (TTS)，文本到语音   
+使用合成声音对EPUB出版物的文本内容进行处理。  
+
+#### EPUB Style Sheet (or Style Sheet)，EPUB样式表   
+是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。  
+
+#### Viewport，视口  
+EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
+
+#### CSSViewport，CSS视口 
+能够显示CSS样式化内容的视口。  
+
+#### EPUB Container (or Container)，EPUB容器   
+用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF3]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refOCF3)。  
+
+#### Author，作者   
+负责生成EPUB出版物的人或组织，不一定是所含内容或资源的创作者。  
+
+#### User，用户  
+使用EPUB阅读系统消费EPUB出版物的个体。   
+
+#### EPUB Reading System (or Reading System)，EPUB阅读系统   
+按照与EPUB3本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
+ 
+
+
+'''EPUB Publication， EPUB出版物'''  
 
 含有一组相关[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-publication-resource-cmt-or-foreign 资源]且打包在[http://idpf.org/epub/30/spec/epub30-overview.html#gloss-container EPUB容器]的逻辑文件实体，由本规范及其[http://idpf.org/epub/30/spec/epub30-overview.html#sibling-specs EPUB3 成套规范sibling specifications]定义 。
 
@@ -73,7 +144,7 @@ XHTML内容文件使用[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverl
 
 '''EPUB Style Sheet (or Style Sheet)，EPUB样式表'''  
 
-是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
+是符合[EPUB Style Sheets](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。
 
 '''Viewport，视口'''  
 
@@ -98,6 +169,29 @@ EPUB Reading System (or Reading System)，EPUB阅读系统'''
  
 按照与EPUB3本规范及其相关规范相符的方式将EPUB出版物呈现给用户的系统。
 ###Typographic Conventions，排字约定  
+## 排字协议     
+
+本规范使用下列排字协议：  
+标记  
+所有的标记（元素、attributes、properties）、代码（JS、伪代码）、机器可处理值（字符串、字符、媒体类型）以及文件名，都用橘红色单格字体。  
+标记  
+到标记的链接以及代码定义，都用橘红色单格字体，并且使用下划线标记。只链接每节的第一个实例。  
+http://www.idpf.org/  
+URI使用海军蓝单格字体。  
+超链接  
+超链接使用蓝色下划线。  
+[引用]  
+规范性和说明性的引用都放在方括号里。  
+术语  
+“术语”里定义的术语要大写。  
+术语定义的链接，用蓝色下划线虚线。只链接每节的第一个实例。  
+	  规范性元素、attributes和properties定义，放在蓝色文本框里。  
+说明性的标记例子放在白色文本框。  
+	 注  
+	 说明性标注放在黄色文本框里，以“注”开头。  
+
+	 注  
+	 说明性警示放在红色文本框里，以“小心”开头。   
 
 ###Conformance Statements，合规声明  
 本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 RFC2119]的描述进行解读。
