@@ -101,7 +101,7 @@ URI使用海军蓝单格字体。
 [引用]  
 规范性和说明性的引用都放在方括号里。  
 术语  
-“术语”里定义的术语要大写。  
+“术语”里定义的术语（[Terminology]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-terminology)）要大写。  
 术语定义的链接，用蓝色下划线虚线。只链接每节的第一个实例。  
 	  规范性元素、attributes和properties定义，放在蓝色文本框里。  
 说明性的标记例子放在白色文本框。  
@@ -112,13 +112,17 @@ URI使用海军蓝单格字体。
 	 说明性警示放在红色文本框里，以“小心”开头。   
 
 ###Conformance Statements，合规声明  
-本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[http://idpf.org/epub/30/spec/epub30-publications.html#refRFC2119 RFC2119]的描述进行解读。
+本文件的关键字"MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC2119)的描述进行解读。
 
 本规范的所有章节，除非标有“本节为说明性内容”的，都是规范性的。加给章节的说明状态适用于所有它们包含的内容和小节。
 
 本规范的所有例子都是说明性的。
 
 ##Namespace prefix mappings，命名空间前缀映射  
+为了方便，本规范全部使用下面的命名空间前缀映射（[XMLNS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXMLNamespaces)）：  
+前缀            |       命名空间URI  
+  
+Epub            |     http://www.idpf.org/2007/ops  
 
 ##Media Overlay Document Definition，媒体叠加文件定义=
 
@@ -126,45 +130,39 @@ URI使用海军蓝单格字体。
 
 本节只是说明 
 
-带有同步声频叙述特色的书见于为阅读阻碍人士（制作）的主流电子书、教育工具和电子书格式。在EPUB3，这些类型的书使用媒体叠加文件来制作，对预录制的声频叙述描述定位、以及如何与EPUB内容文件标记相关联。媒体叠加的文件格式被定义为[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的子集，这是W3C推荐用于在XML里同步多媒体信息的。 
+带有同步声频叙述特色的书见于为阅读阻碍人士（制作）的主流电子书、教育工具和电子书格式。在EPUB3，这些类型的书使用媒体叠加文件来制作，对预录制的声频叙述描述定位、以及如何与EPUB内容文件标记相关联。媒体叠加的文件格式被定义为[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)的子集，这是W3C推荐用于在XML里同步多媒体信息的。  
 
-媒体叠加特性的设计，对不支持该特性的EPUB阅读系统是透明的。在EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）里添加媒体叠加，并不影响那些不识别媒体叠加的阅读系统把该出版物作为“正常的”EPUB出版物进行渲染的能力。
+媒体叠加功能的设计，对不支持该功能的EPUB阅读系统是透明的。在EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的[rendition]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-rendition)里添加媒体叠加，并不影响那些不识别媒体叠加的阅读系统把该出版物作为“正常的”EPUB出版物进行渲染的能力。  
 
-虽然本规范的将来版本有可能合并对视频媒体的支持（如，同步化的文本/手语书），本版本只支持EPUB内容文件和声频媒体的同步。
+虽然本规范的将来版本有可能合并对视频媒体的支持（如，同步化的文本/手语书），本版本只支持EPUB内容文件和声频媒体的同步。  
 
 ###Content Conformance 内容合规  
 
-一个媒体覆盖文件[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-media-overlay-document  Media Overlays document]必须满足以下所有指标： 
+一个媒体覆盖文件（[Media Overlays document](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-media-overlay-document)）必须满足以下所有指标： 
 
+文件属性（Document Properties）  
+    › 必须满足XML合规[XML Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）里面为XML文件定义的约束  
+    › 对于附录[Appendix A, Media Overlays Schema](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#app-overlays-schema)里面定义的媒体叠加schema必须是有效的，并且符合（媒体叠加文件[Media Overlay Document Definition](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-overlays-def)）里面的所有内容合规约束。  
+    › 它的成书必须体现，如[Structure](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-media-overlays-structure)所说的，与其关联的EPUB内容文件的结构。   
+    › 作者（[author]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-author)）必须避免使用脚本来控制嵌入在EPUB内容文件里面的视频、声频，见[Embedded Audio and Video](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-audio-video)所述的。  
+    › 它应该按照[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)所描述的在合适的地方使用语义标记。  
+    › 它必须按照[Packaging](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)所示意的和EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）打包在一起。  
 
-文件属性（Document Properties）
+文件属性（File Properties）  
+    › 媒体叠加文件的文件扩展名应该使用.smil。
 
-    › 必须满足XML合规[http://idpf.org/epub/30/spec/epub30-publications.html#sec-xml-constraints XML Conformance]里面为XML文件定义的约束 
-    › 对于附录[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#app-overlays-schema Appendix A, Media Overlays Schema]里面定义的媒体叠加schema必须是有效的，并且符合[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-overlays-def 媒体叠加文件 Definition]里面的所有内容合规约束。
-    › 它的成书必须体现，如[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-media-overlays-structure Structure]所说的，与其关联的EPUB内容文件的结构。   
-    › 作者必须避免使用脚本来控制嵌入在EPUB内容文件里面的视频、声频，见[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-audio-video Embedded Audio and Video]所述的。
-    › 它应该按照[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-docs-semantic-inflection Semantic Inflection]所描述的在合适的地方使用语义标记。
-    › 它必须按照[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-docs-package Packaging]所示意的和EPUB出版物打包在一起。  
-
-文件属性（File Properties）
-
-    › 媒体叠加文件的文件扩展名应该使用smil。
-
-###Reading System Conformance，阅读系统合规条件 
-EPUB阅读系统对媒体叠加的支持是可选性质的。支持媒体叠加的阅读系统模型满足下面所有的条件： 
-
-    › 它处理媒体叠加文件，必须符合Media Overlay Document Definition里面所表达的全部阅读系统合规约束。
-    › 它必须支持XHTML内容文件，可以支持SVG 内容文件。
-    › 必须按照Basic Playback所描述的渲染媒体叠加元素。
-    › 如[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-rsconf-navigation Navigation]里讨论的，它必须允许用户在媒体叠加被播放的时候可以导航。 
-    › 它必须，如[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-embedded-media Embedded Audio and Video]所述的，遵守嵌入在EPUB内容文件里引用的视频、声频的相关规则（It must adhere to rules
+###Reading System Conformance，阅读系统合规条件  
+[EPUB阅读系统]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)对媒体叠加的支持是可选性质的。支持媒体叠加的阅读系统模型满足下面所有的条件：  
+    › 它处理媒体叠加文件，必须符合[Media Overlay Document Definition]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-overlays-def)里面所表达的全部阅读系统合规约束。  
+    › 它必须支持[XHTML内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub-xhtml)，可以支持[SVG内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub-svg)。  
+    › 必须按照Basic Playback所描述的渲染媒体叠加元素。  
+    › 如[Navigation](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-rsconf-navigation)里讨论的，它必须允许用户在媒体叠加被播放的时候可以导航。  
+    › 它必须，如[Embedded Audio and Video](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-embedded-media)所述的，遵守嵌入在[EPUB内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)里引用的视频、声频的相关规则（It must adhere to rules
       regarding referenced audio and video embedded in the EPUB Content Document, as stated in Embedded Audio and Video）。
-    › 带TTS功能的阅读系统必须符合[http://idpf.org/epub/30/spec/epub30-publications.html#confreq-rs-epub3-tts Reading System Text-to-Speech Conformance Requirements, Publications30]。
-    › 它必须提供[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-behaviors-skip-escape Skippability and Escapability]所描述的可跳过、退出特性。  
+    › 带[TTS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-tts)功能的阅读系统必须符合[Reading System Text-to-Speech Conformance Requirements]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-rs-epub3-tts)（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
+    › 它必须提供[Skippability and Escapability]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-behaviors-skip-escape)所描述的可跳过、退出功能。  
 
-
-不支持媒体叠加的阅读系统模型满足下面所有的条件： 
-
+不支持媒体叠加的阅读系统模型满足下面所有的条件：  
     › manifest里面item元素的media-overlay属性，以及manifest里面media-type属性值等于application/smil+xml的item元素，它都必须忽略。  
 
 ###Media Overlay Document Definition，媒体叠加文件定义  
