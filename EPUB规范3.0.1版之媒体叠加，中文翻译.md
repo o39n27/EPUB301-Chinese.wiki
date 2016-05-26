@@ -121,10 +121,10 @@ URI使用海军蓝单格字体。
 ##Namespace prefix mappings，命名空间前缀映射  
 为了方便，本规范全部使用下面的命名空间前缀映射（[XMLNS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXMLNamespaces)）：  
 前缀            |       命名空间URI  
-  
+***  
 Epub            |     http://www.idpf.org/2007/ops  
 
-##Media Overlay Document Definition，媒体叠加文件定义=
+##Media Overlay Document Definition，媒体叠加文件定义  
 
 ###Introduction，简介  
 
@@ -149,7 +149,7 @@ Epub            |     http://www.idpf.org/2007/ops
     › 它必须按照[Packaging](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)所示意的和EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）打包在一起。  
 
 文件属性（File Properties）  
-    › 媒体叠加文件的文件扩展名应该使用.smil。
+    › 媒体叠加文件的文件扩展名应该使用.smil。  
 
 ###Reading System Conformance，阅读系统合规条件  
 [EPUB阅读系统]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)对媒体叠加的支持是可选性质的。支持媒体叠加的阅读系统模型满足下面所有的条件：  
