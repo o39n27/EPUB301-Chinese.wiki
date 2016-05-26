@@ -71,7 +71,7 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 #### Viewport，视口  
 EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)）的一个区域，通过它EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
 
-#### CSS Viewport，CSS视口 
+#### CSS Viewport，CSS视口  
 能够显示CSS样式化内容的视口（[Viewport]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-viewport)）。  
 
 #### EPUB Container (or Container)，EPUB容器   
@@ -92,23 +92,30 @@ EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub
 本规范使用下列排字协议：  
 标记  
 所有的标记（元素、attributes、properties）、代码（JS、伪代码）、机器可处理值（字符串、字符、媒体类型）以及文件名，都用橘红色单格字体。  
+
 标记  
 到标记的链接以及代码定义，都用橘红色单格字体，并且使用下划线标记。只链接每节的第一个实例。  
+
 http://www.idpf.org/  
 URI使用海军蓝单格字体。  
+
 超链接  
 超链接使用蓝色下划线。  
+
 [引用]  
 规范性和说明性的引用都放在方括号里。  
+
 术语  
 “术语”里定义的术语（[Terminology]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-terminology)）要大写。  
 术语定义的链接，用蓝色下划线虚线。只链接每节的第一个实例。  
 	  规范性元素、attributes和properties定义，放在蓝色文本框里。  
+
 说明性的标记例子放在白色文本框。  
+
 	 注  
 	 说明性标注放在黄色文本框里，以“注”开头。  
 
-	 注  
+	 小心  
 	 说明性警示放在红色文本框里，以“小心”开头。   
 
 ###Conformance Statements，合规声明  
@@ -120,6 +127,7 @@ URI使用海军蓝单格字体。
 
 ##Namespace prefix mappings，命名空间前缀映射  
 为了方便，本规范全部使用下面的命名空间前缀映射（[XMLNS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXMLNamespaces)）：  
+
 前缀            |       命名空间URI  
 ***  
 Epub            |     http://www.idpf.org/2007/ops  
@@ -166,6 +174,8 @@ Epub            |     http://www.idpf.org/2007/ops
     › manifest里面item元素的media-overlay属性，以及manifest里面media-type属性值等于application/smil+xml的item元素，它都必须忽略。  
 
 ###Media Overlay Document Definition，媒体叠加文件定义  
+除了专门说明外，本节所有的元素（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）都在http://www.w3.org/ns/SMIL命名空间（[XMLNS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXMLNamespaces)）  
+
 ####smil，元素
 ####head，元素
 
