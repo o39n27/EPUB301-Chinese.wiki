@@ -176,20 +176,120 @@ Epub            |     http://www.idpf.org/2007/ops
 ###Media Overlay Document Definition，媒体叠加文件定义  
 除了专门说明外，本节所有的元素（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）都在http://www.w3.org/ns/SMIL命名空间（[XMLNS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXMLNamespaces)）  
 
-####smil，元素
-####head，元素
+####smil，元素  
+元素smil必须是所有媒体叠加文件的根元素。  
+>  元素名称  
+>   smil      
 
-####metadata，元素
+>  用法   
+>   smil是媒体叠加文件的根元素。      
 
-####body，元素
+>   属性  
+>    version[要求]  
+>     指定媒体叠加所属[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)规范的版本号  
+>     这个属性必须有“3.0”的值，表明与本规范相符。  
+>    id[可选]  
+>     本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。   
+>    epub:prefix[可选]  
+>     声明更多的元数据词汇前缀。  
+更多信息请参考[Semantic Inflection]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。
+>   内容模式   
+>    按照这个顺序：[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]，[body]()[要求]  
 
-####seq，元素
+####head，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
 
-####par，元素
+>   属性  
+>      
+>   内容模式   
+>      
 
-####text，元素
+####metadata，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
 
-####audio，元素
+>   属性  
+>      
+>   内容模式   
+>      
+
+####body，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
+
+####seq，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
+
+####par，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
+
+####text，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
+
+####audio，元素  
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
+~~~
+>  元素名称  
+>         
+    
+>  用法   
+>         
+
+>   属性  
+>      
+>   内容模式   
+>      
 
 ##Creating Media Overlays，生成媒体叠加  
 ###Overview，概述  
