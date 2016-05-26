@@ -192,34 +192,42 @@ Epub            |     http://www.idpf.org/2007/ops
 >     本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。   
 >    epub:prefix[可选]  
 >     声明更多的元数据词汇前缀。  
-更多信息请参考[Semantic Inflection]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。
+更多信息请参考[Semantic Inflection]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。  
+
 >   内容模式   
 >    按照这个顺序：[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]，[body]()[要求]  
 
 ####head，元素  
+Head元素是媒体叠加文件里面对元数据的容器，并且含有含有0或者一个metadata子元素。  
+
 >  元素名称  
->         
-    
+>   head      
+
 >  用法   
->         
+>      元素head是[smil]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil)元素的第一级子元素，可选  
 
 >   属性  
->      
->   内容模式   
->      
+>     无  
 
+>   内容模式   
+>    [metadata]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-metadata)[0，或者1]  
+
+由于本规范没要求媒体叠加文件里面必须出现metadata属性，所以这个head元素是可选的。  
 ####metadata，元素  
+元素metadata代表对媒体叠加文件的元数据。元素metadata上一个扩展点，借此可以接入来自结构化语音meta信息的任何元数据。  
+
 >  元素名称  
->         
-    
+>    metadata     
+
 >  用法   
->         
+>   作为[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]元素的子元素      
 
 >   属性  
->      
->   内容模式   
->      
+>   无   
 
+>   内容模式   
+>     [0，或者1]个来自任何命名空间的元素   
+本规范没要求媒体叠加文件里面必须出现metadata属性；提供这个metadata元素用于（满足）定制metadata之需。  
 ####body，元素  
 >  元素名称  
 >         
