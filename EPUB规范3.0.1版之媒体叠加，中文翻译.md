@@ -179,120 +179,136 @@ Epub            |     http://www.idpf.org/2007/ops
 ####smil，元素  
 元素smil必须是所有媒体叠加文件的根元素。  
 >  元素名称  
->   smil      
+>          smil      
 
 >  用法   
->   smil是媒体叠加文件的根元素。      
+>          smil是媒体叠加文件的根元素。      
 
->   属性  
->    version[要求]  
->     指定媒体叠加所属[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)规范的版本号  
->     这个属性必须有“3.0”的值，表明与本规范相符。  
->    id[可选]  
->     本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。   
->    epub:prefix[可选]  
->     声明更多的元数据词汇前缀。  
+>  属性  
+>          version[要求]  
+>          指定媒体叠加所属[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)规范的版本号  
+>          这个属性必须有“3.0”的值，表明与本规范相符。  
+>          id[可选]  
+>          本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。   
+>          epub:prefix[可选]  
+>          声明更多的元数据词汇前缀。  
 更多信息请参考[Semantic Inflection]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。  
 
->   内容模式   
->    按照这个顺序：[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]，[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)[要求]  
+>  内容模式   
+>        按照这个顺序：[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]，[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)[要求]  
 
 ####head，元素  
 Head元素是媒体叠加文件里面对元数据的容器，并且含有含有0或者一个metadata子元素。  
 
 >  元素名称  
->   head      
+>       head      
 
 >  用法   
->      元素head是[smil]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil)元素的第一级子元素，可选  
+>        元素head是[smil]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil)元素的第一级子元素，可选  
 
->   属性  
->     无  
+>  属性  
+>         无  
 
->   内容模式   
->    [metadata]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-metadata) [0，或者1]  
+>  内容模式   
+>        [metadata]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-metadata) [0，或者1]  
 
 由于本规范没要求媒体叠加文件里面必须出现metadata属性，所以这个head元素是可选的。  
 ####metadata，元素  
 元素metadata代表对媒体叠加文件的元数据。元素metadata上一个扩展点，借此可以接入来自结构化语音meta信息的任何元数据。  
 
 >  元素名称  
->    metadata     
+>        metadata     
 
 >  用法   
->   作为[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]元素的子元素      
+>       作为[head]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-head)[可选]元素的子元素      
 
 >   属性  
 >   无   
 
 >   内容模式   
->     [0，或者1]个来自任何命名空间的元素   
+>         [0，或者多个]个来自任何命名空间的元素   
+
 本规范没要求媒体叠加文件里面必须出现metadata属性；提供这个metadata元素用于（满足）定制metadata之需。  
 
 ####body，元素  
 元素body是媒体叠加文件里面（内容）的表达起始点。它含有par元素和seq元素的主要顺序。  
 
 >  元素名称  
->    body     
+>        body     
 
 >  用法   
->    是[smil]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil)元素的第二級子元素，必须有。     
+>        是[smil]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil)元素的第二級子元素，必须有。     
 
->   属性  
->    epub:type[可选]  
->    EPUB 内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里对应元素的结构化语义表达。  
->    其值是由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
->     ID[可选]  
->     本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。 
->    epub:textref[]可选  
->      对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
+>  属性  
+>        epub:type[可选]  
+>        EPUB 内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里对应元素的结构化语义表达。  
+>        其值是由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
+>         ID[可选]  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。 
+>        epub:textref[]可选  
+>          对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
 
->   内容模式   
->     任意顺序：[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)[0或者多个]，[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)[0或者多个]。至少需要有一个par或者seq。  
+>  内容模式   
+>         任意顺序：[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)[0或者多个]，[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)[0或者多个]。至少需要有一个par或者seq。  
 
 ####seq，元素  
 元素seq含有有待顺序播放的媒体对象。  
 >  元素名称  
->   seq      
+>       seq      
 
 >  用法   
->   可以有1或者多个seq作为[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素和[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素的子元素出现。      
+>       可以有1或者多个seq作为[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素和[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素的子元素出现。      
 
->   属性  
->    epub:type[可选]  
->    EPUB 内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里对应元素的结构化语义表达。  
->    其值是由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
->     ID[可选]  
->     本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。 
->    epub:textref[]可选  
->      对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
+>  属性  
+>        epub:type[可选]  
+>        EPUB 内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里对应元素的结构化语义表达。  
+>        其值是由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
+>         ID[可选]  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一。  
+>        epub:textref[要求]  
+>          对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
 
->   内容模式   
->     任意顺序：[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)[0或者多个]，[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)[0或者多个]。至少需要有一个par或者seq。  
+>  内容模式   
+>         任意顺序：[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)[0或者多个]，[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)[0或者多个]。  
+至少需要有一个par或者seq。  
 
-####par，元素  
+####par，元素   
+元素par含有有待并列渲染的媒体对象。  
 >  元素名称  
->         
-    
+>       par      
+
 >  用法   
->         
+>       可以有1或者多个par作为[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素和[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素的子元素出现。      
 
->   属性  
->      
->   内容模式   
->      
+>  属性  
+>        epub:type[可选]  
+>        一个结构化语义表达，对应于（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里的结构化元素。  
+>        值乃由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
 
-####text，元素  
+>         ID[可选]  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件范围内必须唯一。   
+
+>  内容模式   
+>         任意顺序：[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)[要求]和[audio]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)[可选]。  
+只有在[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素指向音频或者视频的时候（见[Embedded Audio and Video](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-audio-video)），或者是指向有待[TTS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-tts)朗读的文本内容的时候，元素 [audio]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)才是可选的。  
+ 
+####text，元素   
+元素text引用EPUB内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里面的一个元素。通常text元素都是引用文本元素，不过也可以引用EPUB内容文件的其它媒体元素（见[Embedded Audio and Video](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-audio-video)）。  
 >  元素名称  
->         
-    
->  用法   
->         
+>       text      
 
->   属性  
->      
->   内容模式   
->      
+>  用法   
+>       作为[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)元素要求的一个子元素。      
+
+>  属性  
+>        src [要求]  
+>          对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
+
+>         ID[可选]  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件范围内必须唯一。  
+
+>  内容模式   
+>         无
 
 ####audio，元素  
 >  元素名称  
