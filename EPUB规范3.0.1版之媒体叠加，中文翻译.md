@@ -284,9 +284,8 @@ Head元素是媒体叠加文件里面对元数据的容器，并且含有含有0
 >        epub:type[可选]  
 >        一个结构化语义表达，对应于（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）里的结构化元素。  
 >        值乃由空格隔开的属性（[property]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)）（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）类型列表。更多信息请参考[Semantic Inflection](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)。   
-
 >         ID[可选]  
->         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件范围内必须唯一。   
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一   
 
 >  内容模式   
 >         任意顺序：[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)[要求]和[audio]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)[可选]。  
@@ -303,24 +302,36 @@ Head元素是媒体叠加文件里面对元数据的容器，并且含有含有0
 >  属性  
 >        src [要求]  
 >          对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
-
 >         ID[可选]  
->         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件范围内必须唯一。  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一  
 
 >  内容模式   
->         无
+>         无  
 
-####audio，元素  
+####audio，元素      
+元素audio代表一个音频剪辑。  
+
 >  元素名称  
->         
-    
->  用法   
->         
+>       audio      
 
->   属性  
->      
->   内容模式   
->      
+>  用法    
+元素[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)的必须的子元素，除非配套的[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素指向音频或者视频（这时候是可选的，见[Embedded Audio and Video](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-audio-video)）。   
+>  属性  
+>         ID[可选]  
+>         本元素的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)），在文件内部必须唯一  
+>        src [要求]  
+>          对应EPUB内容文件的相对IRI引用（[RFC3987]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRFC3987)），包括碎片标示符，就是按照[XPTRSH]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXPTRSH)引用具体元素的。  
+
+>  clipBegin [可选]  
+一个时钟值，指定从音频剪辑的开始位置进入的偏移量。   
+时钟值是[SMIL clock values]( http://www.w3.org/TR/SMIL/smil-timing.html#q22)的子集。见[附录B.时钟值例子]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#app-clock-examples)。  
+>  clipEnd [可选]   
+一个时钟值，指定从音频剪辑的结束位置进入的偏移量。   
+时钟值是[SMIL clock values]( http://www.w3.org/TR/SMIL/smil-timing.html#q22)的子集。见[附录B.时钟值例子]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#app-clock-examples)。  
+结束位置的偏移量必须在clipBegin指定的开始偏移量之后。  
+>  内容模式   
+>         无  
+  
 ~~~
 >  元素名称  
 >         
