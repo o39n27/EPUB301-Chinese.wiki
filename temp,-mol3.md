@@ -321,7 +321,7 @@ media-overlay属性必须附加到只引用[EPUB Content Document](http://www.id
 </package>
 ```
 
-##Playback Behaviors 播放行为
+##Playback Behaviors 播放行为  
 
 ###Loading the Media Overlay，加载媒体叠加  
 EPUB阅读系统加载包文件时，它必须参考manifest里面各个[item](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item)元素的media-overlay属性来发现用于[EPUB EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的相应媒体叠加。媒体叠加元素开始播放（的位置），必须对应于期待播放的[EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的起始点。请注意，[EPUB EPUB内容文件](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)的开始点，可以对应于媒体叠加的开始或中间。当媒体叠加文件播放完毕，阅读系统应该载入下一个[EPUB EPUB内容文件](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)（由包文件[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)指定的），并载入其相应的媒体叠加文件，假如提供有的话。  
@@ -334,7 +334,7 @@ EPUB阅读系统加载包文件时，它必须参考manifest里面各个[item](h
 
 ####Rendering Audio，渲染音频  
 
-遇到媒体叠加audio元素时，阅读系统必须播放src属性所引用的音频资源，由clipBegin属性给出的剪辑偏移时间开始、并在由clipEnd属性给出的剪辑偏移时间结束。必须遵守以下规则：  
+遇到媒体叠加[audio]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)元素时，阅读系统必须播放src属性所引用的音频资源，由[clipBegin]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-smil-clipBegin)属性给出的剪辑偏移时间开始、并在由[clipEnd]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-smil-clipEnd)属性给出的剪辑偏移时间结束。必须遵守以下规则：  
 
 *    如果clipBegin未指定，其值为0。  
 *    如果clipEnd未指定，它的值是物理介质的总长时间。  
@@ -344,9 +344,9 @@ EPUB阅读系统加载包文件时，它必须参考manifest里面各个[item](h
 
 ####Rendering EPUB Content Document Elements，渲染EPUB内容文件元素  
 
-当遇到媒体叠加text元素，阅读系统应确保src属性所引用的[EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在视口中可见。带有[CSS Viewport](CSS Viewport])的阅读系统应该把[active-class](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)元数据属性给出的类名添加到正在播放的[EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)。反过来，元素不再处于活动状态时，类的名字应该被删除。  
+当遇到媒体叠加text元素，阅读系统应确保src属性所引用的[EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在[视口]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-viewport)中可见。带有[CSS Viewport](CSS Viewport])的阅读系统应该把[active-class](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)元数据属性给出的类名添加到正在播放的[EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)。反过来，当播放状态改变时，类名应该被删除，见[Associating Style Information](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-assoc-style)。  
 
-active-class元数据属性是可选的，如果省略，阅读系统的行为则取决于实施。  
+active-class和playback-active-class元数据属性是可选的，如果省略，阅读系统的行为则取决于实施。  
 
 ###Interacting with the EPUB Content Document，与EPUB内容文件交互  
 ####Navigation，导航  
@@ -388,7 +388,7 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 
 *  当一个text元素在媒体叠加里变成不活动，并且它指向嵌入的视频或声频时，被引用的媒体必须设置到初始“停播”状态，并且能够从内容流零位置开始播放（有可能显示经由HTML5标记指定的图像）。  
 ####Text-to-Speech，语音合成   
-当不带[audio](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)姊妹元素的媒体叠加[text](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素在目标[EPUB EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里引用文本的时候，具有语音合成(TTS)功能的阅读系统应该使用TTS来渲染被引用的文本。  
+当不带[audio](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)姊妹元素的媒体叠加[text](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素在目标[EPUB EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里引用文本的时候，具有语音合成（[TTS]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-tts)）功能的阅读系统应该使用TTS来渲染被引用的文本。  
 按照阅读系统合规要求，在目标[EPUB EPUB内容文件](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里提供的和语音有关的信息，应该作为媒体叠加渲染的一部分用来播放音频流。见[Reading System Text-to-Speech Conformance Requirements](http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-rs-epub3-tts)（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
 
 媒体叠加text元素的寿命对应于相关语音合成的渲染时间。text元素的时长（以及籍推断得到的[par](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)父元素时长）取决于TTS引擎的执行，并且在创作时间是未知的（语速、暂停和其它韵律参数等因素影响音频输出）。  
@@ -396,7 +396,7 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 ###Skippability and Escapability，快进和逸出  
 ####Skippability，跳过   
 
-阅读时，用户可能需要打开或关闭出版物的某些功能，如侧栏、脚注、页码、或其他类型的次要内容。此功能称为跳过。阅读系统应使用的媒体叠加元素的[epub:type](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性所提供的语义信息来确定何时给用户提供跳过的功能选项。在下面的例子中，阅读系统应给用户提供打开和关闭分页/页号的选项。通常听这些东西很烦人。  
+阅读时，[用户]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-user)可能需要打开或关闭出版物的某些功能，如侧栏、脚注、页码、或其他类型的次要内容。此功能称为跳过。阅读系统应使用的媒体叠加元素的[epub:type](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性所提供的语义信息来确定何时给用户提供跳过的功能选项。在下面的例子中，阅读系统应给用户提供打开和关闭分页/页号的选项。通常听这些东西很烦人。  
 
 **下面的例子显示了有分页的媒体叠加文件**  
 ```
@@ -441,21 +441,21 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 
 下面从[StructureVocab](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refEPUBStructureVocab)选出一组术语供参考，阅读系统应该为用户通过它们的跳过选项：  
 
-    sidebar
-    practice
-    marginalia
-    annotation
-    help
-    note
-    footnote
-    rearnote
-    pagebreak
+	     Sidebar  
+	     Practice  
+	     Marginalia  
+	     Annotation  
+	     Help  
+	     Note  
+	     Footnote  
+	     Rearnote  
+	     Pagebreak  
 
 媒体叠加可以使用另外的词汇，方法是把它们定义在smil根元素的[epub:prefix](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-smil-prefix)里。基于epub:type值的阅读系统,并不都支持跳过功能。  
 
-####Escapability。逸出  
+####Escapability，逸出  
 
-退出的项目是诸如表格、列表、侧栏之类的嵌套结构，听众有可能希望跳过，从嵌套结构后继续阅读。退出功能与跳过功能的不同之处在于，它不启用或禁用整个项目的类型，而是提供一个出口（例如，用户可以收听部分内容，然后选择退出）。阅读系统必须通过[epub:type](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性的值（如：glossary）确定嵌套结构的开始。并应给用户提供选项，以跳过该结构的播放，并继续其后的任何内容。  
+可逸出的项目是诸如表格、列表、侧栏之类的嵌套结构，听众有可能希望跳过，从嵌套结构后继续阅读。退出功能与跳过功能的不同之处在于，它不启用或禁用整个项目的类型，而是提供一个出口（例如，用户可以收听部分内容，然后选择退出）。阅读系统必须通过[epub:type](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性的值（如：glossary）确定嵌套结构的开始。并应给用户提供选项，以跳过该结构的播放，并继续其后的任何内容。  
 
 **下面的例子显示用于EPUB文件的媒体叠加文件。前者含有一个paragraph、一个glossary和另一paragraph。支持可退出的阅读系统会给用户中断播放glossary的选择，并继续发挥文档中的段落。**  
 ```
@@ -498,28 +498,28 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 </smil>
 ```
 
-##A. Media Overlays Schema，媒体叠加构架  
+##附录A. Media Overlays Schema，媒体叠加构架  
 媒体叠加的schema见http://www.idpf.org/epub/301/schema/media-overlay-30.nvdl。  
 使用本架构进行验证，处理器需要支持[NVDL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refNVDL)、[RelaxNG](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRelaxNG)和[ISO Schematron](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refISOSchematron)和[XSD-DATATYPES](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXSDDatatypes)。  
 
- 注意，NVDL schema可以用多关验证来代替，即使用嵌入的RELAX NG和独立ISO Schematron schemas。  
+	  注  
+	    NVDL schema可以用多关验证来代替，即使用嵌入的RELAX NG和独立ISO Schematron schemas。  
 
-#B. Examples of Clock Values 时钟值例子  
+##附录B. Examples of Clock Values 时钟值例子  
 本附录只是说明  
 
-下面的例子是允许的时钟值：
-
-    5:34:31.396 = 5 hours, 34 minutes, 31 seconds and 396 milliseconds
-    124:59:36 = 124 hours, 59 minutes and 36 seconds
-    0:05:01.2 = 5 minutes, 1 second and 200 milliseconds
-    0:00:04 = 4 minutes
-    09:58 = 9 minutes and 58 seconds
-    00:56.78 = 56 seconds and 780 milliseconds
-    76.2s = 76.2 seconds = 76 seconds and 200 milliseconds
-    7.75h = 7.75 hours = 7 hours and 45 minutes
-    13min = 13 minutes
-    2345ms = 2345 milliseconds
-    12.345 = 12 seconds and 345 milliseconds
+下面的例子是允许的时钟值：  
+	     5:34:31.396 = 5 hours, 34 minutes, 31 seconds and 396 milliseconds  
+	     124:59:36 = 124 hours, 59 minutes and 36 seconds  
+	     0:05:01.2 = 5 minutes, 1 second and 200 milliseconds  
+	     0:00:04 = 4 minutes  
+	     09:58 = 9 minutes and 58 seconds  
+	     00:56.78 = 56 seconds and 780 milliseconds  
+	     76.2s = 76.2 seconds = 76 seconds and 200 milliseconds  
+	     7.75h = 7.75 hours = 7 hours and 45 minutes  
+	     13min = 13 minutes  
+	     2345ms = 2345 milliseconds  
+	     12.345 = 12 seconds and 345 milliseconds  
 
 #C. Acknowledgements and Contributor，附录C. 致谢与贡献人  
 
