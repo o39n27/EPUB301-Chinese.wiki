@@ -42,18 +42,19 @@ text元素的src属性引用关联的短语、句子，或EPUB内容文件的其
     </body>
 </smil>
 ```
-[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)元素也可以添加到[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素，用于定义章节这样的复杂结构(见[Structure](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-media-overlays-structure))。  
+par元素也可以添加到seq元素，用于定义章节这样的复杂结构(见[Structure](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-media-overlays-structure))。  
 
 ##Relationship to the EPUB Content Document，和EPUB EPUB内容文件的关系  
      
     注  
-本节假设[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)是[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-content-document-epub-xhtml XHTML内容文件]。虽然媒体叠加可以和[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-content-document-epub-svg SVG内容文件]一起使用，但是播放行为有可能不连续，因此不能够保证相互操作性。  
+本节假设[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)是[XHTML内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub-xhtml)。虽然媒体叠加可以和[SVG内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub-svg)一起使用，但是播放行为有可能不连续，因此不能够保证相互操作性。  
 
 ###Structure，结构  
 
-媒体叠加元素的排序必须和[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的默认阅读顺序相一致。par元素表达短语，[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素（序列）表达嵌套的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)容器，如小节、旁白、标题和脚注。[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)的子元素必须是其它的[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)或[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)元素。每个[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素必须包含一个[epub:textref](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-body-textref)属性，它通过IRI引用[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的对应元素。  
+媒体叠加元素的排序必须和[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的默认阅读顺序相一致。par元素表达短语，[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素（序列）表达嵌套的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)容器，如小节、旁白、标题和脚注。
+seq的子元素必须是其它的seq或par元素。每个seq元素必须包含一个[epub:textref](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-body-textref)属性，它通过IRI引用[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的对应元素。  
 
-**下面的例子说明嵌套[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素的媒体叠加文件，表达既有标题也有侧栏的一章。侧栏本身有嵌套图。**  
+**下面的例子说明嵌套seq元素的媒体叠加文件，表达既有标题也有侧栏的一章。侧栏本身有嵌套图。**  
 ```
 <smil xmlns="http://www.w3.org/ns/SMIL" 
       xmlns:epub="http://www.idpf.org/2007/ops"
@@ -124,9 +125,10 @@ text元素的src属性引用关联的短语、句子，或EPUB内容文件的其
 </smil>
 ```
 
+	 注  
 	 	把侧栏、小节标题、图、表和脚注这样的结构归类在[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素里面的理由，是为了使它们的起止位置能够在播放过程中得以识别。然后阅读系统可以为出版物剪裁出播放选项，比如跳过一个长侧栏，关闭对分页声明的渲染（见[Skippability and Escapability](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-behaviors-skip-escape)），或为适应表格这样的结构定制阅读模式。    
 
-**下面的例子显示对应于前面媒体叠加例子的EPUB出版物文件。**  
+**下面的例子显示对应于[前面媒体叠加例子]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#example-mo-nesting)的EPUB出版物文件。**  
 ```
 <html xmlns="http://www.w3.org/1999/xhtml" 
       xmlns:epub="http://www.idpf.org/2007/ops" 
@@ -162,13 +164,13 @@ text元素的src属性引用关联的短语、句子，或EPUB内容文件的其
 
 本节只是说明  
 
-媒体叠加的[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素的src属性通过它们的ID指向[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的元素。因此媒体叠加的精细程度取决于EPUB是怎么样标记的。如果标记的最小级别是段落，那么，这就是媒体叠加同步能够作成的最细级别。同样的，如果有分段标记，如[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)里表达短语或句子的[http://www.w3.org/TR/html5/Overview.html#the-span-element span]元素，则在媒体叠加里可以实现更小的精细度。当用户按照字、词进行导航，以及搜索文本的时候，教小的精细度给用户更精确的结果用于同步播放。当然，这也增加了媒体叠加文件的大小。  
+媒体叠加的[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素的src属性通过它们的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）指向[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的元素。因此媒体叠加的精细程度取决于EPUB是怎么样标记的。如果标记的最小级别是段落，那么，这就是媒体叠加同步能够作成的最细级别。同样的，如果有分段标记，如[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)里表达短语或句子的[span]( http://www.w3.org/TR/html5/Overview.html#the-span-element)元素，则在媒体叠加里可以实现更小的精细度。当用户按照字、词进行导航，以及搜索文本的时候，教小的精细度给用户更精确的结果用于同步播放。当然，这也增加了媒体叠加文件的大小。  
 
 ###Embedded Audio and Video，嵌入的音频、视频  
 
-任何媒体叠加相关联的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)都可以包含嵌入的媒体，如视频、音频和图像。媒体叠加的text元素，通过其ID值，可在这种情况下用于对嵌入媒体的引用。   
+任何媒体叠加相关联的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)都可以包含嵌入的媒体，如视频、音频和图像。媒体叠加的text元素，通过其ID http://www.idpf.org/epub/30/spec/epub30-mediaoverlays.html值，可在这种情况下用于对嵌入媒体的引用。   
 
-当text元素引用包含音频的嵌入媒体的时候，不需要audio姊妹元素。  
+当[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素引用包含音频的嵌入媒体的时候，不需要audio姊妹元素。  
 
 对于引用的嵌入式[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)媒体，作者应避免使用脚本来控制其播放，因为这样做有可能与媒体叠加的播放行为相冲突。  
 
@@ -178,11 +180,11 @@ text元素的src属性引用关联的短语、句子，或EPUB内容文件的其
 
 ##Semantic Inflection，语义变化  
 
-为了表达语义的变化，可以把[http://idpf.org/epub/30/spec/epub30-contentdocs.html#attrdef-epub-type epub:type属性]加到媒体叠加的[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)、[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)和[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素。
+为了表达语义的变化，可以把[epub:type属性]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#attrdef-epub-type)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refContentDocs3)）加到媒体叠加的[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)、[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)和[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素。
 
-对媒体叠加epub:type属性值的限制，与[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的epub:type属性完全一样。有关详细信息请参看[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-semantic-inflection Semantic Inflection，ContentDocs30]。  
+对媒体叠加epub:type属性值的限制，与[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的epub:type属性完全一样。有关详细信息请参看[XHTML Semantic Inflection]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refContentDocs3)，[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refContentDocs3)。  
 
-epub:type属性为阅读系统提供了行为，适用于指定的语义类型。这些行为的例子是"可跳过"、“可退出”[Skippability and Escapability](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-behaviors-skip-escape)和表格阅读模式 [http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#note-table-reading-mode Table Reading Mode]。  
+epub:type属性为阅读系统提供了行为，适用于指定的语义类型。这些行为的例子是"可跳过"、“可退出”[Skippability and Escapability](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-behaviors-skip-escape)和[Table Reading Mode]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#note-table-reading-mode)（表格阅读模式）。  
 
 **下面的例子显示用于含有侧栏的媒体叠加的语义标记**
 ```
@@ -208,7 +210,7 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 </smil>
 ```
 
-本规范不加修改地采纳[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-vocab-association Vocabulary Association]里面定义的词汇关联机制。[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-contentdocs-default-vocab 默认词汇]里面的术语在媒体叠加里使用，不得加前缀。  
+本规范不加修改地采纳[Vocabulary Association]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)里面定义的词汇关联机制。默认词汇]里面的术语在媒体叠加里使用，不得加前缀。  
 
 ##Associating Style Information，关联样式信息  
 
