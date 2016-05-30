@@ -245,7 +245,7 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 
 ##Packaging，打包  
 ###Including Media Overlays，添加媒体叠加  
-[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-package-document 包文件]里Manifest的[http://idpf.org/epub/30/spec/epub30-publications.html#elemdef-package-item item元素][[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)]可以通过[http://idpf.org/epub/30/spec/epub30-publications.html#attrdef-item-media-overlay media-overlay]属性指定媒体叠加。媒体叠加本身就是manifest的项目，必须通过它们的ID对它们进行引用。  
+[包文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)里Manifest的[item元素]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item)（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）可以通过[media-overlay]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-item-media-overlay)属性指定媒体叠加。媒体叠加本身就是manifest的项目，必须通过它们的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）对它们进行引用。  
 
 **下面的例子说明如何在包文件的manifest里包含媒体叠加。**  
 ```
@@ -260,7 +260,7 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 </manifest>
 ```
 
-引用媒体叠加的Manifest项目必须如[http://idpf.org/epub/30/spec/epub30-publications.html#sec-core-media-types Core Media Types][[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)]规定的具有application/smil+xml媒体类型。  
+引用媒体叠加的Manifest项目必须如[Core Media Types]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-core-media-types)（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）规定的具有application/smil+xml媒体类型。  
 
 media-overlay属性必须附加到只引用[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)的manifest项目。  
 
@@ -277,7 +277,7 @@ media-overlay属性必须附加到只引用[EPUB Content Document]( http://www.i
 引用这个词汇的基础IRI是：http://www.idpf.org/epub/vocab/overlays/#  
 
    注意  
-   “[http://idpf.org/epub/30/spec/epub30-publications.html#sec-metadata-reserved-vocabs media:]”前缀被[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)保留，用于在包元数据中包含这些属性。  
+   “[media:]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)”前缀（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）被保留，用于在包元数据中包含这些属性。  
 
 ›**active-class**
  说明:	作者定义的CSS类名称，用于当前播放的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素。  
@@ -287,7 +287,7 @@ media-overlay属性必须附加到只引用[EPUB Content Document]( http://www.i
 
 ›**duration**  
  说明:	整个演示或特定媒体叠加的时长。指定的时长针对著作时已知的声频剪辑，因此不包括来自外部资源和语音合成的实况流。
- 许可值:	时钟值是[http://www.w3.org/TR/SMIL/smil-timing.html#q22 SMIL clock values]的子集，定义在[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)。见附录[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#app-clock-examples B, Examples of Clock Values]。  
+ 许可值:	时钟值是[SMIL clock values]( http://www.w3.org/TR/SMIL/smil-timing.html#q22)的子集，定义在[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)。见附录[B, Examples of Clock Values]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#app-clock-examples)。  
  基数:	对出版物和每个媒体叠加，正好1个（Exactly one for the Publication and for each Media Overlay）。  
  例子:	<meta property="media:duration">1:36:20</meta>
 
@@ -321,18 +321,18 @@ media-overlay属性必须附加到只引用[EPUB Content Document]( http://www.i
 </package>
 ```
 
-=Playback Behaviors 播放行为=
+##Playback Behaviors 播放行为
 
-##Loading the Media Overlay，加载媒体叠加  
-EPUB阅读系统加载包文件时，它必须参考manifest里面各个[http://idpf.org/epub/30/spec/epub30-publications.html#elemdef-package-item item]元素的media-overlay属性来发现用于[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的相应媒体叠加。媒体叠加元素开始播放（的位置），必须对应于期待播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的起始点。请注意，[EPUB EPUB内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)的开始点，可以对应于媒体叠加的开始或中间。当媒体叠加文件播放完毕，阅读系统应该载入下一个[EPUB EPUB内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)（由包文件[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)指定的），并载入其相应的媒体叠加文件，假如提供有的话。  
+###Loading the Media Overlay，加载媒体叠加  
+EPUB阅读系统加载包文件时，它必须参考manifest里面各个[item](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-package-item)元素的media-overlay属性来发现用于[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的相应媒体叠加。媒体叠加元素开始播放（的位置），必须对应于期待播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的起始点。请注意，[EPUB EPUB内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)的开始点，可以对应于媒体叠加的开始或中间。当媒体叠加文件播放完毕，阅读系统应该载入下一个[EPUB EPUB内容文件]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)（由包文件[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)指定的），并载入其相应的媒体叠加文件，假如提供有的话。  
 
-##Basic Playback，基本播放  
+###Basic Playback，基本播放  
 
-###Timing and Synchronization，定时与同步  
+####Timing and Synchronization，定时与同步  
 
 阅读系统必须按顺序渲染[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素的直接子元素。[seq]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-seq)元素的子元素必须按顺序渲染，在最后一个子元素播放完毕的时候，播放结束。par元素的子元素必须并列渲染（大家同一时间开始），在所有的子元素播放完毕的时候，播放结束。当[body]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-body)元素的最后一个子元素播放完毕时，媒体覆盖文件的播放结束。  
 
-###Rendering Audio，渲染音频  
+####Rendering Audio，渲染音频  
 
 遇到媒体叠加audio元素时，阅读系统必须播放src属性所引用的音频资源，由clipBegin属性给出的剪辑偏移时间开始、并在由clipEnd属性给出的剪辑偏移时间结束。必须遵守以下规则：  
 
@@ -342,38 +342,38 @@ EPUB阅读系统加载包文件时，它必须参考manifest里面各个[http://
 
 用户可控的音频播放选项应包括时间比例修改，其中改变播放速率不得扭曲音调。建议的范围是半速到倍速。  
 
-###Rendering EPUB Content Document Elements，渲染EPUB内容文件元素  
+####Rendering EPUB Content Document Elements，渲染EPUB内容文件元素  
 
-当遇到媒体叠加text元素，阅读系统应确保src属性所引用的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在视口中可见。带有[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#gloss-viewport-css CSS Viewport]的阅读系统应该把[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#active-class active-class]元数据属性给出的类名添加到正在播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)。反过来，元素不再处于活动状态时，类的名字应该被删除。  
+当遇到媒体叠加text元素，阅读系统应确保src属性所引用的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在视口中可见。带有[CSS Viewport](CSS Viewport])的阅读系统应该把[active-class](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)元数据属性给出的类名添加到正在播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)。反过来，元素不再处于活动状态时，类的名字应该被删除。  
 
 active-class元数据属性是可选的，如果省略，阅读系统的行为则取决于实施。  
 
-##Interacting with the EPUB Content Document，与EPUB内容文件交互  
-###Navigation，导航  
+###Interacting with the EPUB Content Document，与EPUB内容文件交互  
+####Navigation，导航  
 
 由于媒体叠加和[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)密切相关，根据媒体叠加播放当前的所在位置，阅读系统很容易在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里定位。如果用户暂停同步播放，导航到出版物的另一个部分，同步播放必须在这一点上恢复。例如，如果[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的具体某页是所需的位置，那么在媒体叠加里找到这个相同点，并且从这里开始播放。  
 
-这个同样的方法允许把用户在EPUB导航文件里选择的导航点和媒体叠加播放同步起来。阅读系统为那个文件加载媒体叠加，并基于导航点目标的ID[[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refXML XML]]找到开始播放的正确点。  
+这个同样的方法允许把用户在EPUB导航文件里选择的导航点和媒体叠加播放同步起来。阅读系统为那个文件加载媒体叠加，并基于导航点目标的ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）找到开始播放的正确点。  
    注  
    媒体叠加文件也可以直接与导航文件关联，以提供其内容的同步播放，甚至不需要在spine里包含它所处的XHTML内容文件。阅读系统应保持导航文件的媒体叠加与用户在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里面的当前位置同步。   
 
    注  
    媒体叠加文件元素可以和[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的表格等结构相关联。阅读系统应保持媒体叠加播放与用户导航里面的表格行和单元格同步。阅读系统也可播放单元格内容之前的对应表头。  
 
-###Embedded Audio and Video，嵌入的音频和视频   
-关联有媒体叠加的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)本身可能包含嵌入式视频和音频媒体，可以用媒体叠加元素指向它们。与文本和图像不同，视频和音频媒体有内在的时长。因此，当阅读系统渲染由媒体叠加所描述的同步时，必须作废嵌在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里的音频和视频媒体的默认播放行为。   
+####Embedded Audio and Video，嵌入的音频和视频   
+关联有媒体叠加的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)本身可能包含嵌入式视频和音频媒体，可以用媒体叠加元素指向它们。与文本和图像不同，视频和音频媒体有内在的时长。因此，当阅读系统渲染由媒体叠加所描述的同步时，必须作废嵌在EPUB内容文件的音频和视频媒体的默认播放行为。   
 
-注意：下面的规则只适用于关联在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)的video或audio元素引用。也就是说，规则只适用于在媒体叠加里由text元素指向的那些元素（即，通过src属性）。不是由媒体叠加元素引用的嵌入媒体不受这些规则的限制。  
+注意下面的规则只适用于关联在EPUB内容文件里引用的（[HTML5](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refHTML5)的）[video]( http://www.w3.org/TR/html5/Overview.html#video)或[audio](http://www.w3.org/TR/html5/Overview.html#audio)元素引用。也就是说，规则只适用于在媒体叠加里由[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素指向的那些元素（即，通过src属性）。不是由媒体叠加元素引用的嵌入媒体不受这些规则的限制。  
 
 *  所有的嵌入在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)内的音频和视频媒体引用，都必须有共同的停播界面（通常为：播放/暂停控制，时间滑块，音量等）。要求这种行为是为了避免在媒体叠加里定义的播放顺序，和由于用户互动或执行脚本而产生的任意播放行为发生冲突。因此，当阅读系统在播放模式下，它应该：  
 
- *    从页面隐藏单个视频/声频的UI控制，它重写[http://www.w3.org/TR/html5/Overview.html#attr-media-controls controls]属性定义的默认行为。 
+ *    从页面隐藏单个视频/声频的UI控制，它重写[controls]( http://www.w3.org/TR/html5/Overview.html#attr-media-controls)属性定义的默认行为。 
  *    禁止嵌入在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里的脚本调用播放视频/声频的JavaScript API(如，被制作成出版物行为的一部分）。建议内容制作者应该避免出版旨在
       对嵌入的视频/声频媒体进行控制的脚本。这样，出版的媒体叠加能够完全掌控同步演示，而不必冒来自脚本使动的用户行为风险。  
 
-*  所有的嵌入在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)内的音频和视频媒体引用，都必须初始化到“停播”状态，并且能够从内容流零位置开始播放(有可能显示用[http://www.w3.org/TR/html5/Overview.html#attr-video-poster HTML5 poster]属性指定的图像)。本要求重写[http://www.w3.org/TR/html5/Overview.html#attr-media-autoplay HTML5 autoplay]属性定义的默认行为。   
+*  所有的嵌入在[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)内的音频和视频媒体引用，都必须初始化到“停播”状态，并且能够从内容流零位置开始播放(有可能显示用[HTML5 poster]( http://www.w3.org/TR/html5/Overview.html#attr-video-poster)属性指定的图像)。本要求重写[HTML5 autoplay]( http://www.w3.org/TR/html5/Overview.html#attr-media-autoplay)属性定义的默认行为。   
 
-*  当一个[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素变成活动的，不论那个元素的src属性指向的是何种内容类型，EPUB样式表的可视化高亮规则都起作用(例如，由[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#active-class active-class]元数据属性定义的CSS类名，应该应用到主[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里的可见音视频播放控制)。  
+*  当一个EPUB内容文件元素变成活动的，不论那个元素的src属性指向的是何种内容类型，EPUB样式表的可视化高亮规则都起作用(例如，由[active-class](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)元数据属性定义的CSS类名，应该应用到主[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里的可见音视频播放控制)。  
 
 *  除了为文本片段和图像设置的媒体叠加激活的默认行为，音视频播放还必须根据媒体叠加同步制作者所意味的时长开始和停止（根据标准的[SMIL](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)定时模式）。有两种可能的情形：  
 
@@ -381,23 +381,22 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
       text元素的时长（以及通过推论得到父容器[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)的）是引用的音频或视频剪辑的时长。  
  *    当媒体叠加text元素在其父容器[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)里有audio姊妹元素的时候，引用的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)音频或视频媒体的播放时长必须受audio姊妹元素的约束。在这种情况下，父容器[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)的时长  
       是子audio剪辑的时长，而与text元素指向的音频或视频媒体的长度无关。这样的行为有可能导致嵌入的音频或视频媒体提前停止播放（在达到全部时长之前），或在并行媒体
-      叠加audio播放完成之前停止(在此情况下，最后播放的媒体画面要保持可见，直到父容器[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)最后结束）。本行为等价于携带[http://www.w3.org/TR/SMIL/smil-timing.html#adef-endsync SMIL endsync]属性的媒体叠加audio元素。  
+      叠加audio播放完成之前停止(在此情况下，最后播放的媒体画面要保持可见，直到父容器[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)最后结束）。本行为等价于携带[http://www.w3.org/TR/SMIL/smil-timing.html#adef-endsync （[SMIL]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refSMIL)）[endsync]( http://www.w3.org/TR/SMIL/smil-timing.html#adef-endsync)属性的媒体叠加audio元素。  
  *    此外，阅读系统应该为用户暴露每个独立音轨的音量控制（即，从媒体叠加的audio元素，从[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里面的嵌入音频或视频媒体），以便于声频输出可以调节到  
       听众的需要。注意，拥有重叠的音轨（overlapping audio tracks）通常是制作时候的考虑：内容制作者为了说明的目的通常为视频音轨添加一层声频信息。  
       建议仔细检查叠加声频的情形，并且在制作阶段予以解决，因为不要求阅读系统以何种特殊方式同时处理多个音量级别。  
 
-*  元素在媒体叠加里变成不活动，并且指向嵌入的视频或声频时，被引用的媒体必须设置到初始“停播”状态，并且能够从内容流零位置开始播放(有可能显示用[http://www.w3.org/TR/html5/Overview.html#attr-video-poster HTML5 poster]属性指定的图像)。  
-
-###Text-to-Speech，语音合成   
-当不带audio姊妹元素的媒体叠加text元素在目标[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里引用文本的时候，具有语音合成(TTS)功能的阅读系统应该使用TTS来渲染被引用的文本。  
-按照阅读系统合规要求，在目标[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里提供的和语音有关的信息，应该作为媒体叠加渲染的一部分用来播放音频流。见[http://idpf.org/epub/30/spec/epub30-publications.html#confreq-rs-epub3-tts Reading System Text-to-Speech Conformance Requirements]。  
+*  当一个text元素在媒体叠加里变成不活动，并且它指向嵌入的视频或声频时，被引用的媒体必须设置到初始“停播”状态，并且能够从内容流零位置开始播放（有可能显示经由HTML5标记指定的图像）。  
+####Text-to-Speech，语音合成   
+当不带[audio]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-audio)姊妹元素的媒体叠加[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素在目标[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里引用文本的时候，具有语音合成(TTS)功能的阅读系统应该使用TTS来渲染被引用的文本。  
+按照阅读系统合规要求，在目标[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)里提供的和语音有关的信息，应该作为媒体叠加渲染的一部分用来播放音频流。见[Reading System Text-to-Speech Conformance Requirements]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-rs-epub3-tts)（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
 
 媒体叠加text元素的寿命对应于相关语音合成的渲染时间。text元素的时长（以及籍推断得到的[par]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-par)父元素时长）取决于TTS引擎的执行，并且在创作时间是未知的（语速、暂停和其它韵律参数等因素影响音频输出）。  
 
-##Skippability and Escapability，快进和逸出  
-###Skippability，跳过   
+###Skippability and Escapability，快进和逸出  
+####Skippability，跳过   
 
-阅读时，用户可能需要打开或关闭出版物的某些功能，如侧栏、脚注、页码、或其他类型的次要内容。此功能称为跳过。阅读系统应使用的媒体叠加元素的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#sec-docs-semantic-inflection epub:type]属性所提供的语义信息来确定何时给用户提供跳过的功能选项。在下面的例子中，阅读系统应给用户提供打开和关闭分页/页号的选项。通常听这些东西很烦人。  
+阅读时，用户可能需要打开或关闭出版物的某些功能，如侧栏、脚注、页码、或其他类型的次要内容。此功能称为跳过。阅读系统应使用的媒体叠加元素的[epub:type]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性所提供的语义信息来确定何时给用户提供跳过的功能选项。在下面的例子中，阅读系统应给用户提供打开和关闭分页/页号的选项。通常听这些东西很烦人。  
 
 **下面的例子显示了有分页的媒体叠加文件**  
 ```
@@ -440,7 +439,7 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 </html>
 ``` 
 
-下面从[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refEPUBStructureVocab StructureVocab]选出一组术语供参考，阅读系统应该为用户通过它们的跳过选项：  
+下面从[StructureVocab]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refEPUBStructureVocab)选出一组术语供参考，阅读系统应该为用户通过它们的跳过选项：  
 
     sidebar
     practice
@@ -452,11 +451,11 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
     rearnote
     pagebreak
 
-媒体叠加可以使用另外的词汇，方法是把它们定义在smil根元素的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#attrdef-smil-prefix epub:prefix]里。基于epub:type值的阅读系统,并不都支持跳过功能。  
+媒体叠加可以使用另外的词汇，方法是把它们定义在smil根元素的[epub:prefix]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#attrdef-smil-prefix)里。基于epub:type值的阅读系统,并不都支持跳过功能。  
 
-###Escapability。逸出  
+####Escapability。逸出  
 
-退出的项目是诸如表格、列表、侧栏之类的嵌套结构，听众有可能希望跳过，从嵌套结构后继续阅读。退出功能与跳过功能的不同之处在于，它不启用或禁用整个项目的类型，而是提供一个出口（例如，用户可以收听部分内容，然后选择退出）。阅读系统必须通过 epub:type属性的值（如：glossary）确定嵌套结构的开始。并应给用户提供选项，以跳过该结构的播放，并继续其后的任何内容。  
+退出的项目是诸如表格、列表、侧栏之类的嵌套结构，听众有可能希望跳过，从嵌套结构后继续阅读。退出功能与跳过功能的不同之处在于，它不启用或禁用整个项目的类型，而是提供一个出口（例如，用户可以收听部分内容，然后选择退出）。阅读系统必须通过[epub:type]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-semantic-inflection)属性的值（如：glossary）确定嵌套结构的开始。并应给用户提供选项，以跳过该结构的播放，并继续其后的任何内容。  
 
 **下面的例子显示用于EPUB文件的媒体叠加文件。前者含有一个paragraph、一个glossary和另一paragraph。支持可退出的阅读系统会给用户中断播放glossary的选择，并继续发挥文档中的段落。**  
 ```
@@ -499,21 +498,14 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 </smil>
 ```
 
-#A. Media Overlays Schema，媒体叠加构架  
-媒体叠加的schema见：[http://idpf.org/epub/30/schema/media-overlay-30.nvdl ../schema/media-overlay-30.nvdl]。  
+##A. Media Overlays Schema，媒体叠加构架  
+媒体叠加的schema见http://www.idpf.org/epub/301/schema/media-overlay-30.nvdl。  
+使用本架构进行验证，处理器需要支持[NVDL]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refNVDL)、[RelaxNG]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refRelaxNG)和[ISO Schematron]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refISOSchematron)和[XSD-DATATYPES](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXSDDatatypes)。  
 
-本构架是规范性的。  
-
-##A.1. Using the Media Overlays Schema 使用媒体叠加构架  
-
-本节是说明  
-
-使用这个schema来验证媒体叠加，将要求处理器支持[[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refNVDL NVDL]]、[[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refRelaxNG RelaxNG]]和[[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#refISOSchematron ISO Schematron]]。
-
-不过请注意，NVDL schema可以用两通道验证来代替，即使用嵌入的RELAX NG和独立ISO Schematron schemas。  
+ 注意，NVDL schema可以用多关验证来代替，即使用嵌入的RELAX NG和独立ISO Schematron schemas。  
 
 #B. Examples of Clock Values 时钟值例子  
-本附录只是说明
+本附录只是说明  
 
 下面的例子是允许的时钟值：
 
@@ -531,5 +523,5 @@ active-class元数据属性是可选的，如果省略，阅读系统的行为�
 
 #C. Acknowledgements and Contributor，附录C. 致谢与贡献人  
 
-本附录不是规范内容（翻译省略，[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#app-contributors 原文点此]）
+本附录不是规范内容（翻译省略，[原文点此]( http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#app-contributors)）
 
