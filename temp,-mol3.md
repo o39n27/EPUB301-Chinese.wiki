@@ -168,7 +168,7 @@ seq的子元素必须是其它的seq或par元素。每个seq元素必须包含�
 
 ###Embedded Audio and Video，嵌入的音频、视频  
 
-任何媒体叠加相关联的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)都可以包含嵌入的媒体，如视频、音频和图像。媒体叠加的text元素，通过其ID http://www.idpf.org/epub/30/spec/epub30-mediaoverlays.html值，可在这种情况下用于对嵌入媒体的引用。   
+任何媒体叠加相关联的[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)都可以包含嵌入的媒体，如视频、音频和图像。媒体叠加的text元素，通过其ID（[XML]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refXML)）值，可在这种情况下用于对嵌入媒体的引用。   
 
 当[text]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#elemdef-smil-text)元素引用包含音频的嵌入媒体的时候，不需要audio姊妹元素。  
 
@@ -210,22 +210,20 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 </smil>
 ```
 
-本规范不加修改地采纳[Vocabulary Association]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)里面定义的词汇关联机制。默认词汇]里面的术语在媒体叠加里使用，不得加前缀。  
+本规范不加修改地采纳[Vocabulary Association]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-vocab-association)里面定义的词汇关联机制。[默认词汇]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs-default-vocab) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refContentDocs3)）里面的术语在媒体叠加里使用，不得加前缀。  
 
 ##Associating Style Information，关联样式信息  
 
-
-当前播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素的视觉渲染信息，可以使用作者定义的类在[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) 里加以表达。作者定义的这个类的名称应在包文件的元数据里，使用元数据的[http://idpf.org/epub/30/spec/epub30-mediaoverlays.html#active-class active-class]属性进行声明。这样，类名就能够被阅读系统发现。  
+当前播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素的视觉渲染信息，可以使用作者定义的类在[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)里加以表达。作者定义的这个类的名称应在包文件的元数据里，使用元数据的[active-class]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)和[playback-active-class]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#playback-active-class)属性进行声明。这样，类名就能够被阅读系统发现。  
 
 本例演示作者可以可把样式信息与当前播放的[EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素相关联。  
 
    注意  
-   虽然这个例子中使用-epub-media-overlay-active类名，任何类名都是可以的。  
+   虽然这个例子中使用-epub-media-overlay-active -epub-media-overlay-playing和类名，任何类名都是可以的。所选取的类名可以和所有被支持的CSS功能一起使用。  
 
-**作者定义的CSS类名，使用元数据属性active-class声明在包文件里**   
+**作者定义的CSS类名，使用元数据的[active-class]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#active-class)和[playback-active-class]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#playback-active-class)属性在包文件里进行声明。**   
 
-<meta property="media:active-class">-epub-media-overlay-active</meta>
-
+<meta property="media:active-class">-epub-media-overlay-active</meta>  
 
 **EPUB样式表，含有作者定义的类名：**  
 ```
