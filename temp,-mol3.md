@@ -233,7 +233,6 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 }
 ```
 
-
 **相关EPUB内容文件节选：**
 ```
 <span id="txt1">This is the first phrase.</span>
@@ -241,7 +240,8 @@ epub:type属性为阅读系统提供了行为，适用于指定的语义类型�
 <span id="txt3">This is the third phrase.</span>
 ```
 
-在本例，阅读系统把作者定义的类-epub-media-overlay-active，当其在播放过程中变成活动状态的时候，应用到[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的每个文本元素。反过来，当它不再是活动状态的时候,类名称就会被移去。用户会看到每个[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在其整个播放过程中成黄色背景样式。
+在本例，阅读系统把作者定义的类-epub-media-overlay-active，当其在播放过程中变成活动状态的时候，应用到[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)的每个文本元素。反过来，当它不再是活动状态的时候,类名称就会被移去。用户会看到每个[EPUB EPUB内容文件]( HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-MEDIAOVERLAYS.HTML#GLOSS-CONTENT-DOCUMENT-EPUB)元素在其整个播放过程中成黄色背景样式。  
+当媒体叠加开始播放的时候，阅读系统应该把作者定义的-epub-media-overlay-playing类用到EPUB内容文件的文件元素。播放停止的时候，类名也就移去。在XHTML内容文件的情况下，类名会应用到html元素。在SVG内容文件的情况下，类名会应用到svg元素。媒体叠加播放的时候，用户会看到非活动状态的文本元素变成灰色。播放停止的时候，元素的颜色会回到默认色。  
 
 ##Packaging，打包  
 ###Including Media Overlays，添加媒体叠加  
