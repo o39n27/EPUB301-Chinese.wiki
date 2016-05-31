@@ -5,35 +5,35 @@
 ##Purpose and Scope 目的与范围  
 本节是说明。  
 
-本EPUB开放容器格式(OCF)3.0规范定义文件格式和处理模式，以封装一组相关资源到单一文件容器。这组资源由一到多个EPUB®出版物组成。   
+本EPUB开放容器格式(OCF)3.0规范定义文件格式和处理模式，以封装一组相关资源到单一文件容器。这组资源由一到多个[EPUB®出版物]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-epub-publication)组成。   
 
-
-本规范是构成EPUB3的一组相关规范中的一个，是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。对本规范的阅读、理解不能离开构成EPUB3的其它规格：   
-*   EPUB3 Overview，EPUB3概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
-*   EPUB Publications3.0.1，出版物301（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），为EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的每个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)定义语义和总体合规要求。   
-*     EPUB内容文档3.0.1（[ContentDocs301](http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3)，为用于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）内容的XHTML，SVG和CSS加以定义。   
-
-*     [EPUB 3.0 媒体叠加]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refOverlays3)，为同步文本和音频定义格式和处理模型。  
+本规范是构成EPUB3的一组相关规范中的一个，是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。对本规范的阅读、理解不能离开构成EPUB3的其它规范：   
+*    
+EPUB3 Overview，EPUB3概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
+*    
+EPUB Publications3.0.1，出版物301（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），为EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的每个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)定义语义和总体合规要求。   
+*     
+EPUB内容文档3.0.1（[ContentDocs301](http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3)，为用于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）内容的XHTML，SVG和CSS加以定义。   
+*     
+[EPUB 3.0 媒体叠加]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refOverlays3)，为同步文本和音频定义格式和处理模型。  
 
 OCF是EPUB出版物要求的封装技术。OCF可能在下面的流程里起一定作用：  
+*        在制作电子出版物的准备阶段，当不同的个人和/或组织在交换进程中的出版物的时候，OCF可以用作容器格式。  
+*        当从出版商或conversion house向销售渠道提供电子出版物的时候，推荐使用OCF做传输格式。  
+*        在向EPUB阅读系统或用户提供终稿的时候，保存构成出版物全部资源的包所要求的格式是OCF。  
 
-    在制作电子出版物的准备阶段，当不同的个人和/或组织在交换进程中的出版物的时候，OCF可以用作容器格式。  
-    当从出版商或conversion house向销售渠道提供电子出版物的时候，推荐使用OCF做传输格式。  
-    在向EPUB阅读系统或用户提供终稿的时候，保存构成出版物全部资源的包所要求的格式是OCF。  
-
-
-OCF规范为构造“抽象容器”里面的文件集合定义规则。它也为在ZIP存档：“物理容器”里表达这个抽象容器定义规则。ZIP物理容器的规则建立在[ODF](http://www.idpf.org/epub/301/spec/epub-ocf.html#refODF)使用的ZIP技术。OCF也为有需要的EPUB出版物定义了一套标准方法，来模糊嵌入的字体。
+OCF规范为构造“抽象容器”里面的文件集合定义规则。它也为在ZIP存档：“物理容器”里表达这个抽象容器定义规则。ZIP物理容器的规则建立在[ODF](http://www.idpf.org/epub/301/spec/epub-ocf.html#refODF)使用的ZIP技术。OCF也为有需要的EPUB出版物定义了一套标准方法，来模糊嵌入的字体。  
 
 本规范取代开放包格式（OCF）3.0（[OCF30]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refOCF30)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-ocf.html#refEPUB3Changes)了解本规范及其前身之间的差异。
 
 ##Terminology 术语  
-
 #### EPUB Publication，EPUB出版物  
 打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。  
-
+EPUB出版物通常是单个的知识作品或者艺术作品，但是本规范及其[相关规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)对内容的性质并不加以限制。  
 #### Rendition，渲染  
 逻辑文件的一个实体，由一组相互关联的资源（[resources](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-publication-resource-cmt-or-foreign)）组成，表达对某个EPUB出版物的特定处理。  
-  
+#### Default Rendition，默认渲染  
+[container.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-container.xml)文件里第一个rootfile元素所列的[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)。  
 #### Publication Resource，出版物资源  
 包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有包文件（[Package Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)、EPUB内容文件（[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）、EPUB 样式表（[Style Sheets]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)）、音频、视频、图像、嵌入字体和脚本。  
 除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）另有规定）。   
@@ -58,21 +58,7 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。   
 
 #### Package Document，包文件  
-如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的某个rendition的书目和结构的元数据。  
- 
-#### Manifest，仓单  
-所有出版物资源的列表，它们构成某个EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的规定rendition。 
-更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
-
-#### Spine，书脊  
-出版物资源--EPUB内容文件（[Content Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）就是典型例子--的有序列表，代表出版物的给定rendition的默认阅读顺序。  
-更多信息请参[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。  
-
-#### Media Overlay Document，媒体叠加文件  
-属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，如本节所定义。  
-
-#### Text-to-Speech (TTS)，文本到语音   
-使用合成声音对EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的文本内容进行处理。  
+如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的某给定[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的书目和结构的元数据。  
 
 #### EPUB Style Sheet (or Style Sheet)，EPUB样式表   
 是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）定义的CSS样式表。  
@@ -80,11 +66,15 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 #### Viewport，视口  
 EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)）的一个区域，通过它EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
 
-#### CSS Viewport，CSS视口  
-能够显示CSS样式化内容的视口（[Viewport]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-viewport)）。  
-
 #### EPUB Container (or Container)，EPUB容器   
-用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF3]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refOCF3)。  
+用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF ZIP Container .
+]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
+
+####OCF Processor  
+按照本规范处理EPUB容器的应用软件。  
+
+####Root Directory，根目录  
+根目录指的是抽象容器文件系统的基础。这个目录在本质上是虚拟的：阅读系统在解压内容的时候，可以为抽象容器生成也可以不生成物理根目录。  
 
 #### Author，作者   
 负责生成EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
@@ -94,21 +84,6 @@ EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub
 
 #### EPUB Reading System (or Reading System)，EPUB阅读系统   
 按照与EPUB3本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
-
-####EPUB Style Sheet (or Style Sheet)，EPUB样式表  
-是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。
-
-####Viewport，视口  
-EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户。  
-
-####EPUB Container (or Container)，EPUB容器  
-用于EPUB出版物、基于ZIP的打包与发行格式，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOCF30 OCF3].
-
-####OCF Processor  
-
-按照本规范处理EPUB容器的应用软件。  
- 
-
 
 ###Typographic Conventions，排字约定  
 ## 排字协议     
