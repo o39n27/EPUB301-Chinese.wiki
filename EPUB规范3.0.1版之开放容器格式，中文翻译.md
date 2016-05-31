@@ -60,6 +60,12 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 #### Package Document，包文件  
 如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的某给定[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的书目和结构的元数据。  
 
+#### Unique Identifier，唯一标示符   
+唯一识别符是EPUB出版物的主要识别符，由[unique-identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
+
+唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。 
+
+
 #### EPUB Style Sheet (or Style Sheet)，EPUB样式表   
 是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）定义的CSS样式表。  
 
