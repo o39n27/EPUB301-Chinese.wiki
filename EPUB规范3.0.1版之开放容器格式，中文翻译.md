@@ -217,7 +217,7 @@ OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http
 
 File Name（文件名）这个术语指任何类型文件的名称，可以是目录，或者是OCF抽象容器里的目录下的普通文件。  
 
-对于OCF抽象容器里的一个给定目录，Path Name是一个字符串，含有由全部File Name目录串接而成的完整路径，每个File Name目录由字符"/“（U +002F）分隔。对于抽象容器里的一个给定文件，Path Name是一个字符串，含有由“/”串接的全部File Name目录，后接”/“，然后是文件的File Name。
+对于OCF抽象容器里的一个给定目录，Path Name是一个字符串，含有由全部File Name目录串接而成的完整路径，每个File Name目录由字符"/“（U +002F）分隔。对于抽象容器里的一个给定文件，Path Name是一个字符串，含有由“/”串接的全部File Name目录，后接”/“，然后是文件的File Name。  
 
 如下所述的File Name限制，其设计是为了使Path Name和File Name不加修改就能够在绝大多数常用操作系统里。对于无法处理OCF文件和路径名的OCF处理器（[OCF Processor](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)），本规范没有规定它应该怎么样补救这种不兼容。  
 
@@ -269,7 +269,7 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
 
 所有的OCF容器在META-INF目录里都必须包括一个名为container.xml的文件。容器内EPUB出版物的媒体类型、路径和根文件等等，container.xml文件必须加以确定。  
 
-container.xml文件不得加密。
+container.xml文件不得加密。  
 
 container.xml文件的架构见[Schema for container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-container); 在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。   
 
@@ -277,7 +277,7 @@ rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地
 
 OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。不要求阅读系统使用默认描述之外的其它描述。  
 
-''下面的例子显示用于EPUB出版物的container.xml样本，根文件是OEBPS/My Crazy Life.opf (包文件)''
+''下面的例子显示用于EPUB出版物的container.xml样本，根文件是OEBPS/My Crazy Life.opf (包文件)''  
 ``` 
 <?xml version="1.0"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -303,31 +303,30 @@ OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物
 
 包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。  
   
-
-The container.xml file MAY include a links element following the rootfiles element, which, when present,MUST contain one or more link elements. Each linkelement MUST include an href attribute whose value identifies the location of a resource necessary for the processing of the EPUB Container. Each link element also MUST include a rel attribute whose value identifies the relationship of the resource, and MAYinclude a media-type attribute whose value MUST be a media type [RFC2046] that specifies the type and format of the resource referenced by the link.
+文件有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。  每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046]()），就是link所引用的资源的格式和类型。  
 
 full-path属性值必须包含path元素(由RFC3986定义)，path元素必须采用path-rootless(也是由RFC3986定义)的形式。path组件相对于使用它们的容器的根目录。  
 
-OCF处理器必须忽略container.xml文件里的外来元素和属性。
+OCF处理器必须忽略container.xml文件里的外来元素和属性。  
 
 ###Encryption – META-INF/encryption.xml   
   
-容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCCORE XML ENC Core]。每个EncryptedData元素描述容器内的一个或多个文件是如何加密的。因此，如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。
+容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。每个EncryptedData元素描述容器内的一个或多个文件是如何加密的。因此，如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。
 
 EncryptedKey元素描述每个容器中使用的加密密钥，而EncryptedData元素描述每个加密的文件。每个EncryptedData元素如XML加密中所述的指向一个EncryptedKey元素。 
 
-encryption.xml文件的schema见于[http://idpf.org/epub/30/spec/epub30-ocf.html#app-schema-encryption Schema for encryption.xml]; encryption.xml文件对此schema必须是有效的。
+encryption.xml文件的schema见于[ Schema for encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。
 
 OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安全，使容器中的内容逐步解密。这样的加密方式暴露整个包的目录结构和文件命名。
 
-OCF使用XML Encryption[[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCCORE XML ENC Core]]为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。 
+OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
 
-加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非DEFLATE压缩。
+加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非DEFLATE压缩。  
 
-由EPUB出版物引用的嵌入字体，在某些情况下需要混淆对它们的存储，以把它们和“父”出版物联系起来，使它们更难以提取作无限制的使用。在这些情况下，encryption.xml应按照[Font Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)提供必要的字体解码信息。
+由EPUB出版物引用的嵌入字体，在某些情况下需要混淆对它们的存储，以把它们和“父”出版物联系起来，使它们更难以提取作无限制的使用。在这些情况下，encryption.xml应按照[Font Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)提供必要的字体解码信息。  
 
-下列文件永远不得加密，不管请求的是默认的还是特定的加密： 
-
+下列文件永远不得加密，不管请求的是默认的还是特定的加密：  
+```
  mimetype
  META-INF/container.xml
  META-INF/encryption.xml
@@ -336,7 +335,7 @@ OCF使用XML Encryption[[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCC
  META-INF/rights.xml
  META-INF/signatures.xml
  EPUB rootfile (包文件)
-
+```
 使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSIGDecrypt XML SIG Decrypt]（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。
 
 ''下面的例子，由[[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCCORE XML ENC Core]]的2.2.1节改编而来，image.jpeg资源的加密采用对称密钥算法(AES)，对称密钥再按照非对称密钥算法(RSA)进一步加密，密钥是John Smith。''
