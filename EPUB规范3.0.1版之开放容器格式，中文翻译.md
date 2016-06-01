@@ -72,8 +72,7 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)）的一个区域，通过它EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
 
 #### EPUB Container (or Container)，EPUB容器   
-用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF ZIP Container .
-]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
+用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF ZIP Container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
 
 ####OCF Processor  
 按照本规范处理EPUB容器的应用软件。  
@@ -150,11 +149,11 @@ EPUB阅读系统必须满足所有下面的条件：
 
 本节是说明性质的  
 
-OCF抽象容器为容器的内容定义一个文件系统模式。该文件系统模式为容器的所有内容使用单个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)。嵌入[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的所有（非远程）资源都放在以容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)打头的目录树下。当然，并没有为此要求具体的文件系统结构。文件系统模式也要求包含一个名为META-INF的目录，它是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的一级子目录，用于保存下列特殊文件：
+OCF抽象容器为容器的内容定义一个文件系统模式。该文件系统模式为容器的所有内容使用单个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)。嵌入[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的所有（非远程）资源都放在以容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)打头的目录树下。当然，并没有为此要求具体的文件系统结构。文件系统模式也要求包含一个名为META-INF的目录，它是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的一级子目录，用于保存下列特殊文件：  
 
-container.xml [要求]
+container.xml [要求]  
 
-    标明文件，作每个出版物的镶嵌[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的入口。  
+标明文件，作每个出版物的镶嵌[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的入口。  
 
 signatures.xml [可选]   
 
@@ -173,15 +172,15 @@ rights.xml [可选]
     用于保存关于数字版权的信息。  
 manifest.xml [允许]  
 
-    开放文件格式[ODF](http://www.idpf.org/epub/301/spec/epub-ocf.html#refODF)允许之容器内容的manifest。  
+开放文件格式[ODF](http://www.idpf.org/epub/301/spec/epub-ocf.html#refODF)允许之容器内容的manifest。  
 
-对META-INF目录下各种文件的合规要求，见[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf META-INF]。
+对META-INF目录下各种文件的合规要求，见[META-INF](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf)。  
 
 ##File and Directory Structure，文件与目录结构   
  
-OCF抽象容器的虚拟文件系统必须有一个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，用于容器的所有内容。
+OCF抽象容器的虚拟文件系统必须有一个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，用于容器的所有内容。  
 
-OCF抽象容器必须包括名为META-INF的目录，这是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的直接子目录。对这个目录内容的要求描述在[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf META-INF]。  
+OCF抽象容器必须包括名为META-INF的目录，这是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的直接子目录。对这个目录内容的要求描述在[META-INF](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf)。  
 
 在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[http://idpf.org/epub/30/spec/epub30-ocf.html#physical-container-zip OCF ZIP Containers]。  
  
@@ -472,7 +471,7 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
 </signatures>
 ```
 
-=OCF ZIP Container  OCF ZIP容器=
+#OCF ZIP Container，OCF ZIP容器  
 
 ##Overview 概述  
 
@@ -480,7 +479,7 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
 
 一个OCF ZIP容器是一个抽象容器[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-abstract abstract container]的单个文件物理形态。
 
-##ZIP File Requirements  ZIP文件要求  
+##ZIP File Requirements，ZIP文件要求  
 
 OCF ZIP容器使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refZIP ZIP APPNOTE]定义的ZIP格式，但是加了下面的限制和澄清声明：
     › OCF ZIP容器的内容必须是合规的抽象容器。  
@@ -495,17 +494,16 @@ OCF ZIP容器使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refZIP ZIP APPN
     › OCF的ZIP容器必须使用UTF-8[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]来编码文件系统名称。
   
 下列限制适用于OCF ZIP容器归档的特定领域：
-    › 在本地file header表里，OCF的ZIP容器必须设置version needed to extract字段值为10，20或45，以匹配给定文件所需的最大版本级别
-     （例如，需要Deflate的话，设置20；需要ZIP64的话，设置45）。 OCF处理器必须把所有其它的值当作错误对待。
-    › 在本地file header表里，OCF ZIP容器必须把compression方法字段值设置为0或8。OCF处理器必须把所有其它的值当作错误对待。
-    › OCF处理器必须把带有Archive decryption header或Archive extra data record的OCF ZIP容器当作错误对待。
+    › 在本地file header表里，OCF的ZIP容器必须设置version needed to extract字段值为10，20或45，以匹配给定文件所需的最大版本级别  
+     （例如，需要Deflate的话，设置20；需要ZIP64的话，设置45）。 OCF处理器必须把所有其它的值当作错误对待。  
+    › 在本地file header表里，OCF ZIP容器必须把compression方法字段值设置为0或8。OCF处理器必须把所有其它的值当作错误对待。  
+    › OCF处理器必须把带有Archive decryption header或Archive extra data record的OCF ZIP容器当作错误对待。  
 
 ##OCF ZIP Container Media Type Identification   OCF ZIP容器媒体类型标识   
 
-OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip。
+OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip。  
 
-
-mimetype文件的内容必须不包含任何句首填充或空白，不能以Unicode签名（或Byte Order Mark）开始，而且MIME类型字符串的大小写必须严格按照上面给出的。
+mimetype文件的内容必须不包含任何句首填充或空白，不能以Unicode签名（或Byte Order Mark）开始，而且MIME类型字符串的大小写必须严格按照上面给出的。  
 
 此外mimetype文件既不得压缩也不可加密，而且在其ZIP header里不能出现额外的字段。
 
@@ -513,11 +511,11 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
    注
    关于application/epub+zip媒体类型的更多信息，请参看附录C：[http://idpf.org/epub/30/spec/epub30-ocf.html#app-media-type application/epub+zip Media Type]。
 
-=Font Obfuscation 字体模糊=
+#Font Obfuscation 字体模糊  
 
 ##Introduction 简介  
 
-本节只是说明
+本节只是说明  
 
 由于OCF ZIP容器本质上是一个ZIP文件，可以用普通ZIP工具从包里提取所有未加密的内容流。在某些系统上，ZIP文件的内容可能看起来像其它的本地容器（如一个文件夹）。虽然能够做到这一点是非常有用的，它可能会给希望包含第三方字体的作者构成麻烦。
 
