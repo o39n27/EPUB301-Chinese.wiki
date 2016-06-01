@@ -190,16 +190,16 @@ OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录
 
 ##Relative IRIs for Referencing Other Components，用于引用其它组件的相对IRI  
 
-OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3987 RFC3987]和[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986])。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
-
+OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3987)和[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876）。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
+```
 <img src="image1.jpg" alt="…" />
-
+```
                 
-对于相对IRI引用，基础IRI（[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986]）的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
+对于相对IRI引用，基础IRI（[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876）的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
 
 例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于RFC3987的RFC，在此情况下，应用早期的RFC到那个具体的语言。  
 
-和绝大多数语言规范不一样，META-INF目录里所有文件的基础IRI使用抽象容器的根目录作为默认的基础IRI。例如，假如META-INF/container.xml有下面的内容：  
+和绝大多数语言规范不一样，META-INF目录里所有文件的基础IRI使用抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)作为默认的基础IRI。例如，假如META-INF/container.xml有下面的内容：  
 
 ```
 <?xml version="1.0"?>
@@ -213,23 +213,23 @@ OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org
 
 那么，OEBPS/Great Expectations.opf路径是相对于OCF抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，不是相对于META-INF目录。  
 
-##File Names 文件名   
+##File Names，文件名   
 
 File Name（文件名）这个术语指任何类型文件的名称，可以是目录，或者是OCF抽象容器里的目录下的普通文件。  
 
 对于OCF抽象容器里的一个给定目录，Path Name是一个字符串，含有由全部File Name目录串接而成的完整路径，每个File Name目录由字符"/“（U +002F）分隔。对于抽象容器里的一个给定文件，Path Name是一个字符串，含有由“/”串接的全部File Name目录，后接”/“，然后是文件的File Name。
 
-如下所述的File Name限制，其设计是为了使Path Name和File Name不加修改就能够在绝大多数常用操作系统里。对于无法处理OCF文件和路径名的OCF处理器（[http://idpf.org/epub/30/spec/epub30-ocf.html#gloss-ocf-processor OCF Processor]），本规范没有规定它应该怎么样补救这种不兼容。
+如下所述的File Name限制，其设计是为了使Path Name和File Name不加修改就能够在绝大多数常用操作系统里。对于无法处理OCF文件和路径名的OCF处理器（[OCF Processor](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)），本规范没有规定它应该怎么样补救这种不兼容。
 
 在OCF抽象容器的上下文，文件和路径名必须满足以下所有指标： 
 
-    › 文件名必须是 UTF-8[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]编码。
+    › 文件名必须是 UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）编码。
 
     › 文件名不得超过255字节。
 
     › 抽象容器里任一目录或文件的Path Name不得超过65535字节。 
 
-    › 文件名不得使用下面的[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]字符。理由是，这些字符可能不为常用的操作系统始终如一地支持：
+    › 文件名不得使用下面的[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)字符。理由是，这些字符可能不为常用的操作系统始终如一地支持：
       斜线  SOLIDUS: / (U+002F)
       引号  QUOTATION MARK: " (U+0022)
       星号  ASTERISK: * (U+002A)
@@ -251,31 +251,29 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
 
     › 文件名大小写敏感。  
 
-    › 按[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。  
+    › 按[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。  
 
-    › 按NFC或NFD的正常化[http://idpf.org/epub/30/spec/epub30-ocf.html#refTR15 TR15]正常化之后，同一目录中的所有文件名必须是唯一的。
+    › 按NFC或NFD的正常化[TR15](http://www.idpf.org/epub/301/spec/epub-ocf.html#refTR15)正常化之后，同一目录中的所有文件名必须是唯一的。  
 
-    注
+    注  
     一些商业ZIP工具不支持完整的Unicode范围，可能只支持部分ASCII范围用作文件名。使用有这些限制的ZIP工具的内容制作者，可能会发现最好还是把文件名限制在ASCII范围。
-    如果文件的名称在解压过程中不能被保留，当文件在内容里被URI引用的时候发生改动，有必要对名称的任何改动进行补偿。
+    如果文件的名称在解压过程中不能被保留，当文件在内容里被URI引用的时候发生改动，有必要对名称的任何改动进行补偿。  
 
-##META-INF  
+##META-INF    
 
-所有的OCF抽象容器都必须包含一个叫做META-INF的目录。该目录含有下面的文件。下面定义之外的文件也可以包含在META-INF目录；OCF处理器在遇到这样的文件的时候不得挂机。 
+所有的OCF抽象容器都必须包含一个叫做META-INF的目录。该目录含有下面的文件。下面定义之外的文件也可以包含在META-INF目录；[OCF处理器]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)在遇到这样的文件的时候不得挂机。  
 
 ###Container – META-INF/container.xml  
 
-
-所有的OCF容器在META-INF目录里都必须包括一个名为container.xml的文件。容器内EPUB出版物的媒体类型、路径和根文件等等，container.xml文件必须加以确定。
+所有的OCF容器在META-INF目录里都必须包括一个名为container.xml的文件。容器内EPUB出版物的媒体类型、路径和根文件等等，container.xml文件必须加以确定。  
 
 container.xml文件不得加密。
 
-container.xml文件的架构见[http://idpf.org/epub/30/spec/epub30-ocf.html#app-schema-container Schema for container.xml]; 在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。 
+container.xml文件的架构见[Schema for container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-container); 在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。   
 
-rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个表示单一出版物的包文件。OCF中存储的出版物应该是对同一个布置（Manifestation）的不同描写。
+rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个布置（Manifestation）的不同描写。  
 
-OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。不要求阅读系统使用默认描述之外的其它描述。
-
+OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。不要求阅读系统使用默认描述之外的其它描述。  
 
 ''下面的例子显示用于EPUB出版物的container.xml样本，根文件是OEBPS/My Crazy Life.opf (包文件)''
 ``` 
@@ -301,8 +299,9 @@ OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物
 </container>
 ```                   
 
-包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。
+包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。  
   
+
 The container.xml file MAY include a links element following the rootfiles element, which, when present,MUST contain one or more link elements. Each linkelement MUST include an href attribute whose value identifies the location of a resource necessary for the processing of the EPUB Container. Each link element also MUST include a rel attribute whose value identifies the relationship of the resource, and MAYinclude a media-type attribute whose value MUST be a media type [RFC2046] that specifies the type and format of the resource referenced by the link.
 
 full-path属性值必须包含path元素(由RFC3986定义)，path元素必须采用path-rootless(也是由RFC3986定义)的形式。path组件相对于使用它们的容器的根目录。  
@@ -483,7 +482,7 @@ OCF ZIP容器使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refZIP ZIP APPN
     › OCF的ZIP容器不得使用ZIP格式定义的加密特性，而是必须使用[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf-encryption.xml Encryption – META-INF/encryption.xml]所描述的方式加密。
       OCF处理器必须把使用ZIP加密特性的OCF ZIP容器当作错误对待。   
     › 对OCF处理器不作这样的要求：借助于OCF抽象容器内没有定义的load和save命令来保留从OCF ZIP容器而来的信息。尤其是，OCF处理器没有必要保留对应于具体操作系统的CRC值、注释字段或记录文件系统信息的字段（例如，External file属性和Extra field）。  
-    › OCF的ZIP容器必须使用UTF-8[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]来编码文件系统名称。
+    › OCF的ZIP容器必须使用UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）来编码文件系统名称。
   
 下列限制适用于OCF ZIP容器归档的特定领域：
     › 在本地file header表里，OCF的ZIP容器必须设置version needed to extract字段值为10，20或45，以匹配给定文件所需的最大版本级别  
