@@ -182,7 +182,7 @@ OCF抽象容器的虚拟文件系统必须有一个共同的[根目录](http://w
 
 OCF抽象容器必须包括名为META-INF的目录，这是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的直接子目录。对这个目录内容的要求描述在[META-INF](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf)。  
 
-在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[http://idpf.org/epub/30/spec/epub30-ocf.html#physical-container-zip OCF ZIP Containers]。  
+在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[OCF ZIP Container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
  
 OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录外，可以放在容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)下的任意目录。  
 
@@ -190,17 +190,16 @@ OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录
 
 ##Relative IRIs for Referencing Other Components，用于引用其它组件的相对IRI  
 
-OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3987 RFC3987]和[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986])。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容： 
+OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3987 RFC3987]和[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986])。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
 
 <img src="image1.jpg" alt="…" />
 
                 
-对于相对IRI引用，基础IRI（[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986]）的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。 
+对于相对IRI引用，基础IRI（[http://idpf.org/epub/30/spec/epub30-ocf.html#refRFC3986 RFC3986]）的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
 
-例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于RFC3987的RFC，在此情况下，应用早期的RFC到那个具体的语言。
+例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于RFC3987的RFC，在此情况下，应用早期的RFC到那个具体的语言。  
 
-
-和绝大多数语言规范不一样，META-INF目录里所有文件的基础IRI使用抽象容器的根目录作为默认的基础IRI。例如，假如META-INF/container.xml有下面的内容：
+和绝大多数语言规范不一样，META-INF目录里所有文件的基础IRI使用抽象容器的根目录作为默认的基础IRI。例如，假如META-INF/container.xml有下面的内容：  
 
 ```
 <?xml version="1.0"?>
@@ -212,12 +211,11 @@ OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org
 </container>
 ```            
 
-
-那么，OEBPS/Great Expectations.opf路径是相对于OCF抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，不是相对于META-INF目录。
+那么，OEBPS/Great Expectations.opf路径是相对于OCF抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，不是相对于META-INF目录。  
 
 ##File Names 文件名   
 
-File Name（文件名）这个术语指任何类型文件的名称，可以是目录，或者是OCF抽象容器里的目录下的普通文件。 
+File Name（文件名）这个术语指任何类型文件的名称，可以是目录，或者是OCF抽象容器里的目录下的普通文件。  
 
 对于OCF抽象容器里的一个给定目录，Path Name是一个字符串，含有由全部File Name目录串接而成的完整路径，每个File Name目录由字符"/“（U +002F）分隔。对于抽象容器里的一个给定文件，Path Name是一个字符串，含有由“/”串接的全部File Name目录，后接”/“，然后是文件的File Name。
 
@@ -249,12 +247,11 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
         Specials (U+FFF0 … U+FFFF)
         Tags and Variation Selectors Supplement (U+E0000 … U+E0FFF)
         Supplementary Private Use Area-A (U+F0000 … U+FFFFF)
-        Supplementary Private Use Area-B (U+100000 … U+10FFFF) 
+        Supplementary Private Use Area-B (U+100000 … U+10FFFF)  
 
+    › 文件名大小写敏感。  
 
-    › 文件名大小写敏感。
-
-    › 按[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。
+    › 按[http://idpf.org/epub/30/spec/epub30-ocf.html#refUnicode5 Unicode]第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。  
 
     › 按NFC或NFD的正常化[http://idpf.org/epub/30/spec/epub30-ocf.html#refTR15 TR15]正常化之后，同一目录中的所有文件名必须是唯一的。
 
@@ -377,27 +374,22 @@ OCF使用XML Encryption[[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCC
 如果存在manifest.xml文件，不能加密它。
 
 ###Metadata – META-INF/metadata.xml  
- 
 
-具有metadata.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。如果有这个文件，必须把它用作容器级别的元数据。本版本的OCF规范未指定任何容器级别的元数据。
+具有metadata.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。如果有这个文件，必须把它用作容器级别的元数据。本版本的OCF规范未指定任何容器级别的元数据。  
 
-
-如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS],以避免和将来的OCF版本相冲突，后者有可能为该文件指定具体格式。 
-
+如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS],以避免和将来的OCF版本相冲突，后者有可能为该文件指定具体格式。  
 
 metadata.xml文件，如果存在，不能被加密。
 
-###Rights Management – META-INF/rights.xml  
+###Rights Management – META-INF/rights.xml    
 
+具有rights.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。这个文件是为数字版权管理（DRM）而保留的，用于出版物在权益人、中介人和用户之间的受信交换。这个版本的OCF规范未指定DRM信息的必须格式，但未来的版本中，可能为DRM信息指定一个特定格式。  
 
-具有rights.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。这个文件是为数字版权管理（DRM）而保留的，用于出版物在权益人、中介人和用户之间的受信交换。这个版本的OCF规范未指定DRM信息的必须格式，但未来的版本中，可能为DRM信息指定一个特定格式。
+如果有META-INF/rights.xml文件，其内容应该是唯一合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS]，以避免和将来为此文件指定具体格式的OCF版本相冲突。   
 
+rights.xml文件不得加密。  
 
-如果有META-INF/rights.xml文件，其内容应该是唯一合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS]，以避免和将来为此文件指定具体格式的OCF版本相冲突。 
-
-rights.xml文件不得加密。
-
-如果没有rights.xml文件，OCF容器不提供信息，指示容器是否有任何部分受版权限制。
+如果没有rights.xml文件，OCF容器不提供信息，指示容器是否有任何部分受版权限制。  
 
 ###Digital Signatures – META-INF/signatures.xml  
 
@@ -405,9 +397,9 @@ rights.xml文件不得加密。
 
 signatures.xml文件不得被加密。  
 
-如果没有signatures.xml文件，OCF容器不提供信息来表明容器中的任何部分在容器级别是否有数字签名。当然，有可能数字签名存在于某个可选的备用渲染里面。 
-
-当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。
+如果没有signatures.xml文件，OCF容器不提供信息来表明容器中的任何部分在容器级别是否有数字签名。当然，有可能数字签名存在于某个可选的备用渲染里面。  
+ 
+当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。   
 
 signatures.xml文件的schema见于[http://idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures Schema for signatures.xml]; encryption.xml文件对此schema必须是有效的。
 
