@@ -190,12 +190,12 @@ OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录
 
 ##Relative IRIs for Referencing Other Components，用于引用其它组件的相对IRI  
 
-OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3987)和[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876）。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
+OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3987)和[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876)。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
 ```
 <img src="image1.jpg" alt="…" />
 ```
                 
-对于相对IRI引用，基础IRI（[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876）的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
+对于相对IRI引用，基础IRI（[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876)的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
 
 例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于RFC3987的RFC，在此情况下，应用早期的RFC到那个具体的语言。  
 
@@ -219,17 +219,18 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
 
 对于OCF抽象容器里的一个给定目录，Path Name是一个字符串，含有由全部File Name目录串接而成的完整路径，每个File Name目录由字符"/“（U +002F）分隔。对于抽象容器里的一个给定文件，Path Name是一个字符串，含有由“/”串接的全部File Name目录，后接”/“，然后是文件的File Name。
 
-如下所述的File Name限制，其设计是为了使Path Name和File Name不加修改就能够在绝大多数常用操作系统里。对于无法处理OCF文件和路径名的OCF处理器（[OCF Processor](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)），本规范没有规定它应该怎么样补救这种不兼容。
+如下所述的File Name限制，其设计是为了使Path Name和File Name不加修改就能够在绝大多数常用操作系统里。对于无法处理OCF文件和路径名的OCF处理器（[OCF Processor](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)），本规范没有规定它应该怎么样补救这种不兼容。  
 
-在OCF抽象容器的上下文，文件和路径名必须满足以下所有指标： 
+在OCF抽象容器的上下文，文件和路径名必须满足以下所有指标：  
+› 
+文件名必须是 UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）编码。  
 
-    › 文件名必须是 UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）编码。
+    › 文件名不得超过255字节。  
 
-    › 文件名不得超过255字节。
-
-    › 抽象容器里任一目录或文件的Path Name不得超过65535字节。 
-
-    › 文件名不得使用下面的[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)字符。理由是，这些字符可能不为常用的操作系统始终如一地支持：
+    › 抽象容器里任一目录或文件的Path Name不得超过65535字节。  
+› 
+文件名不得使用下面的[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)字符。理由是，这些字符可能不为常用的操作系统始终如一地支持：  
+```
       斜线  SOLIDUS: / (U+002F)
       引号  QUOTATION MARK: " (U+0022)
       星号  ASTERISK: * (U+002A)
@@ -248,15 +249,16 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
         Tags and Variation Selectors Supplement (U+E0000 … U+E0FFF)
         Supplementary Private Use Area-A (U+F0000 … U+FFFFF)
         Supplementary Private Use Area-B (U+100000 … U+10FFFF)  
-
+```
     › 文件名大小写敏感。  
+› 
+按[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。  
 
-    › 按[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)第3.13节所述的大小写正常化之后，同一目录中的所有文件名必须是唯一的。  
-
-    › 按NFC或NFD的正常化[TR15](http://www.idpf.org/epub/301/spec/epub-ocf.html#refTR15)正常化之后，同一目录中的所有文件名必须是唯一的。  
+› 
+按NFC或NFD的正常化[TR15](http://www.idpf.org/epub/301/spec/epub-ocf.html#refTR15)正常化之后，同一目录中的所有文件名必须是唯一的。  
 
     注  
-    一些商业ZIP工具不支持完整的Unicode范围，可能只支持部分ASCII范围用作文件名。使用有这些限制的ZIP工具的内容制作者，可能会发现最好还是把文件名限制在ASCII范围。
+    一些商业ZIP工具不支持完整的Unicode范围，可能只支持部分ASCII范围用作文件名。使用有这些限制的ZIP工具的内容制作者，可能会发现最好还是把文件名限制在ASCII范围。  
     如果文件的名称在解压过程中不能被保留，当文件在内容里被URI引用的时候发生改动，有必要对名称的任何改动进行补偿。  
 
 ##META-INF    
