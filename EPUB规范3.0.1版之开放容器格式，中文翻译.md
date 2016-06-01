@@ -79,7 +79,7 @@ EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub
 按照本规范处理EPUB容器的应用软件。  
 
 ####Root Directory，根目录  
-根目录指的是抽象容器文件系统的基础。这个目录在本质上是虚拟的：阅读系统在解压内容的时候，可以为抽象容器生成也可以不生成物理根目录。  
+[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)指的是抽象容器文件系统的基础。这个目录在本质上是虚拟的：阅读系统在解压内容的时候，可以为抽象容器生成也可以不生成物理[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)。  
 
 #### Author，作者   
 负责生成EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
@@ -132,9 +132,9 @@ URI使用海军蓝单格字体。
 
 ##Content Conformance，内容合规  
 
-› OCF抽象容器必须满足定义在[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-abstract OCF Abstract Container]的约束。
+› OCF抽象容器必须满足定义在[OCF Abstract Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)的约束。
 
-› OCF ZIP容器(也称之为EPUB容器)必须满足定义在[http://idpf.org/epub/30/spec/epub30-ocf.html#physical-container-zip OCF ZIP Container]的约束。
+› OCF ZIP容器(也称之为EPUB容器)必须满足定义在[OCF ZIP Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)的约束。
 
 ##Reading System Conformance，阅读系统合规   
 
@@ -150,11 +150,11 @@ EPUB阅读系统必须满足所有下面的条件：
 
 本节是说明性质的  
 
-OCF抽象容器为容器的内容定义一个文件系统模式。该文件系统模式为容器的所有内容使用单个共同的根目录。嵌入出版物的所有（非远程）资源都放在以容器根目录打头的目录树下。当然，并没有为此要求具体的文件系统结构。文件系统模式也要求包含一个名为META-INF的目录，它是容器根目录的一级子目录，用于保存下列特殊文件：
+OCF抽象容器为容器的内容定义一个文件系统模式。该文件系统模式为容器的所有内容使用单个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)。嵌入[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的所有（非远程）资源都放在以容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)打头的目录树下。当然，并没有为此要求具体的文件系统结构。文件系统模式也要求包含一个名为META-INF的目录，它是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的一级子目录，用于保存下列特殊文件：
 
 container.xml [要求]
 
-    标明文件，作每个镶嵌出版物入口。  
+    标明文件，作每个出版物的镶嵌[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的入口。  
 
 signatures.xml [可选]   
 
@@ -179,13 +179,13 @@ manifest.xml [允许]
 
 ##File and Directory Structure，文件与目录结构   
  
-OCF抽象容器的虚拟文件系统必须有一个共同的根目录，用于容器的所有内容。
+OCF抽象容器的虚拟文件系统必须有一个共同的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，用于容器的所有内容。
 
-OCF抽象容器必须包括名为META-INF的目录，这是容器根目录的直接子目录。对这个目录内容的要求描述在[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf META-INF]。  
+OCF抽象容器必须包括名为META-INF的目录，这是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的直接子目录。对这个目录内容的要求描述在[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf META-INF]。  
 
-在根目录的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[http://idpf.org/epub/30/spec/epub30-ocf.html#physical-container-zip OCF ZIP Containers]。  
+在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[http://idpf.org/epub/30/spec/epub30-ocf.html#physical-container-zip OCF ZIP Containers]。  
  
-OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录外，可以放在容器根目录下的任意目录。  
+OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录外，可以放在容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)下的任意目录。  
 
 建议把每个出版物的内容保存在容器根下面它自己的专门目录里。  
 
@@ -214,7 +214,7 @@ OCF抽象容器里的文件相互引用，应该通过相对IRI([http://idpf.org
 ```            
 
 
-那么，OEBPS/Great Expectations.opf路径是相对于OCF抽象容器的根目录，不是相对于META-INF目录。
+那么，OEBPS/Great Expectations.opf路径是相对于OCF抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)，不是相对于META-INF目录。
 
 ##File Names 文件名   
 
