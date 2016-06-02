@@ -580,7 +580,7 @@ OCF抽象容器中的所有加密的数据，必须在和出版物随行的encry
 
 为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供模糊密钥（[obfuscation key](http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)）。   
 
-#A. Schemas  
+#附录A. Schemas  
  
 ##A.1. container.xml架构  
 container.xml文件的Schema见：http://www.idpf.org/epub/301/schema/ocf-container-30.rnc  
@@ -591,7 +591,7 @@ encryption.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
 ##A.3. signatures.xml架构  
 signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
 
-#B. Example  
+#附录B. Example  
 下面的例子说明使用本OCF格式来在ZIP容器里包含签名且加密的EPUB出版物。  
 
 ›例子B.1. ZIP容器里文件的顺序排列  
@@ -852,7 +852,7 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
 </package>
 ```
 
-#C. The application/epub+zip Media Type  
+#附录C. The application/epub+zip Media Type  
 
 本附录为EPUB开放容器格式（OCF）注册application/epub+zip媒体类型。  
 OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版物以及其中的可选备用描述。OCF及其相关标准由IDPF定义和维护。  
@@ -879,10 +879,10 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
 
 '''Published specification 已出版的规范:'''  
 本媒体类型注册用于开放容器格式(OCF)规范3.0版，EPUB Open Container Format (OCF)，其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。  
-EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型
+EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
 
-'''Applications which use this media type使用本媒体类型的应用:'''
-
+'''Applications which use this media type使用本媒体类型的应用:'''  
+```
     本媒体类型广泛应用于EPUB格式发行的电子书。下面是部分清单：
     Adobe Digital Editions
     Aldiko
@@ -895,23 +895,23 @@ EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_
     MobiPocket reader
     Sony Reader
     Stanza
+```
+'''Additional information 其它信息:'''  
 
-'''Additional information 其它信息:'''
+    Magic number(s) 魔术数字:  
+        0: ''PK 0x03 0x04'', 30: ''mimetype'', 38: ''application/epub+zip''  
 
-    Magic number(s) 魔术数字:
-        0: ''PK 0x03 0x04'', 30: ''mimetype'', 38: ''application/epub+zip''
+    File extension(s) 文件扩展名:  
+        OCF文件的最常用扩展名为.epub.  
 
-    File extension(s) 文件扩展名:
-        OCF文件的最常用扩展名为.epub.
-
-    Macintosh File Type Code(s): Macintosh文件类型代码：
-        ZIP
+    Macintosh File Type Code(s): Macintosh文件类型代码：  
+        ZIP  
 
     Fragment Identifiers，碎片标识符:  
 IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到  
     application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
      
-更多信息的联系人、电子信箱：
+更多信息的联系人、电子信箱：  
 
     William McCoy, bmccoy@idpf.org
 
