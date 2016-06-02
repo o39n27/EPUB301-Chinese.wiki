@@ -5,17 +5,17 @@
 ##Purpose and Scope，目的与范围  
 本节是说明。  
 
-本EPUB开放容器格式(OCF)3.0规范定义文件格式和处理模式，以封装一组相关资源到单一文件容器。这组资源由一到多个[EPUB®出版物]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-epub-publication)组成。   
+本EPUB开放容器格式(OCF)3.0规范定义文件格式和处理模式，以封装一组相关资源到单一文件容器。这组资源由一到多个[EPUB®出版物](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-epub-publication)组成。   
 
 本规范是构成EPUB3的一组相关规范中的一个，是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。对本规范的阅读、理解不能离开构成EPUB3的其它规范：   
 *    
 EPUB3 Overview，EPUB3概述（[EPUB3Overview](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refEPUB3Overview)），提供关于EPUB的信息概述和到其它三个EPUB文件的路线图。应首先阅读EPUB3概述。  
 *    
-EPUB Publications3.0.1，出版物301（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），为EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的每个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)定义语义和总体合规要求。   
+EPUB Publications3.0.1，出版物301（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），为EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的每个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)定义语义和总体合规要求。   
 *     
-EPUB内容文档3.0.1（[ContentDocs301](http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3)，为用于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）内容的XHTML，SVG和CSS加以定义。   
+EPUB内容文档3.0.1（[ContentDocs301](http://idpf.org/epub/30/spec/epub30-publications.html#refContentDocs3)，为用于EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）内容的XHTML，SVG和CSS加以定义。   
 *     
-[EPUB 3.0.1 媒体叠加]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refOverlays3)，为同步文本和音频定义格式和处理模型。  
+[EPUB 3.0.1 媒体叠加](http://www.idpf.org/epub/301/spec/epub-ocf.html#refOverlays3)，为同步文本和音频定义格式和处理模型。  
 
 OCF是EPUB出版物要求的封装技术。OCF可能在下面的流程里起一定作用：  
 *        在制作电子出版物的准备阶段，当不同的个人和/或组织在交换进程中的出版物的时候，OCF可以用作容器格式。  
@@ -24,55 +24,55 @@ OCF是EPUB出版物要求的封装技术。OCF可能在下面的流程里起一�
 
 OCF规范为构造“抽象容器”里面的文件集合定义规则。它也为在ZIP存档：“物理容器”里表达这个抽象容器定义规则。ZIP物理容器的规则建立在[ODF](http://www.idpf.org/epub/301/spec/epub-ocf.html#refODF)使用的ZIP技术。OCF也为有需要的EPUB出版物定义了一套标准方法，来模糊嵌入的字体。  
 
-本规范取代开放包格式（OCF）3.0（[OCF30]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refOCF30)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-ocf.html#refEPUB3Changes)了解本规范及其前身之间的差异。  
+本规范取代开放包格式（OCF）3.0（[OCF30](http://www.idpf.org/epub/301/spec/epub-ocf.html#refOCF30)）。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-ocf.html#refEPUB3Changes)了解本规范及其前身之间的差异。  
 
 ##Terminology，术语  
 #### EPUB Publication，EPUB出版物  
-打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。  
-EPUB出版物通常是单个的知识作品或者艺术作品，但是本规范及其[相关规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)对内容的性质并不加以限制。  
+打包在[EPUB Container(EPUB容器)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范](http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。  
+EPUB出版物通常是单个的知识作品或者艺术作品，但是本规范及其[相关规范](http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)对内容的性质并不加以限制。  
 #### Rendition，渲染  
 逻辑文件的一个实体，由一组相互关联的资源（[resources](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-publication-resource-cmt-or-foreign)）组成，表达对某个EPUB出版物的特定处理。  
 #### Default Rendition，默认渲染  
-[container.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-container.xml)文件里第一个rootfile元素所列的[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)。  
+[container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-container.xml)文件里第一个rootfile元素所列的[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)。  
 #### Publication Resource，出版物资源  
-包含内容或指令的资源，它对EPUB出版物的至少一个[Rendition](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有包文件（[Package Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)、EPUB内容文件（[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）、EPUB 样式表（[Style Sheets]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)）、音频、视频、图像、嵌入字体和脚本。  
-除了包文件本身，用作处理某个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)所需的出版物资源列在该[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)（[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）另有规定）。   
-不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
-（例如，由[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的）。  
+包含内容或指令的资源，它对EPUB出版物的至少一个[Rendition](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有包文件（[Package Document](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-package-document)、EPUB内容文件（[EPUB Content Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)）、EPUB 样式表（[Style Sheets](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)）、音频、视频、图像、嵌入字体和脚本。  
+除了包文件本身，用作处理某个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)所需的出版物资源列在该[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)的[manifest](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)（[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）另有规定）。   
+不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem) （[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
+（例如，由[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的）。  
 
 #### EPUB Content Document，EPUB内容文件   
-符合EPUB内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）定义之一（[XHTML]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)）的出版物资源。  
-EPUB内容文件是核心媒体类型（[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)）类型资源，因此可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）就放入EPUB出版物。  
+符合EPUB内容文件（[EPUB Content Document](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）定义之一（[XHTML](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)）的出版物资源。  
+EPUB内容文件是核心媒体类型（[Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)）类型资源，因此可以不加[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow) （[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）就放入EPUB出版物。  
 
 #### XHTML Content Document，XHTML内容文件   
-符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件（[EPUB Content Document]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）。  
-XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。  
+符合[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件（[EPUB Content Document](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-content-document-epub)）。  
+XHTML内容文件使用HTML5的[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。  
 
 #### SVG Content Document，SVG内容文件   
-符合[SVGContent Document]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。   
+符合[SVGContent Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。   
 
 #### EPUB Navigation Document，EPUB导航文件   
-专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。  
+专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。  
   
 #### Core Media Type，核心媒体类型  
-一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。   
+一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）。   
 
 #### Package Document，包文件  
-如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的某给定[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的书目和结构的元数据。  
+如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）所定义的出版物资源，带有关于EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的某给定[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的书目和结构的元数据。  
 
 #### Unique Identifier，唯一标示符   
-唯一识别符是EPUB出版物的主要识别符，由[unique-identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)s所共有。它们符合EPUB标准、且体现同样的内容。  
+唯一识别符是EPUB出版物的主要识别符，由[unique-identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个[rendition](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-rendition)s所共有。它们符合EPUB标准、且体现同样的内容。  
 
 唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。   
 
 #### EPUB Style Sheet (or Style Sheet)，EPUB样式表   
-是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）定义的CSS样式表。  
+是符合[EPUB Style Sheets](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[Publications301](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#refPublications3)）定义的CSS样式表。  
 
 #### Viewport，视口  
-EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)）的一个区域，通过它EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
+EPUB阅读系统（[EPUB Reading System](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-reading-system)）的一个区域，通过它EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）可视化地呈现给用户[User](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。  
 
 #### EPUB Container (or Container)，EPUB容器   
-用于EPUB出版（[Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF ZIP Container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
+用于EPUB出版（[Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）、基于ZIP的打包与发行格式，定义在[OCF ZIP Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
 
 ####OCF Processor  
 按照本规范处理EPUB容器的应用软件。  
@@ -81,13 +81,13 @@ EPUB阅读系统（[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub
 [根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)指的是抽象容器文件系统的基础。这个目录在本质上是虚拟的：阅读系统在解压内容的时候，可以为抽象容器生成也可以不生成物理[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)。  
 
 #### Author，作者   
-负责生成EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
+负责生成EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的人或组织，不一定是所含内容或资源的创作者。  
 
 #### User，用户  
-使用EPUB阅读系统消费EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的个体。   
+使用EPUB阅读系统消费EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）的个体。   
 
 #### EPUB Reading System (or Reading System)，EPUB阅读系统   
-按照与EPUB3本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[EPUB Publication]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
+按照与EPUB3本规范及其[配套规范](http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)相符的方式将EPUB出版物（[EPUB Publication](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#gloss-epub-publication)）呈现给用户的系统。  
 
 ###Typographic Conventions，排字约定  
 ## 排字协议     
@@ -109,7 +109,7 @@ URI使用海军蓝单格字体。
 规范性和说明性的引用都放在方括号里。  
 
 术语  
-“术语”里定义的术语（[Terminology]( http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-terminology)）要大写。  
+“术语”里定义的术语（[Terminology](http://www.idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-terminology)）要大写。  
 术语定义的链接，用蓝色下划线虚线。只链接每节的第一个实例。  
 	  规范性元素、attributes和properties定义，放在蓝色文本框里。  
 
@@ -139,9 +139,9 @@ URI使用海军蓝单格字体。
 
 EPUB阅读系统必须满足所有下面的条件：
 
-› 它处理OCF ZIP容器，必须符合[OCF ZIP Container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)关于阅读系统合规约束的定义。  
+› 它处理OCF ZIP容器，必须符合[OCF ZIP Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)关于阅读系统合规约束的定义。  
  
-› 它如果有[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport), 它必须支持[Font Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)定义的消除字体混淆。
+› 它如果有[Viewport](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#gloss-viewport), 它必须支持[Font Obfuscation](http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)定义的消除字体混淆。
 
 #OCF Abstract Container OCF，抽象容器  
 
@@ -161,7 +161,7 @@ signatures.xml [可选]
 
 encryption.xml [可选]  
 
-内含关于出版物资源加密的信息（如果使用了字体模糊[Font Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)，本文件是必须提供的）。   
+内含关于出版物资源加密的信息（如果使用了字体模糊[Font Obfuscation](http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)，本文件是必须提供的）。   
 
 metadata.xml [可选]  
 
@@ -182,7 +182,7 @@ OCF抽象容器的虚拟文件系统必须有一个共同的[根目录](http://w
 
 OCF抽象容器必须包括名为META-INF的目录，这是容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的直接子目录。对这个目录内容的要求描述在[META-INF](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf)。  
 
-在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[OCF ZIP Container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
+在[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)的文件名mimetype是保留给OCF ZIP Containers使用的，解释见[OCF ZIP Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)。  
  
 OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录外，可以放在容器[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)下的任意目录。  
 
@@ -263,7 +263,7 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
 
 ##META-INF    
 
-所有的OCF抽象容器都必须包含一个叫做META-INF的目录。该目录含有下面的文件。下面定义之外的文件也可以包含在META-INF目录；[OCF处理器]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)在遇到这样的文件的时候不得挂机。  
+所有的OCF抽象容器都必须包含一个叫做META-INF的目录。该目录含有下面的文件。下面定义之外的文件也可以包含在META-INF目录；[OCF处理器](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)在遇到这样的文件的时候不得挂机。  
 
 ###Container – META-INF/container.xml  
 
@@ -273,7 +273,7 @@ container.xml文件不得加密。
 
 container.xml文件的架构见[Schema for container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-container)，在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。   
 
-rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个EPUB出版物的不同描写。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。   
+rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个EPUB出版物的不同描写。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。   
 
 OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。除了默认渲染，不要求阅读系统使用任何其它的。  
 
@@ -303,7 +303,7 @@ OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物
 
 包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。  
   
-文件container.xml有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC2046)），就是link所引用的资源的格式和类型。   
+文件container.xml有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC2046)），就是link所引用的资源的格式和类型。   
 
 Rootfile元素full-path属性的值，以及link元素href属性的值，都必须包含一个路径组件（由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义），它只能够是“路径-无根”的形式（即，不带根目录）（也是由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义）。路径组件是相对于所在容器的根目录。  
 
@@ -311,20 +311,20 @@ OCF处理器必须忽略container.xml文件里的外来元素和属性。
 
 ###Encryption – META-INF/encryption.xml   
   
-容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。一个EncryptedKey元素描述容器里使用的每个密钥，而EncryptedData元素描述容器内的一个或多个文件是如何加密的。  
+容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。一个EncryptedKey元素描述容器里使用的每个密钥，而EncryptedData元素描述容器内的一个或多个文件是如何加密的。  
 
 EncryptedKey元素描述每个容器中使用的加密密钥，而EncryptedData元素描述每个加
 密的文件。每个EncryptedData元素如XML Encryption所述的指向一个EncryptedKey元素。   
 
-encryption.xml文件的schema见于[ Schema for encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。  
+encryption.xml文件的schema见于[ Schema for encryption.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。  
 
 OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安全，使容器中的内容逐步解密。这样的加密方式暴露整个包的目录结构和文件命名。  
 
-OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
+OCF使用XML Encryption（[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
 
 加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非Deflate压缩。  
 
-请注意，由[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)引用的嵌入资源，在某些情况下需要混淆对它们的存储，把它们和“父”出版物联系起来，增加提取它们不受限制地使用（如字体）的难度。虽然混淆不是加密，但是encryption.xml（译注：文件名意思是“加密”）文件还是和[IDPF resource obfuscation algorithm]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)一起使用，以确定资源，在能够被使用之前，需要去模糊。  
+请注意，由[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)引用的嵌入资源，在某些情况下需要混淆对它们的存储，把它们和“父”出版物联系起来，增加提取它们不受限制地使用（如字体）的难度。虽然混淆不是加密，但是encryption.xml（译注：文件名意思是“加密”）文件还是和[IDPF resource obfuscation algorithm](http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)一起使用，以确定资源，在能够被使用之前，需要去模糊。  
 
 下列文件永远不得加密，不管请求的是默认的还是特定的加密：  
 ```
@@ -339,7 +339,7 @@ OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub
 ```
 使用[XML SIG Decrypt](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSIGDecrypt)（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。
 
-''下面的例子，由[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)的[第2.2.1节]( http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/#sec-eg-Symmetric-Key)改编而来，image.jpeg资源的加密采用对称密钥算法（AES），对称密钥再按照非对称密钥算法（RSA）进一步加密，密钥是John Smith。''
+''下面的例子，由[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)的[第2.2.1节](http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/#sec-eg-Symmetric-Key)改编而来，image.jpeg资源的加密采用对称密钥算法（AES），对称密钥再按照非对称密钥算法（RSA）进一步加密，密钥是John Smith。''
 
 ``` 
 <encryption
@@ -411,13 +411,13 @@ signatures.xml文件的schema见于[http://idpf.org/epub/30/spec/epub30-ocf.html
 
 签名人者如果要允许在不作废自己签名的情况下就可以添加或从容器里删除签名，signatures.xml文件就不应该被签名。
 
-如果签名人希望任何增加或删除签名的行为都使签名人的签名失效，可以用（[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)的[6.6.4]( http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-EnvelopedSignature)节中定义的）封口签名变换（Enveloped Signature transform）对整个已经存在的签名文件进行签名——不包括正在创建的Signature。此变换将签署所有以前的签名，随后再有签名添加到包中的话，它就会失效。   
+如果签名人希望任何增加或删除签名的行为都使签名人的签名失效，可以用（[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)的[6.6.4](http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-EnvelopedSignature)节中定义的）封口签名变换（Enveloped Signature transform）对整个已经存在的签名文件进行签名——不包括正在创建的Signature。此变换将签署所有以前的签名，随后再有签名添加到包中的话，它就会失效。   
 
 如果签名人希望删除已有签名的行为使签名人的签名失效，同时又希望允许增加签名，就可以使用XPath变换来单独签署现有的签名(这只是建议。具体的XPath变换并非OCF规范的一部分）。  
 
 XML-Signature并不把任何语义关联给signature，代理（程序）可以包括语义信息。例如，通过添加信息到描述signature的Signature元素。 XML签名介绍了如何把更多的信息添加到一个signature（例如，通过使用SignatureProperties元素）。   
 
-''下面的XML表达式显示一个signatures.xml文件样本的内容，它基于[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)第二节里[section 2]( http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-Overview)的例子。它含有一个signature，这signature作用到容器里的两个资源：OEBFPS/book.html和OEBFPS/images/cover.jpeg。''  
+''下面的XML表达式显示一个signatures.xml文件样本的内容，它基于[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)第二节里[section 2](http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-Overview)的例子。它含有一个signature，这signature作用到容器里的两个资源：OEBFPS/book.html和OEBFPS/images/cover.jpeg。''  
 
 ```   
 <signatures xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -469,18 +469,18 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
  
 本节是说明。 
 
-一个OCF ZIP容器是一个抽象容器（[abstract container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）的单个文件物理形态。
+一个OCF ZIP容器是一个抽象容器（[abstract container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）的单个文件物理形态。
 
 ##ZIP File Requirements，ZIP文件要求  
 
-OCF ZIP容器使用[ZIP APPNOTE]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)定义的ZIP格式，但是加了下面的限制和澄清声明：  
-    › OCF ZIP容器的内容必须是合规的抽象容器（[abstract container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）。  
+OCF ZIP容器使用[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)定义的ZIP格式，但是加了下面的限制和澄清声明：  
+    › OCF ZIP容器的内容必须是合规的抽象容器（[abstract container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）。  
     › OCF的ZIP容器不能使用ZIP application note里的功能，该功能允许ZIP文件分散在多种存储介质上。任何OCF文件，  
       如果指定ZIP文件分存在多个存储介质上，OCF处理器必须把这样的OCF文件当作错误对待。  
     › OCF ZIP容器只能够在ZIP存档里包含未压缩或Deflate-compressed的文件。OCF处理器必须把使用Deflate以外压缩技术的OCF容器当作错误对待。  
-    › OCF ZIP容器可以使用ZIP64扩展名，它在[ZIP APPNOTE]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。  
+    › OCF ZIP容器可以使用ZIP64扩展名，它在[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。  
       OCF必须支持定义为"Version 1"的ZIP64扩展名。   
-    › OCF的ZIP容器不得使用ZIP格式定义的加密特性，而是必须使用[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)所描述的方式加密。  
+    › OCF的ZIP容器不得使用ZIP格式定义的加密特性，而是必须使用[Encryption – META-INF/encryption.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)所描述的方式加密。  
       OCF处理器必须把使用ZIP加密特性的OCF ZIP容器当作错误对待。   
     › 对OCF处理器不作这样的要求：借助于OCF抽象容器内没有定义的load和save命令来保留从OCF ZIP容器而来的信息。尤其是，OCF处理器没有必要保留对应于具体操作系统的CRC值、注释字段或记录文件系统信息的字段（例如，External file属性和Extra field）。  
     › OCF的ZIP容器必须使用UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）来编码文件系统名称。  
@@ -493,7 +493,7 @@ OCF ZIP容器使用[ZIP APPNOTE]( http://www.idpf.org/epub/301/spec/epub-ocf.htm
 
 ##OCF ZIP Container Media Type Identification，OCF ZIP容器媒体类型标识   
 
-OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip，以[US-ASCII]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refUSASCII)编码。  
+OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip，以[US-ASCII](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUSASCII)编码。  
 
 mimetype文件的内容必须不包含任何句首填充或空白，不能以Unicode签名（或Byte Order Mark）开始，而且MIME类型字符串的大小写必须严格按照上面给出的。  
 
@@ -501,7 +501,7 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
 
 
    注
-   关于application/epub+zip媒体类型的更多信息，请参看[附录C：application/epub+zip Media Type]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-media-type)。  
+   关于application/epub+zip媒体类型的更多信息，请参看[附录C：application/epub+zip Media Type](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-media-type)。  
 
 #Font Obfuscation 字体模糊  
 
@@ -545,17 +545,17 @@ end if
 
 ```            
 
-为了取回原始字体数据，只需要把过程倒过来。即，源文件变成了模糊后的数据，目标文件将包含原字体数据。
+为了取回原始字体数据，只需要把过程倒过来。即，源文件变成了模糊后的数据，目标文件将包含原字体数据。  
 
-##Generating the Obfuscation Key 生成模糊密钥  
+##Generating the Obfuscation Key，生成模糊密钥  
 
-模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[http://idpf.org/epub/30/spec/epub30-publications.html#sec-opf-metadata-identifiers-uid Unique Identifier]。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard[http://idpf.org/epub/30/spec/epub30-ocf.html#refSHA1 （SHA-1）]的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-algorithm Obfuscation Algorithm]所描述的算法密钥。
+模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard[http://idpf.org/epub/30/spec/epub30-ocf.html#refSHA1 （SHA-1）]的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-algorithm Obfuscation Algorithm]所描述的算法密钥。
 
-##Specifying Obfuscated Resources 指定模糊资源   
+##Specifying Obfuscated Resources，指定模糊资源   
 
-OCF抽象容器中的所有加密的数据，必须在和出版物随行的encryption.xml文件里有一个条目（见[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf-encryption.xml Encryption – META-INF/encryption.xml]），其中包括使用这里介绍的方法模糊后的字体。对于这种模糊后的字体——在encryption.xml文件——EncryptedData的子元素EncryptionMethod必须有一个Algorithm属性，属性值是http://www.idpf.org/2008/embedding。 这个属性的出现意味着使用了本规范中所描述的算法。所有使用这种方法模糊的资源都必须列在CipherData元素里。
+OCF抽象容器中的所有加密的数据，必须在和出版物随行的encryption.xml文件里有一个条目（见[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf-encryption.xml Encryption – META-INF/encryption.xml]），其中包括使用这里介绍的方法模糊后的字体。对于这种模糊后的字体——在encryption.xml文件——EncryptedData的子元素EncryptionMethod必须有一个Algorithm属性，属性值是http://www.idpf.org/2008/embedding。 这个属性的出现意味着使用了本规范中所描述的算法。所有使用这种方法模糊的资源都必须列在CipherData元素里。  
 
-''一个样本encryption.xml文件有可能看起来像这样：'' 
+''一个样本encryption.xml文件有可能看起来像这样：''   
 
 ```
 <encryption 
@@ -579,23 +579,23 @@ OCF抽象容器中的所有加密的数据，必须在和出版物随行的encry
 </encryption> 
 ```
 
-为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供密钥。阅读系统必须从包的唯一标识符得出密钥。
+为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供密钥。阅读系统必须从包的唯一标识符得出密钥。  
 
-=A. Schemas=
+#A. Schemas  
 
-本附录的Schemas是规范性的。
+本附录的Schemas是规范性的。  
 ##A.1. Schema for container.xml  
 container.xml文件的Schema见：http://idpf.org/epub/30/schema/ocf-container-30.rnc
 ##A.2. Schema for encryption.xml  
 encryption.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-encryption-30.rnc。 它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSecRngSchemas XML Sec RNG Schemas]里面的schema。
 ##A.3. Schema for signatures.xml  
-signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signatures-30.rnc。 它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSecRngSchemas XML Sec RNG Schemas]里面的schema。
+signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signatures-30.rnc。 它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSecRngSchemas XML Sec RNG Schemas]里面的schema。  
 
-=B. Example=
-下面的例子说明使用本OCF格式来在ZIP容器里包含签名且加密的EPUB出版物。
-
+#B. Example  
+下面的例子说明使用本OCF格式来在ZIP容器里包含签名且加密的EPUB出版物。  
 
 ›例子B.1. ZIP容器里文件的顺序排列  
+```
  mimetype
  META-INF/container.xml
  META-INF/signatures.xml
@@ -605,11 +605,10 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
  OEBPS/nav.html
  OEBPS/toc.ncx
  OEBPS/images/cover.png
+```
 
-
-›例子B.2. mimetype文件的内容 
- application/epub+zip
-
+›例子B.2. mimetype文件的内容   
+``` application/epub+zip```
 
 ›例子B.3. META-INF/container.xml文件的内容  
 ```
@@ -621,7 +620,6 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
     </rootfiles>
 </container>
 ```
-
 
 ›例子B.4. META-INF/signatures.xml文件的内容  
 ```
@@ -742,8 +740,7 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
 </signatures>
 ```
 
-
-例子B.5. META-INF/encryption.xml文件的内容
+例子B.5. META-INF/encryption.xml文件的内容  
 ```
 <?xml version="1.0"?>
 <encryption xmlns="urn:oasis:names:tc:opendocument:xmlns:container"
@@ -786,8 +783,7 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
 </encryption>
 ```
 
-
-›例子B.6. OEBPS/As You Like It.opf文件的内容
+›例子B.6. OEBPS/As You Like It.opf文件的内容  
 ```
 <?xml version="1.0"?>
 <package version="3.0" 
@@ -856,11 +852,11 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
 </package>
 ```
 
-=C. The application/epub+zip Media Type= 
+#C. The application/epub+zip Media Type  
 
-本附录为EPUB开放容器格式（OCF）注册application/epub+zip媒体类型。
+本附录为EPUB开放容器格式（OCF）注册application/epub+zip媒体类型。  
 
-OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版物以及其中的可选备用描述。OCF及其相关标准由IDPF定义和维护。
+OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版物以及其中的可选备用描述。OCF及其相关标准由IDPF定义和维护。  
 
 '''MIME media type name 媒体类型名称:'''
     application
@@ -935,4 +931,6 @@ Intended usage 拟用于:
 Author/Change controller 作者/变更控制人:
 
     International Digital Publishing Forum (http://www.idpf.org)
+
+
 
