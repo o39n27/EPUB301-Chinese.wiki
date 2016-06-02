@@ -190,14 +190,15 @@ OCF抽象容器里面的所有其它文件，除了不能够放在META-INF目录
 
 ##Relative IRIs for Referencing Other Components，用于引用其它组件的相对IRI  
 
-OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3987)和[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876)。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
+OCF抽象容器里的文件相互引用，应该通过相对IRI（[RFC3987](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3987)和[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3986)。例如，如果名为chapter1.html的文件引用同一个目录里面名为image1.jpg的文件，那么chapter1.html 有可能把下面的作为自己的一部分内容：   
+
 ```
 <img src="image1.jpg" alt="…" />
 ```
                 
-对于相对IRI引用，基础IRI（[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC39876)的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
+对于相对IRI引用，基础IRI（[RFC3986](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC3986)的确定，是依据给定文件格式的相关语言规范（或译：基础IRI是由给定文件格式的相关语言规范确定的）。  
 
-例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于RFC3987的RFC，在此情况下，应用早期的RFC到那个具体的语言。  
+例如，在CSS样式表的上下文和属性声明里相对IRI引用应该怎么样工作，是由CSS规范定义的。注意，有些语言规范引用早于[RFC3987](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3987)的RFC，在此情况下，应用早期的RFC到那个具体的语言。  
 
 和绝大多数语言规范不一样，META-INF目录里所有文件的基础IRI使用抽象容器的[根目录](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-root-directory)作为默认的基础IRI。例如，假如META-INF/container.xml有下面的内容：  
 
@@ -258,7 +259,7 @@ File Name（文件名）这个术语指任何类型文件的名称，可以是�
 按NFC或NFD的正常化[TR15](http://www.idpf.org/epub/301/spec/epub-ocf.html#refTR15)正常化之后，同一目录中的所有文件名必须是唯一的。  
 
     注  
-    一些商业ZIP工具不支持完整的Unicode范围，可能只支持部分ASCII范围用作文件名。使用有这些限制的ZIP工具的内容制作者，可能会发现最好还是把文件名限制在ASCII范围。如果文件的名称在解压过程中不能被保留，当文件在内容里被URI引用的时候发生改动，有必要对名称的任何改动进行补偿。  
+一些商业ZIP工具不支持完整的Unicode范围，可能只支持部分ASCII范围用作文件名。使用有这些限制的ZIP工具的内容制作者，可能会发现最好还是把文件名限制在ASCII范围。如果文件的名称在解压过程中不能被保留，当文件在内容里被URI引用的时候发生改动，有必要对名称的任何改动进行补偿。  
 
 ##META-INF    
 
@@ -272,9 +273,7 @@ container.xml文件不得加密。
 
 container.xml文件的架构见[Schema for container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-container)，在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。   
 
-rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个EPUB出版物的不同描写。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。  
-
-An OCF Processor must consider the first rootfile element within the rootfiles element to represent the Default Rendition for the contained EPUB Publication. Reading Systems are not required to use any Rendition except the default one.
+rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个EPUB出版物的不同描写。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。   
 
 OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。除了默认渲染，不要求阅读系统使用任何其它的。  
 
@@ -304,13 +303,9 @@ OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物
 
 包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。  
   
-文件有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。  每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046]()），就是link所引用的资源的格式和类型。  
-processing of the Rendition (i.e., files within the ZIP archive that are not listed within the Package Document's manifest element, such as META-INF files or or resources specific to other Renditions of the EPUB Publication).
+文件container.xml有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC2046)），就是link所引用的资源的格式和类型。   
 
-The container.xml file may include a links element following the rootfiles element, which, when present, must contain one or more link elements. Each link element must include an href attribute whose value identifies the location of a resource necessary for the processing of the EPUB Container. Each link element also must include a rel attribute whose value identifies the relationship of the resource, and may include a media-type attribute whose value must be a media type [RFC2046] that specifies the type and format of the resource referenced by the link.
-
-The value of the rootfile element full-path attribute and the link element href attribute must contain a path component (as defined by RFC3986) w
-full-path属性值必须包含path元素(由RFC3986定义)，path元素必须采用path-rootless(也是由RFC3986定义)的形式。path组件相对于使用它们的容器的根目录。  
+Rootfile元素full-path属性的值，以及link元素href属性的值，都必须包含一个路径组件（由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义），它只能够是“路径-无根”的形式（即，不带根目录）（也是由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义）。路径组件是相对于所在容器的根目录。  
 
 OCF处理器必须忽略container.xml文件里的外来元素和属性。  
 
