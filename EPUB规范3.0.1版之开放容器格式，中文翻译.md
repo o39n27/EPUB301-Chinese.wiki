@@ -376,11 +376,10 @@ OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub
 
 ###Metadata – META-INF/metadata.xml  
 
-具有metadata.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。如果有这个文件，必须把它用作容器级别的元数据。本版本的OCF规范未指定任何容器级别的元数据。  
-
-如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素[XMLNS](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLNamespaces),以避免和将来的OCF版本相冲突，后者有可能为该文件指定具体格式。  
-
-metadata.xml文件，如果存在，不能被加密。
+具有metadata.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。如果有这个文件，必须把它用作容器级别的元数据。  
+如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素。这个文件在命名空间http://www.idpf.org/2013/metadata应该含有metadata根元素。当然，为了向前  兼容，也允许其它的根元素。阅读系统应该忽略含有无法识别的根元素的metadata.xml文件。  [XMLNS](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLNamespaces)   
+本版本的OCF规范未定义用于metadata.xml文件的元数据。容器级别的元数据可以在本规范的将来版本里予以定义，也可以在IDPF定义的EPUB扩展规范里定义。  
+metadata.xml文件，如果存在，不能被加密。  
 
 ###Rights Management – META-INF/rights.xml    
 
@@ -394,7 +393,7 @@ rights.xml文件不得加密。
 
 ###Digital Signatures – META-INF/signatures.xml  
 
-位于容器文件系统根级别META-INF目录内的保留名称为signatures.xml的可选文件保存容器及其内容的数字签名。这个文件是XML文档，它的根元素是signatures。signatures元素含有Signature型的多个子元素，定义在[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLDSIGCORE XML DSIG Core]。Signature可以整体应用到出版物以及任意描述，或应用到出版物以及描述的一部分。XML Signature可以指定任何种类数据的签字，而不仅仅是XML。
+位于容器文件系统根级别META-INF目录内的保留名称为signatures.xml的可选文件保存容器及其内容的数字签名。这个文件是XML文档，它的根元素是signatures。signatures元素含有Signature型的多个子元素，定义在[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)。Signature可以整体应用到出版物以及任意描述，或应用到出版物以及描述的一部分。XML Signature可以指定任何种类数据的签字，而不仅仅是XML。
 
 signatures.xml文件不得被加密。  
 
@@ -412,13 +411,13 @@ signatures.xml文件的schema见于[http://idpf.org/epub/30/spec/epub30-ocf.html
 
 签名人者如果要允许在不作废自己签名的情况下就可以添加或从容器里删除签名，signatures.xml文件就不应该被签名。
 
-如果签名人希望任何增加或删除签名的行为都使签名人的签名失效，可以用（[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLDSIGCORE XML DSIG核心]的6.6.4节中定义的）封口签名变换（Enveloped Signature transform）对整个已经存在的签名文件进行签名——不包括正在创建的Signature。此变换将签署所有以前的签名，随后再有签名添加到包中的话，它就会失效。
+如果签名人希望任何增加或删除签名的行为都使签名人的签名失效，可以用（[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)的[6.6.4]( http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-EnvelopedSignature)节中定义的）封口签名变换（Enveloped Signature transform）对整个已经存在的签名文件进行签名——不包括正在创建的Signature。此变换将签署所有以前的签名，随后再有签名添加到包中的话，它就会失效。   
 
-如果签名人希望删除已有签名的行为使签名人的签名失效，同时又希望允许增加签名，就可以使用XPath变换来单独签署现有的签名(这只是建议。具体的XPath变换并非OCF规范的一部分）。
+如果签名人希望删除已有签名的行为使签名人的签名失效，同时又希望允许增加签名，就可以使用XPath变换来单独签署现有的签名(这只是建议。具体的XPath变换并非OCF规范的一部分）。  
 
-XML-Signature并不把任何语义关联给signature，代理（程序）可以包括语义信息。例如，通过添加信息到描述signature的Signature元素。 XML签名介绍了如何把更多的信息添加到一个signature（例如，通过使用SignatureProperties元素）。 
+XML-Signature并不把任何语义关联给signature，代理（程序）可以包括语义信息。例如，通过添加信息到描述signature的Signature元素。 XML签名介绍了如何把更多的信息添加到一个signature（例如，通过使用SignatureProperties元素）。   
 
-''下面的XML表达式显示一个signatures.xml文件样本的内容，它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLDSIGCORE XML DSIG Core]第二节里[http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-Overview section 2]的例子。它含有一个signature，这signature作用到容器里的两个资源：OEBFPS/book.html和OEBFPS/images/cover.jpeg。''
+''下面的XML表达式显示一个signatures.xml文件样本的内容，它基于[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)第二节里[section 2]( http://www.w3.org/TR/2008/REC-xmldsig-core-20080610/#sec-Overview)的例子。它含有一个signature，这signature作用到容器里的两个资源：OEBFPS/book.html和OEBFPS/images/cover.jpeg。''  
 
 ```   
 <signatures xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -467,34 +466,34 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
 #OCF ZIP Container，OCF ZIP容器  
 
 ##Overview 概述  
+ 
+本节是说明。 
 
-本节是说明。
-
-一个OCF ZIP容器是一个抽象容器[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-abstract abstract container]的单个文件物理形态。
+一个OCF ZIP容器是一个抽象容器（[abstract container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）的单个文件物理形态。
 
 ##ZIP File Requirements，ZIP文件要求  
 
-OCF ZIP容器使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refZIP ZIP APPNOTE]定义的ZIP格式，但是加了下面的限制和澄清声明：
-    › OCF ZIP容器的内容必须是合规的抽象容器。  
-    › OCF的ZIP容器不能使用ZIP application note里的功能，该功能允许ZIP文件分散在多种存储介质上。任何OCF文件，
-      如果指定ZIP文件分存在多个存储介质上，OCF处理器必须把这样的OCF文件当作错误对待。
+OCF ZIP容器使用[ZIP APPNOTE]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)定义的ZIP格式，但是加了下面的限制和澄清声明：  
+    › OCF ZIP容器的内容必须是合规的抽象容器（[abstract container]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）。  
+    › OCF的ZIP容器不能使用ZIP application note里的功能，该功能允许ZIP文件分散在多种存储介质上。任何OCF文件，  
+      如果指定ZIP文件分存在多个存储介质上，OCF处理器必须把这样的OCF文件当作错误对待。  
     › OCF ZIP容器只能够在ZIP存档里包含未压缩或Deflate-compressed的文件。OCF处理器必须把使用Deflate以外压缩技术的OCF容器当作错误对待。  
-    › OCF ZIP容器可以使用ZIP64扩展名，它在[http://idpf.org/epub/30/spec/epub30-ocf.html#refZIP ZIP APPNOTE]的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。
-      OCF必须支持定义为"Version 1"的ZIP64扩展名。 
-    › OCF的ZIP容器不得使用ZIP格式定义的加密特性，而是必须使用[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf-encryption.xml Encryption – META-INF/encryption.xml]所描述的方式加密。
+    › OCF ZIP容器可以使用ZIP64扩展名，它在[ZIP APPNOTE]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。  
+      OCF必须支持定义为"Version 1"的ZIP64扩展名。   
+    › OCF的ZIP容器不得使用ZIP格式定义的加密特性，而是必须使用[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)所描述的方式加密。  
       OCF处理器必须把使用ZIP加密特性的OCF ZIP容器当作错误对待。   
     › 对OCF处理器不作这样的要求：借助于OCF抽象容器内没有定义的load和save命令来保留从OCF ZIP容器而来的信息。尤其是，OCF处理器没有必要保留对应于具体操作系统的CRC值、注释字段或记录文件系统信息的字段（例如，External file属性和Extra field）。  
-    › OCF的ZIP容器必须使用UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）来编码文件系统名称。
+    › OCF的ZIP容器必须使用UTF-8（[Unicode](http://www.idpf.org/epub/301/spec/epub-ocf.html#refUnicode5)）来编码文件系统名称。  
   
-下列限制适用于OCF ZIP容器归档的特定领域：
+下列限制适用于OCF ZIP容器归档的特定领域：  
     › 在本地file header表里，OCF的ZIP容器必须设置version needed to extract字段值为10，20或45，以匹配给定文件所需的最大版本级别  
      （例如，需要Deflate的话，设置20；需要ZIP64的话，设置45）。 OCF处理器必须把所有其它的值当作错误对待。  
     › 在本地file header表里，OCF ZIP容器必须把compression方法字段值设置为0或8。OCF处理器必须把所有其它的值当作错误对待。  
     › OCF处理器必须把带有Archive decryption header或Archive extra data record的OCF ZIP容器当作错误对待。  
 
-##OCF ZIP Container Media Type Identification   OCF ZIP容器媒体类型标识   
+##OCF ZIP Container Media Type Identification，OCF ZIP容器媒体类型标识   
 
-OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip。  
+OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个文件的内容必须是MIME类型字符串application/epub+zip，以[US-ASCII]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refUSASCII)编码。  
 
 mimetype文件的内容必须不包含任何句首填充或空白，不能以Unicode签名（或Byte Order Mark）开始，而且MIME类型字符串的大小写必须严格按照上面给出的。  
 
@@ -502,7 +501,7 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
 
 
    注
-   关于application/epub+zip媒体类型的更多信息，请参看附录C：[http://idpf.org/epub/30/spec/epub30-ocf.html#app-media-type application/epub+zip Media Type]。
+   关于application/epub+zip媒体类型的更多信息，请参看[附录C：application/epub+zip Media Type]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-media-type)。  
 
 #Font Obfuscation 字体模糊  
 
@@ -936,3 +935,4 @@ Intended usage 拟用于:
 Author/Change controller 作者/变更控制人:
 
     International Digital Publishing Forum (http://www.idpf.org)
+
