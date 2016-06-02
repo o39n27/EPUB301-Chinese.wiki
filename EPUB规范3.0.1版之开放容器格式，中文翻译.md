@@ -322,7 +322,7 @@ OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安�
 
 OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
 
-加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非DEFLATE压缩。  
+加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非Deflate压缩。  
 
 请注意，由[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)引用的嵌入资源，在某些情况下需要混淆对它们的存储，把它们和“父”出版物联系起来，增加提取它们不受限制地使用（如字体）的难度。虽然混淆不是加密，但是encryption.xml（译注：文件名意思是“加密”）文件还是和[IDPF resource obfuscation algorithm]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)一起使用，以确定资源，在能够被使用之前，需要去模糊。  
 
@@ -337,9 +337,9 @@ OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub
  META-INF/signatures.xml
  EPUB rootfile (包文件)
 ```
-使用[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSIGDecrypt XML SIG Decrypt]（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。
+使用[XML SIG Decrypt](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSIGDecrypt)（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。
 
-''下面的例子，由[[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLENCCORE XML ENC Core]]的2.2.1节改编而来，image.jpeg资源的加密采用对称密钥算法(AES)，对称密钥再按照非对称密钥算法(RSA)进一步加密，密钥是John Smith。''
+''下面的例子，由[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)的[第2.2.1节]( http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/#sec-eg-Symmetric-Key)改编而来，image.jpeg资源的加密采用对称密钥算法（AES），对称密钥再按照非对称密钥算法（RSA）进一步加密，密钥是John Smith。''
 
 ``` 
 <encryption
@@ -378,7 +378,7 @@ OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub
 
 具有metadata.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。如果有这个文件，必须把它用作容器级别的元数据。本版本的OCF规范未指定任何容器级别的元数据。  
 
-如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS],以避免和将来的OCF版本相冲突，后者有可能为该文件指定具体格式。  
+如果有META-INF/metadata.xml文件，其内容应该都是合格的命名空间元素[XMLNS](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLNamespaces),以避免和将来的OCF版本相冲突，后者有可能为该文件指定具体格式。  
 
 metadata.xml文件，如果存在，不能被加密。
 
@@ -386,7 +386,7 @@ metadata.xml文件，如果存在，不能被加密。
 
 具有rights.xml保留名称的可选文件，可以放在容器文件系统根级别的META-INF目录内。这个文件是为数字版权管理（DRM）而保留的，用于出版物在权益人、中介人和用户之间的受信交换。这个版本的OCF规范未指定DRM信息的必须格式，但未来的版本中，可能为DRM信息指定一个特定格式。  
 
-如果有META-INF/rights.xml文件，其内容应该是唯一合格的命名空间元素[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLNamespaces XMLNS]，以避免和将来为此文件指定具体格式的OCF版本相冲突。   
+如果有META-INF/rights.xml文件，其内容应该是唯一合格的命名空间元素[XMLNS](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLNamespaces)，以避免和将来为此文件指定具体格式的OCF版本相冲突。   
 
 rights.xml文件不得加密。  
 
@@ -936,4 +936,3 @@ Intended usage 拟用于:
 Author/Change controller 作者/变更控制人:
 
     International Digital Publishing Forum (http://www.idpf.org)
-
