@@ -877,9 +877,8 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
 '''Interoperability considerations 交互操作性考虑:'''  
       无
 
-'''Published specification 已出版的规范:'''  
-本媒体类型注册用于开放容器格式(OCF)规范3.0版，EPUB Open Container Format (OCF)，其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。  
-EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
+'''Published specification 已出版的规范:'''   
+本媒体类型注册用于开放容器格式（OCF）规范3.0版，EPUB Open Container Format（OCF），其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
 
 '''Applications which use this media type使用本媒体类型的应用:'''  
 ```
