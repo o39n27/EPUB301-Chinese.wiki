@@ -497,29 +497,28 @@ OCF ZIP容器必须把mimetype文件作为容器中的第一个文件，这个�
 
 mimetype文件的内容必须不包含任何句首填充或空白，不能以Unicode签名（或Byte Order Mark）开始，而且MIME类型字符串的大小写必须严格按照上面给出的。  
 
-此外mimetype文件既不得压缩也不可加密，而且在其ZIP header里不能出现额外的字段。
-
+此外mimetype文件既不得压缩也不可加密，而且在其ZIP header里不能出现额外的字段。  
 
    注
    关于application/epub+zip媒体类型的更多信息，请参看[附录C：application/epub+zip Media Type](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-media-type)。  
 
-#Font Obfuscation 字体模糊  
+#Font Obfuscation，字体模糊  
 
 ##Introduction 简介  
 
 本节只是说明  
 
-由于OCF ZIP容器本质上是一个ZIP文件，可以用普通ZIP工具从包里提取所有未加密的内容流。在某些系统上，ZIP文件的内容可能看起来像其它的本地容器（如一个文件夹）。虽然能够做到这一点是非常有用的，它可能会给希望包含第三方字体的作者构成麻烦。
+由于OCF ZIP容器本质上是一个ZIP文件，可以用普通ZIP工具从包里提取所有未加密的内容流。在某些系统上，ZIP文件的内容可能看起来像其它的本地容器（如一个文件夹）。虽然能够做到这一点是非常有用的，它可能会给希望包含第三方字体的作者构成麻烦。  
 
-许多商业字体允许嵌入，但嵌入字体意味着使字体和出版物融为一体，不必随内容一起提供原始字体文件。由于现代操作系统普及了对ZIP的集成支持，简单地把字体放在ZIP档案中不足以表明该字体没打算在其它内容里重复使用。这种不确定性有可能损害EPUB出版物本来非常有用的字体嵌入能力。
+许多商业字体允许嵌入，但嵌入字体意味着使字体和出版物融为一体，不必随内容一起提供原始字体文件。由于现代操作系统普及了对ZIP的集成支持，简单地把字体放在ZIP档案中不足以表明该字体没打算在其它内容里重复使用。这种不确定性有可能损害EPUB出版物本来非常有用的字体嵌入能力。   
 
-为了防止字体的重复使用，有些字体供应商允许使用他们的字体，可能要以某种方式使那些字体仅限于出版物。也就是说，如果字体文件不能用计算设备的内置工具直接安装以供操作系统使用的话，它就不能被其它EPUB出版物直接使用。
+为了防止字体的重复使用，有些字体供应商允许使用他们的字体，可能要以某种方式使那些字体仅限于出版物。也就是说，如果字体文件不能用计算设备的内置工具直接安装以供操作系统使用的话，它就不能被其它EPUB出版物直接使用。  
 
 提供数字版权管理或字体文件的实施系统超出了本文的讨论范围。取而代之的，它定义了一个混淆的方法，使得OCF最终接受人需要做些额外的工作才能够访问包含的字体。IDPF希望这能够满足绝大多数字体供应商的要求。本文或IDPF没有说这种做法构成加密，也不保证字体文件不会被侵犯版权。设计的机制只是给没有意识到字体授权细节的人设一个障碍，没办法阻止死心塌地的用户取得字体的完全访问。对于给定的OCF容器，有可能用定义的算法提取原始字体文件。这种做法是否满足具体字体授权的要求，留给签约双方解决。
 
 ##Obfuscation Algorithm，模糊算法  
 
-用来模糊字体文件的算法，是修改字体文件中的前1040字节（1KB）。万一该文件是小于1040字节，那么整个文件将被修改。该算法的密钥按照[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-keygen Generating the Obfuscation Key]的说明生成。为了模糊原始数据，对原始文件的第一个字节执行逻辑异（即XOR）运算。密钥的第一个字节存储为嵌入字体文件的第一个字节。对源和密钥的下一个字节重复这一过程，直到密钥中的所有字节用完为止。在此，从密钥的第一个字节和源文件的21字节起继续这个过程。一旦1040个字节都按照这种方式编码（或到达eof），在源文件中剩余的数据直接复制到目标文件。这是算法的伪代码：
+用来模糊字体文件的算法，是修改字体文件中的前1040字节（1KB）。万一该文件是小于1040字节，那么整个文件将被修改。该算法的密钥按照[Obfuscation Key]( http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)的说明生成。为了模糊原始数据，对原始文件的第一个字节执行逻辑异（即XOR）运算。密钥的第一个字节存储为嵌入字体文件的第一个字节。对源和密钥的下一个字节重复这一过程，直到密钥中的所有字节用完为止。在此，从密钥的第一个字节和源文件的21字节起继续这个过程。一旦1040个字节都按照这种方式编码（或到达eof），在源文件中剩余的数据直接复制到目标文件。这是算法的伪代码：
 
 ```
 set source to font file
@@ -549,11 +548,11 @@ end if
 
 ##Generating the Obfuscation Key，生成模糊密钥  
 
-模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard[http://idpf.org/epub/30/spec/epub30-ocf.html#refSHA1 （SHA-1）]的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-algorithm Obfuscation Algorithm]所描述的算法密钥。
+模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-algorithm Obfuscation Algorithm]所描述的算法密钥。  
 
 ##Specifying Obfuscated Resources，指定模糊资源   
 
-OCF抽象容器中的所有加密的数据，必须在和出版物随行的encryption.xml文件里有一个条目（见[http://idpf.org/epub/30/spec/epub30-ocf.html#sec-container-metainf-encryption.xml Encryption – META-INF/encryption.xml]），其中包括使用这里介绍的方法模糊后的字体。对于这种模糊后的字体——在encryption.xml文件——EncryptedData的子元素EncryptionMethod必须有一个Algorithm属性，属性值是http://www.idpf.org/2008/embedding。 这个属性的出现意味着使用了本规范中所描述的算法。所有使用这种方法模糊的资源都必须列在CipherData元素里。  
+OCF抽象容器中的所有加密的数据，必须在和出版物随行的encryption.xml文件里有一个条目（见[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)），其中包括使用这里介绍的方法模糊后的字体。对于这种模糊后的字体——在encryption.xml文件——EncryptedData的子元素EncryptionMethod必须有一个Algorithm属性，属性值是http://www.idpf.org/2008/embedding。 这个属性的出现意味着使用了本规范中所描述的算法。所有使用这种方法模糊的资源都必须列在CipherData元素里。  
 
 ''一个样本encryption.xml文件有可能看起来像这样：''   
 
@@ -579,17 +578,18 @@ OCF抽象容器中的所有加密的数据，必须在和出版物随行的encry
 </encryption> 
 ```
 
-为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供密钥。阅读系统必须从包的唯一标识符得出密钥。  
+为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供模糊密钥（[obfuscation key](http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)）。   
 
 #A. Schemas  
+ 
+##A.1. container.xml架构  
+container.xml文件的Schema见：http://www.idpf.org/epub/301/schema/ocf-container-30.rnc  
 
-本附录的Schemas是规范性的。  
-##A.1. Schema for container.xml  
-container.xml文件的Schema见：http://idpf.org/epub/30/schema/ocf-container-30.rnc
-##A.2. Schema for encryption.xml  
-encryption.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-encryption-30.rnc。 它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSecRngSchemas XML Sec RNG Schemas]里面的schema。
-##A.3. Schema for signatures.xml  
-signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signatures-30.rnc。 它基于[http://idpf.org/epub/30/spec/epub30-ocf.html#refXMLSecRngSchemas XML Sec RNG Schemas]里面的schema。  
+##A.2. encryption.xml架构  
+encryption.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
+
+##A.3. signatures.xml架构  
+signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
 
 #B. Example  
 下面的例子说明使用本OCF格式来在ZIP容器里包含签名且加密的EPUB出版物。  
@@ -855,40 +855,31 @@ signatures.xml文件的Schema见：http://www.idpf.org/epub/30/schema/ocf-signat
 #C. The application/epub+zip Media Type  
 
 本附录为EPUB开放容器格式（OCF）注册application/epub+zip媒体类型。  
-
 OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版物以及其中的可选备用描述。OCF及其相关标准由IDPF定义和维护。  
 
-'''MIME media type name 媒体类型名称:'''
-    application
-
+'''MIME media type name 媒体类型名称:'''  
+    Application  
 '''MIME subtype name 子类型名称:'''
     epub+zip
+'''Required parameters 要求的参数:'''  
+      无
+'''Optional parameters 可选参数:'''  
+      无
+'''Encoding considerations 编码考虑:'''  
+    OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格式的二进制文件。  
+'''Security considerations 安全考虑:'''  
+读取OCF文件的所有处理器都应严格检查所提取数据的大小和有效性。  
 
-'''Required parameters 要求的参数:'''
+此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理  
+器识别和处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。  
+适用于application/zip的安全考虑也适用于OCF文件。  
+
+'''Interoperability considerations 交互操作性考虑:'''  
       无
 
-'''Optional parameters 可选参数:'''
-      无
-
-'''Encoding considerations 编码考虑:'''
-
-    OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格式的二进制文件。
-
-'''Security considerations 安全考虑:'''
-    读取OCF文件的所有处理器都应严格检查所提取数据的大小和有效性。
-
-    此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理
-    器识别和处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。
-     
-    适用于application/zip的安全考虑也适用于OCF文件。
-
-'''Interoperability considerations 交互操作性考虑:'''
-      无
-
-'''Published specification 已出版的规范:'''
-
-    本媒体类型注册用于开放容器格式(OCF)规范3.0版，EPUB Open Container Format (OCF)，其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。  
-    EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型
+'''Published specification 已出版的规范:'''  
+本媒体类型注册用于开放容器格式(OCF)规范3.0版，EPUB Open Container Format (OCF)，其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。  
+EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型
 
 '''Applications which use this media type使用本媒体类型的应用:'''
 
@@ -916,9 +907,9 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
     Macintosh File Type Code(s): Macintosh文件类型代码：
         ZIP
 
-    Fragment Identifiers 片段标识符:
-    IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到
-    application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。
+    Fragment Identifiers，碎片标识符:  
+IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到  
+    application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
      
 更多信息的联系人、电子信箱：
 
@@ -931,6 +922,3 @@ Intended usage 拟用于:
 Author/Change controller 作者/变更控制人:
 
     International Digital Publishing Forum (http://www.idpf.org)
-
-
-
