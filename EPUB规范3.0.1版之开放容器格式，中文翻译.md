@@ -311,13 +311,14 @@ OCF处理器必须忽略container.xml文件里的外来元素和属性。
 
 ###Encryption – META-INF/encryption.xml   
   
-容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。每个EncryptedData元素描述容器内的一个或多个文件是如何加密的。因此，如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。
+容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。一个EncryptedKey元素描述容器里使用的每个密钥，而EncryptedData元素描述容器内的一个或多个文件是如何加密的。  
 
-EncryptedKey元素描述每个容器中使用的加密密钥，而EncryptedData元素描述每个加密的文件。每个EncryptedData元素如XML加密中所述的指向一个EncryptedKey元素。 
+EncryptedKey元素描述每个容器中使用的加密密钥，而EncryptedData元素描述每个加
+密的文件。每个EncryptedData元素如XML Encryption所述的指向一个EncryptedKey元素。   
 
-encryption.xml文件的schema见于[ Schema for encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。
+encryption.xml文件的schema见于[ Schema for encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。  
 
-OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安全，使容器中的内容逐步解密。这样的加密方式暴露整个包的目录结构和文件命名。
+OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安全，使容器中的内容逐步解密。这样的加密方式暴露整个包的目录结构和文件命名。  
 
 OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
 
