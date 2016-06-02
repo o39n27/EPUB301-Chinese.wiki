@@ -324,7 +324,7 @@ OCF使用XML Encryption（[XML ENC Core]( http://www.idpf.org/epub/301/spec/epub
 
 加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非DEFLATE压缩。  
 
-由EPUB出版物引用的嵌入字体，在某些情况下需要混淆对它们的存储，以把它们和“父”出版物联系起来，使它们更难以提取作无限制的使用。在这些情况下，encryption.xml应按照[Font Obfuscation]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)提供必要的字体解码信息。  
+请注意，由[rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)引用的嵌入资源，在某些情况下需要混淆对它们的存储，把它们和“父”出版物联系起来，增加提取它们不受限制地使用（如字体）的难度。虽然混淆不是加密，但是encryption.xml（译注：文件名意思是“加密”）文件还是和[IDPF resource obfuscation algorithm]( http://www.idpf.org/epub/301/spec/epub-ocf.html#resource-obfuscation)一起使用，以确定资源，在能够被使用之前，需要去模糊。  
 
 下列文件永远不得加密，不管请求的是默认的还是特定的加密：  
 ```
@@ -936,3 +936,4 @@ Intended usage 拟用于:
 Author/Change controller 作者/变更控制人:
 
     International Digital Publishing Forum (http://www.idpf.org)
+
