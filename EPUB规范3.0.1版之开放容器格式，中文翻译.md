@@ -564,33 +564,25 @@ store destination as source in ocf
 
 ##Specifying Obfuscated Resources，指定模糊资源   
 
-OCF抽象容器中的所有加密的数据，必须在和出版物随行的encryption.xml文件里有一个条目（见[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)），其中包括使用这里介绍的方法模糊后的字体。对于这种模糊后的字体——在encryption.xml文件——EncryptedData的子元素EncryptionMethod必须有一个Algorithm属性，属性值是http://www.idpf.org/2008/embedding。 这个属性的出现意味着使用了本规范中所描述的算法。所有使用这种方法模糊的资源都必须列在CipherData元素里。  
+虽然不是技术性加密的数据，所有加密过的资源，必须在伴随EPUB出版物的encryption.xml文件里有一个条目（见[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)）。  
+每个模糊后的资源必须含有一个EncryptionMethod元素。每个（啥？）必须含有一个EncryptionData子元素，其Algorithm属性的属性值设置为http://www.idpf.org/2008/embedding。这个属性的出现表明使用了本规范中所描述的算法。到模糊后的资源的路径必须列在CipherData元素的CipherReference子元素里。  
 
-''一个样本encryption.xml文件有可能看起来像这样：''   
+''下面的例子展示encryption.xml文件里的一个模糊字体''   
 
 ```
 <encryption 
-
     xmlns="urn:oasis:names:tc:opendocument:xmlns:container" 
-
     xmlns:enc="http://www.w3.org/2001/04/xmlenc#">
-
     <enc:EncryptedData> 
-
         <enc:EncryptionMethod Algorithm="http://www.idpf.org/2008/embedding"/> 
-
         <enc:CipherData> 
-
-            <enc:CipherReference URI="OEBPS/Fonts/BKANT.TTF"/>  
-
+            <enc:CipherReference URI="EPUB/Fonts/BKANT.TTF"/>  
         </enc:CipherData> 
-
     </enc:EncryptedData>  
-
-</encryption> 
+</encryption>   
 ```
 
-为了防止把嵌入字体不小心复制到其它出版物，不能在encryption.xml文件直接提供模糊密钥（[obfuscation key](http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)）。   
+为了防止把嵌入资源不小心复制到其它EPUB出版物，不能在encryption.xml文件直接提供模糊密钥（[obfuscation key](http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)）。   
 
 #附录A. Schemas  
  
@@ -640,13 +632,6 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
         
         <!-- SignedInfo is the information that is actually signed. In this case -->
         <!-- the SHA1 algorithm is used to sign the canonical form of the XML    -->
-        <!-- documents enumerated in the Object element below   Example B.4. The contents of the META-INF/signatures.xml file
-
-<signatures xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
-    <Signature Id="AsYouLikeItSignature" xmlns="http://www.w3.org/2000/09/xmldsig#">
-        
-        <!-- SignedInfo is the information that is actually signed. In this case -->
-        <!-- the SHA1 algorithm is used to sign the canonical form of the XML    -->
         <!-- documents enumerated in the Object element below                    -->
         <SignedInfo>
             <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
@@ -677,72 +662,21 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
         <!-- is used -->
         <Object>
             <Manifest Id="AsYouLikeIt">
-                <Reference URI="OEBPS/As You Like It.opf">
+                <Reference URI="EPUB/As You Like It.opf">
                     <Transforms>
                         <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
                     </Transforms>
                     <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
                     <DigestValue></DigestValue>
                 </Reference>
-                <Reference URI="OEBPS/book.html">
+                <Reference URI="EPUB/book.html">
                     <Transforms>
                         <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
                     </Transforms>
                     <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
                     <DigestValue></DigestValue>
                 </Reference>
-                <Reference URI="OEBPS/images/cover.png">
-                    <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-                    <DigestValue></DigestValue>
-                </Reference>
-            </Manifest>
-        </Object>        
-    </Signature>
-</signatures>     -->
-        <SignedInfo>
-            <CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
-            <SignatureMethod Algorithm="http://www.w3.org/2000/09/xmldsig#dsa-sha1"/>
-            <Reference URI="#AsYouLikeIt">
-                <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-                <DigestValue>…</DigestValue>
-            </Reference>
-        </SignedInfo>
-        
-        <!-- The signed value of the digest above using the DSA algorithm -->
-        <SignatureValue>…</SignatureValue>
-        
-        <!-- The key to use to validate the signature -->
-        <KeyInfo>
-            <KeyValue>
-                <DSAKeyValue>
-                    <P>…</P>
-                    <Q>…</Q>
-                    <G>…</G>
-                    <Y>…</Y>
-                </DSAKeyValue>
-            </KeyValue>
-        </KeyInfo>
-        
-        <!-- The list documents to sign. Note that the canonical form of XML   -->
-        <!-- documents is signed while the binary form of the other documents -->
-        <!-- is used -->
-        <Object>
-            <Manifest Id="AsYouLikeIt">
-                <Reference URI="OEBPS/As You Like It.opf">
-                    <Transforms>
-                        <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
-                    </Transforms>
-                    <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-                    <DigestValue></DigestValue>
-                </Reference>
-                <Reference URI="OEBPS/book.html">
-                    <Transforms>
-                        <Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
-                    </Transforms>
-                    <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
-                    <DigestValue></DigestValue>
-                </Reference>
-                <Reference URI="OEBPS/images/cover.png">
+                <Reference URI="EPUB/images/cover.png">
                     <DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"/>
                     <DigestValue></DigestValue>
                 </Reference>
@@ -778,7 +712,7 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
             <ds:RetrievalMethod URI="#EK" Type="http://www.w3.org/2001/04/xmlenc#EncryptedKey"/>
         </ds:KeyInfo>
         <enc:CipherData>
-            <enc:CipherReference URI="OEBPS/book.html"/>
+            <enc:CipherReference URI="EPUB/book.html"/>
         </enc:CipherData>
     </enc:EncryptedData>
 
@@ -788,14 +722,14 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
             <ds:RetrievalMethod URI="#EK" Type="http://www.w3.org/2001/04/xmlenc#EncryptedKey"/>
         </ds:KeyInfo>
         <enc:CipherData>
-            <enc:CipherReference URI="OEBPS/images/cover.png"/>
+            <enc:CipherReference URI="EPUB/images/cover.png"/>
         </enc:CipherData>
     </enc:EncryptedData>
 
 </encryption>
 ```
 
-›例子B.6. OEBPS/As You Like It.opf文件的内容  
+›例子B.6. EPUB/As You Like It.opf文件的内容  
 ```
 <?xml version="1.0"?>
 <package version="3.0" 
@@ -884,17 +818,18 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
 
 此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理  
 器识别和处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。  
-适用于application/zip的安全考虑也适用于OCF文件。  
+适用于[application/zip]( http://www.iana.org/assignments/media-types/application/zip)的安全考虑也适用于OCF文件。  
 
 '''Interoperability considerations 交互操作性考虑:'''  
       无
 
 '''Published specification 已出版的规范:'''   
-本媒体类型注册用于开放容器格式（OCF）规范3.0版，EPUB Open Container Format（OCF），其描述位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
+
+本媒体类型注册用于开放容器格式（OCF），如EPUB Open Container Format（OCF）3.0所描述的，位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
 
 '''Applications which use this media type使用本媒体类型的应用:'''  
 ```
-    本媒体类型广泛应用于EPUB格式发行的电子书。下面是部分清单：
+    本媒体类型广泛应用于EPUB格式发行的电子书。下面是部分清单：  
     Adobe Digital Editions
     Aldiko
     Azardi
@@ -919,17 +854,16 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
         ZIP  
 
     Fragment Identifiers，碎片标识符:  
-IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到  
-    application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
-     
+IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
+
 更多信息的联系人、电子信箱：  
 
-    William McCoy, bmccoy@idpf.org
+    William McCoy, bmccoy@idpf.org  
 
-Intended usage 拟用于:
+Intended usage，拟用于:  
 
-    COMMON 普通
+    COMMON，通用
 
-Author/Change controller 作者/变更控制人:
+Author/Change controller，作者/变更控制人:  
 
     International Digital Publishing Forum (http://www.idpf.org)
