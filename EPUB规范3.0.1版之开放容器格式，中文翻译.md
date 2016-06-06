@@ -273,7 +273,7 @@ container.xml文件不得加密。
 
 container.xml文件的架构见[Schema for container.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-container)，在去掉来自其它命名空间的所有元素和属性之后（包括所有这些元素的属性和内容），container.xml文件对上面的架构必须是有效的。   
 
-rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。OCF中存储的出版物应该是对同一个EPUB出版物的不同描写。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。   
+rootfiles元素必须包含一个或多个rootfile元素，每个必须唯一地引用一个代表单个出版物[rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition)的包文件。如果在OCF里存有不止一个Rendition，即使是同一个EPUB出版物，每个渲染都应该不同。   
 
 OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物的默认描述。除了默认渲染，不要求阅读系统使用任何其它的。  
 
@@ -301,8 +301,8 @@ OCF处理器必须视rootfiles元素里面的第一个RootFile元素为出版物
 </container>
 ```                   
 
-包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于EPUB出版物的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或备用的出版物派生描述）。  
-  
+包文件里的manifest元素指定用于EPUB处理的唯一manifest。在ZIP存档或可选文件里的附属manifest不能够用作EPUB处理的目的。ZIP存档里的任何额外文件不得用于rendition的处理(即，ZIP文档里那些没有列明在包文件的manifest元素里的文件，比如META-INF文件或专属于出版物其它渲染的资源）。  
+
 文件container.xml有可能在rootfiles元素之后含有一个links元素。Rootfiles出现，必须含有1或者多个link元素。每个link元素必须含有一个href属性，它的值指定资源的位置，用于EPUB容器进行处理。每个link元素也还得含有一个rel属性，其值指定和资源的关系，而且可以含有一个media-type属性，其值必须是一个指定资源类型和格式的媒体类型（[RFC2046](http://www.idpf.org/epub/301/spec/epub-ocf.html#refRFC2046)），就是link所引用的资源的格式和类型。   
 
 Rootfile元素full-path属性的值，以及link元素href属性的值，都必须包含一个路径组件（由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义），它只能够是“路径-无根”的形式（即，不带根目录）（也是由[RFC3986](HTTP://WWW.IDPF.ORG/EPUB/301/SPEC/EPUB-OCF.HTML#REFRFC3986)定义）。路径组件是相对于所在容器的根目录。  
@@ -337,7 +337,7 @@ OCF使用XML Encryption（[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-
  META-INF/signatures.xml
  EPUB rootfile (包文件)
 ```
-使用[XML SIG Decrypt](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSIGDecrypt)（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。
+使用[XML SIG Decrypt](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSIGDecrypt)（XML签名解密变换）对签名资源进行加密。此功能允许OCF理这样的应用程序把签名前加密的数据和签名后加密的数据区分开来。惟有签名后加密的数据才必须解密，然后计算用于签名验证的digest。  
 
 ''下面的例子，由[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)的[第2.2.1节](http://www.w3.org/TR/2002/REC-xmlenc-core-20021210/#sec-eg-Symmetric-Key)改编而来，image.jpeg资源的加密采用对称密钥算法（AES），对称密钥再按照非对称密钥算法（RSA）进一步加密，密钥是John Smith。''
 
@@ -393,7 +393,7 @@ rights.xml文件不得加密。
 
 ###Digital Signatures – META-INF/signatures.xml  
 
-位于容器文件系统根级别META-INF目录内的保留名称为signatures.xml的可选文件保存容器及其内容的数字签名。这个文件是XML文档，它的根元素是signatures。signatures元素含有Signature型的多个子元素，定义在[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)。Signature可以整体应用到出版物以及任意描述，或应用到出版物以及描述的一部分。XML Signature可以指定任何种类数据的签字，而不仅仅是XML。
+位于容器文件系统根级别META-INF目录内的保留名称为signatures.xml的可选文件保存容器及其内容的数字签名。这个文件是XML文档，它的根元素是signatures。signatures元素含有Signature型的多个子元素，定义在[XML DSIG Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLDSIGCORE)。Signature可以整体应用到出版物以及任意描述，或应用到出版物以及描述的一部分。XML Signature可以指定任何种类数据的签字，而不仅仅是XML。  
 
 signatures.xml文件不得被加密。  
 
@@ -401,9 +401,9 @@ signatures.xml文件不得被加密。
  
 当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。   
 
-signatures.xml文件的schema见于[http://idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures Schema for signatures.xml]; encryption.xml文件对此schema必须是有效的。
+signatures.xml文件的schema见于[Schema for signatures.xml]( http://www.idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures); encryption.xml文件对此schema必须是有效的。
 
-   注
+   注   
    signatures.xml文件里面的每个Signature通过IRI确定signature作用的数据，用到的是XML Signature的Manifest元素及其子元素Reference。所含的单个文件可以分开签名或一起签名。分别为各文件签名给资源生成一个摘要（digest）值，这样的资源可以独立验证。这种解决办法可能
    使得Signature元素更大。如果文件一起签名，签名文件组可以列在单个XML Signature的Manifest元素里，并可以由一到多个Signature元素引用。
  
@@ -548,7 +548,7 @@ end if
 
 ##Generating the Obfuscation Key，生成模糊密钥  
 
-模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[http://idpf.org/epub/30/spec/epub30-ocf.html#fobfus-algorithm Obfuscation Algorithm]所描述的算法密钥。  
+模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[Obfuscation Algorithm]()所描述的算法密钥。  
 
 ##Specifying Obfuscated Resources，指定模糊资源   
 
