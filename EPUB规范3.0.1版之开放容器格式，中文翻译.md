@@ -311,16 +311,15 @@ OCF处理器必须忽略container.xml文件里的外来元素和属性。
 
 ###Encryption – META-INF/encryption.xml   
   
-容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。一个EncryptedKey元素描述容器里使用的每个密钥，而EncryptedData元素描述容器内的一个或多个文件是如何加密的。  
-
-EncryptedKey元素描述每个容器中使用的加密密钥，而EncryptedData元素描述每个加
+容器文件系统根级别的META-INF目录里面的可选encryption.xml文件，保存关于容器内容的所有加密信息。如果容器内的任何资源是加密的，encryption.xml就必须存在，表明资源是加密的，并提供它如何加密的信息。  
+这个文件是一个XML文档，其根元素是encryption。encryption元素包含EncryptedKey和EncryptedData类型的子元素，定义在[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)。一个EncryptedKey元素描述容器里使用的每个密钥，而EncryptedData元素而EncryptedData元素描述每个加
 密的文件。每个EncryptedData元素如XML Encryption所述的指向一个EncryptedKey元素。   
 
 encryption.xml文件的schema见于[ Schema for encryption.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-schema-encryption); encryption.xml文件对此schema必须是有效的。  
 
 OCF独立地对单个文件进行加密，为了提高性能牺牲了一些安全，使容器中的内容逐步解密。这样的加密方式暴露整个包的目录结构和文件命名。  
 
-OCF使用XML Encryption（[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。 OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
+OCF使用XML Encryption（[XML ENC Core](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLENCCORE)）为加密提供一个框架，允许使用多种算法。XML Encryption指定加密任意数据的过程，并把处理的结果表达在XML里。即使OCF抽象容器可能包含非XML数据，XML Encryption还是可以用来加密OCF抽象容器中的所有数据。OCF加密只支持整个容器内的文件，而不是部分文件。encryption.xml文件，如果有的话，不得被加密。   
 
 加密数据替换OCF抽象容器里面的未加密数据。例如，如果名为photo.jpeg的图像是加密的，photo.jpeg资源的内容应替换成其加密内容。当数据流储存在ZIP容器中时，必须先压缩再加密，而且必须使用Deflate压缩。在ZIP目录内部，加密的文件应该是存放的，而非Deflate压缩。  
 
@@ -399,9 +398,9 @@ signatures.xml文件不得被加密。
 
 如果没有signatures.xml文件，OCF容器不提供信息来表明容器中的任何部分在容器级别是否有数字签名。当然，有可能数字签名存在于某个可选的备用渲染里面。  
  
-当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。   
+signatures.xml文件的schema见于[Schema for signatures.xml]( http://www.idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures); encryption.xml文件对此schema必须是有效的。  
 
-signatures.xml文件的schema见于[Schema for signatures.xml]( http://www.idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures); encryption.xml文件对此schema必须是有效的。
+当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。   
 
    注   
    signatures.xml文件里面的每个Signature通过IRI确定signature作用的数据，用到的是XML Signature的Manifest元素及其子元素Reference。所含的单个文件可以分开签名或一起签名。分别为各文件签名给资源生成一个摘要（digest）值，这样的资源可以独立验证。这种解决办法可能
@@ -476,7 +475,7 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
 OCF ZIP容器使用[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)定义的ZIP格式，但是加了下面的限制和澄清声明：  
     › OCF ZIP容器的内容必须是合规的抽象容器（[abstract container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）。  
     › OCF的ZIP容器不能使用ZIP application note里的功能，该功能允许ZIP文件分散在多种存储介质上。任何OCF文件，  
-      如果指定ZIP文件分存在多个存储介质上，OCF处理器必须把这样的OCF文件当作错误对待。  
+      如果指定ZIP文件分存在多个存储介质上，[OCF处理器]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)必须把这样的OCF文件当作错误对待。  
     › OCF ZIP容器只能够在ZIP存档里包含未压缩或Deflate-compressed的文件。OCF处理器必须把使用Deflate以外压缩技术的OCF容器当作错误对待。  
     › OCF ZIP容器可以使用ZIP64扩展名，它在[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。  
       OCF必须支持定义为"Version 1"的ZIP64扩展名。   
@@ -502,15 +501,17 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
    注
    关于application/epub+zip媒体类型的更多信息，请参看[附录C：application/epub+zip Media Type](http://www.idpf.org/epub/301/spec/epub-ocf.html#app-media-type)。  
 
-#Font Obfuscation，字体模糊  
+#Resource Obfuscation，资源模糊  
 
 ##Introduction 简介  
 
 本节只是说明  
 
-由于OCF ZIP容器本质上是一个ZIP文件，可以用普通ZIP工具从包里提取所有未加密的内容流。在某些系统上，ZIP文件的内容可能看起来像其它的本地容器（如一个文件夹）。虽然能够做到这一点是非常有用的，它可能会给希望包含第三方字体的作者构成麻烦。  
+由于OCF ZIP容器本质上是一个ZIP文件，可以用普通ZIP工具从包里提取所有未加密的内容流。另外，ZIP文件的本性意味着，它们的内容在某些系统上，看起来像其它本地容器一样（如文件夹）。  
 
-许多商业字体允许嵌入，但嵌入字体意味着使字体和出版物融为一体，不必随内容一起提供原始字体文件。由于现代操作系统普及了对ZIP的集成支持，简单地把字体放在ZIP档案中不足以表明该字体没打算在其它内容里重复使用。这种不确定性有可能损害EPUB出版物本来非常有用的字体嵌入能力。   
+虽然ZIP文件的这个简洁性很有用，但是当很方便地提取资源并非不加密的预期副作用的时候，它也可能构成麻烦。例如，一个想要加第三方字体的[作者]()，很可能不希望别人把这个字体提取使用。更关键的是，很多商业字体允许嵌入，但是，嵌入字体意味着字体成为了和EPUB出版物融为一体，而非只是随内容提供一个原始字体文件。  
+
+由于现代操作系统普及了对ZIP的集成支持，简单地把字体放在ZIP档案中不足以表明该字体没打算在其它内容里重复使用。这种不确定性有可能损害EPUB出版物本来非常有用的字体嵌入能力。   
 
 为了防止字体的重复使用，有些字体供应商允许使用他们的字体，可能要以某种方式使那些字体仅限于出版物。也就是说，如果字体文件不能用计算设备的内置工具直接安装以供操作系统使用的话，它就不能被其它EPUB出版物直接使用。  
 
