@@ -398,7 +398,7 @@ signatures.xml文件不得被加密。
 
 如果没有signatures.xml文件，OCF容器不提供信息来表明容器中的任何部分在容器级别是否有数字签名。当然，有可能数字签名存在于某个可选的备用渲染里面。  
  
-signatures.xml文件的schema见于[Schema for signatures.xml]( http://www.idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures); encryption.xml文件对此schema必须是有效的。  
+signatures.xml文件的schema见于[Schema for signatures.xml](http://www.idpf.org/epub/30/spec/epub30-ocf.html#app-schema-signatures); encryption.xml文件对此schema必须是有效的。  
 
 当OCF代理给容器中的数据创建一个签名，它应该把这个新的signature作为最后的子Signature元素，加在signatures.xml文件里的signatures元素。   
 
@@ -475,7 +475,7 @@ XML-Signature并不把任何语义关联给signature，代理（程序）可以�
 OCF ZIP容器使用[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)定义的ZIP格式，但是加了下面的限制和澄清声明：  
     › OCF ZIP容器的内容必须是合规的抽象容器（[abstract container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)）。  
     › OCF的ZIP容器不能使用ZIP application note里的功能，该功能允许ZIP文件分散在多种存储介质上。任何OCF文件，  
-      如果指定ZIP文件分存在多个存储介质上，[OCF处理器]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)必须把这样的OCF文件当作错误对待。  
+      如果指定ZIP文件分存在多个存储介质上，[OCF处理器](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-ocf-processor)必须把这样的OCF文件当作错误对待。  
     › OCF ZIP容器只能够在ZIP存档里包含未压缩或Deflate-compressed的文件。OCF处理器必须把使用Deflate以外压缩技术的OCF容器当作错误对待。  
     › OCF ZIP容器可以使用ZIP64扩展名，它在[ZIP APPNOTE](http://www.idpf.org/epub/301/spec/epub-ocf.html#refZIP)的G段application note第V节定义为"Version 1"，而且只当内容要求的时候才使用这些扩展名。  
       OCF必须支持定义为"Version 1"的ZIP64扩展名。   
@@ -521,16 +521,16 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
 
 ##Obfuscation Key，模糊密钥  
 
-模糊算法中使用的密钥取自[默认rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition-default)的[唯一标示符]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。  
-必须从这个标识符里删除所有根据[XML]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXML)规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A。  
-由此得到的字符串，应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定生成一个UTF-8的SHA-1摘要。这个摘要直接用作算法的密钥。  
+模糊算法中使用的密钥取自[默认rendition](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition-default)的[唯一标示符](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。  
+必须从这个标识符里删除所有根据[XML](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXML)规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A。  
+由此得到的字符串，应该按照Secure Hash Standard（[SHA-1](http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定生成一个UTF-8的SHA-1摘要。这个摘要直接用作算法的密钥。  
 
 ##Obfuscation Key，模糊算法  
 
 用来模糊资源的算法，包括修改字体文件中的前1040字节（~1KB）。万一该文件是小于1040字节，那么整个文件将被修改。  
-为了模糊原始数据，对原始文件的第一个字节和[模糊密钥]( http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)的第一个字节执行逻辑异（即XOR）运算，得到的结果存储为嵌入资源的第一个字节。  
+为了模糊原始数据，对原始文件的第一个字节和[模糊密钥](http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)的第一个字节执行逻辑异（即XOR）运算，得到的结果存储为嵌入资源的第一个字节。  
 对源和密钥的下一个字节重复这一过程，直到密钥中的所有字节用完为止。在此，从密钥的第一个字节和源文件的21字节起继续这个过程。一旦1040个字节都按照这种方式编码（或到达eof），在源文件中剩余的数据直接复制到目标文件。  
-资源的模糊必须在它们被压缩放到OCF容器之前。请注意，由于模糊不是加密，这个要求并不违反[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)里面的那个加密之前要压缩它们的要求。  
+资源的模糊必须在它们被压缩放到OCF容器之前。请注意，由于模糊不是加密，这个要求并不违反[Encryption – META-INF/encryption.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)里面的那个加密之前要压缩它们的要求。  
 	  下面的伪代码示例模糊算法：   
 ```
 set ocf to OCF container file
@@ -564,7 +564,7 @@ store destination as source in ocf
 
 ##Specifying Obfuscated Resources，指定模糊资源   
 
-虽然不是技术性加密的数据，所有加密过的资源，必须在伴随EPUB出版物的encryption.xml文件里有一个条目（见[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)）。  
+虽然不是技术性加密的数据，所有加密过的资源，必须在伴随EPUB出版物的encryption.xml文件里有一个条目（见[Encryption – META-INF/encryption.xml](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)）。  
 每个模糊后的资源必须含有一个EncryptionMethod元素。每个（啥？）必须含有一个EncryptionData子元素，其Algorithm属性的属性值设置为http://www.idpf.org/2008/embedding。这个属性的出现表明使用了本规范中所描述的算法。到模糊后的资源的路径必须列在CipherData元素的CipherReference子元素里。  
 
 ''下面的例子展示encryption.xml文件里的一个模糊字体''   
@@ -590,10 +590,10 @@ store destination as source in ocf
 container.xml文件的Schema见：http://www.idpf.org/epub/301/schema/ocf-container-30.rnc  
 
 ##A.2. encryption.xml架构  
-encryption.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
+encryption.xml文件的Schema在[XML Sec RNG Schemas](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
 
 ##A.3. signatures.xml架构  
-signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
+signatures.xml文件的Schema在[XML Sec RNG Schemas](http://www.idpf.org/epub/301/spec/epub-ocf.html#refXMLSecRngSchemas)里面。  
 
 #附录B. Example  
 下面的例子说明使用本OCF格式来在ZIP容器里包含签名且加密的EPUB出版物。  
@@ -801,24 +801,28 @@ signatures.xml文件的Schema在[XML Sec RNG Schemas]( http://www.idpf.org/epub/
 #附录C. The application/epub+zip Media Type  
 
 本附录为EPUB开放容器格式（OCF）注册application/epub+zip媒体类型。  
+
 OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版物以及其中的可选备用描述。OCF及其相关标准由IDPF定义和维护。  
 
 '''MIME media type name 媒体类型名称:'''  
     Application  
-'''MIME subtype name 子类型名称:'''
+'''MIME subtype name 子类型名称:'''  
     epub+zip
 '''Required parameters 要求的参数:'''  
       无
 '''Optional parameters 可选参数:'''  
       无
 '''Encoding considerations 编码考虑:'''  
-    OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格式的二进制文件。  
+
+OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格式的二进制文件。  
+
 '''Security considerations 安全考虑:'''  
 读取OCF文件的所有处理器都应严格检查所提取数据的大小和有效性。  
 
-此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理  
-器识别和处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。  
-适用于[application/zip]( http://www.iana.org/assignments/media-types/application/zip)的安全考虑也适用于OCF文件。  
+此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理器识别和   
+处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。  
+
+适用于[application/zip](http://www.iana.org/assignments/media-types/application/zip)的安全考虑也适用于OCF文件。  
 
 '''Interoperability considerations 交互操作性考虑:'''  
       无
@@ -853,7 +857,8 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
     Macintosh File Type Code(s): Macintosh文件类型代码：  
         ZIP  
 
-    Fragment Identifiers，碎片标识符:  
+Fragment Identifiers，碎片标识符:  
+
 IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
 
 更多信息的联系人、电子信箱：  
