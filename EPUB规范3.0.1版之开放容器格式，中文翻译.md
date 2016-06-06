@@ -513,18 +513,30 @@ mimetype文件的内容必须不包含任何句首填充或空白，不能以Uni
 
 由于现代操作系统普及了对ZIP的集成支持，简单地把字体放在ZIP档案中不足以表明该字体没打算在其它内容里重复使用。这种不确定性有可能损害EPUB出版物本来非常有用的字体嵌入能力。   
 
-为了防止字体的重复使用，有些字体供应商允许使用他们的字体，可能要以某种方式使那些字体仅限于出版物。也就是说，如果字体文件不能用计算设备的内置工具直接安装以供操作系统使用的话，它就不能被其它EPUB出版物直接使用。  
+为了防止字体的重复使用，有些字体供应商允许使用他们的字体，可能会附加限制，以某种方式使那些字体仅限于出版物。也就是说，如果字体文件不能用计算设备的内置工具直接安装以供操作系统使用的话，它就不能被其它EPUB出版物直接使用。  
 
-提供数字版权管理或字体文件的实施系统超出了本文的讨论范围。取而代之的，它定义了一个混淆的方法，使得OCF最终接受人需要做些额外的工作才能够访问包含的字体。IDPF希望这能够满足绝大多数字体供应商的要求。本文或IDPF没有说这种做法构成加密，也不保证字体文件不会被侵犯版权。设计的机制只是给没有意识到字体授权细节的人设一个障碍，没办法阻止死心塌地的用户取得字体的完全访问。对于给定的OCF容器，有可能用定义的算法提取原始字体文件。这种做法是否满足具体字体授权的要求，留给签约双方解决。
+为这些资源提供数字版权管理或者实施系统超出了本文的讨论范围。本节只是定义了一个混淆的方法，使得OCF的最终接受人需要做些额外的工作才能够访问模糊过的资源。  
+请注意本规范或IDPF没有说这种做法构成加密，也不保证资源不会被侵犯版权。不过，IDPF希望这个算法能够满足那些供应商的绝大多数。这些供应商要求某种程度的保证，不至于解压容器包就把他们的资源提走了。  
+在字体的情形下，主要的使用场景是模糊。设计的机制只是给没有意识到字体授权细节的人设一个障碍，没办法阻止死心塌地的用户取得字体的完全访问。对于给定的OCF容器，有可能用定义的算法提取原始字体文件。这种做法是否满足具体字体授权的要求，留给签约双方解决。  
 
-##Obfuscation Algorithm，模糊算法  
+##Obfuscation Key，模糊密钥  
 
-用来模糊字体文件的算法，是修改字体文件中的前1040字节（1KB）。万一该文件是小于1040字节，那么整个文件将被修改。该算法的密钥按照[Obfuscation Key]( http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)的说明生成。为了模糊原始数据，对原始文件的第一个字节执行逻辑异（即XOR）运算。密钥的第一个字节存储为嵌入字体文件的第一个字节。对源和密钥的下一个字节重复这一过程，直到密钥中的所有字节用完为止。在此，从密钥的第一个字节和源文件的21字节起继续这个过程。一旦1040个字节都按照这种方式编码（或到达eof），在源文件中剩余的数据直接复制到目标文件。这是算法的伪代码：
+模糊算法中使用的密钥取自[默认rendition]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-rendition-default)的[唯一标示符]( http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。  
+必须从这个标识符里删除所有根据[XML]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refXML)规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A。  
+由此得到的字符串，应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定生成一个UTF-8的SHA-1摘要。这个摘要直接用作算法的密钥。  
 
+##Obfuscation Key，模糊算法  
+
+用来模糊资源的算法，包括修改字体文件中的前1040字节（~1KB）。万一该文件是小于1040字节，那么整个文件将被修改。  
+为了模糊原始数据，对原始文件的第一个字节和[模糊密钥]( http://www.idpf.org/epub/301/spec/epub-ocf.html#obfus-keygen)的第一个字节执行逻辑异（即XOR）运算，得到的结果存储为嵌入资源的第一个字节。  
+对源和密钥的下一个字节重复这一过程，直到密钥中的所有字节用完为止。在此，从密钥的第一个字节和源文件的21字节起继续这个过程。一旦1040个字节都按照这种方式编码（或到达eof），在源文件中剩余的数据直接复制到目标文件。  
+资源的模糊必须在它们被压缩放到OCF容器之前。请注意，由于模糊不是加密，这个要求并不违反[Encryption – META-INF/encryption.xml]( http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-metainf-encryption.xml)里面的那个加密之前要压缩它们的要求。  
+	  下面的伪代码示例模糊算法：   
 ```
-set source to font file
+set ocf to OCF container file
+set source to file
 set destination to obfuscated file
-set keyData to key for font
+set keyData to key for file
 set outer to 0
 while outer < 52 and not (source at EOF)
     set inner to 0
@@ -541,15 +553,14 @@ end while
 if not (source at EOF) then
     read source to EOF
     write result of read to destination
-end if 
-
+end if
+Deflate destination
+store destination as source in ocf
 ```            
 
 为了取回原始字体数据，只需要把过程倒过来。即，源文件变成了模糊后的数据，目标文件将包含原字体数据。  
-
-##Generating the Obfuscation Key，生成模糊密钥  
-
-模糊算法中使用的密钥取自容器里出版物的唯一标识符。这是EPUB3.0规范要求的，详见唯一标识符[Unique Identifier](http://www.idpf.org/epub/301/spec/epub-ocf.html#gloss-unique-identifier)。为了生成密钥，包含在容器中的所有出版物的唯一标识符必须按照出版物出现在container.xml的顺序串接起来，并且在每个标识符之间插入一个空格（Unicode代码：U+0020）。生成此字符串之前，必须从各个标识符里删除所有根据XML规范1.0第2.3节定义的空白字符。尤其是Unicode代码的U+0020，U+0009，U+000D和U+000A必须从各个标识符里剥离，才能够被添加到由空格分隔的字符串。应该按照Secure Hash Standard（[SHA-1]( http://www.idpf.org/epub/301/spec/epub-ocf.html#refSHA1)）的规定为此字符串的UTF-8表达生成一个SHA-1摘要。然后本小结直接用作[Obfuscation Algorithm]()所描述的算法密钥。  
+	 注意   
+	 在EPUB3.0.1之前，字体模糊就被许可，但是没有规定模糊和压缩的顺序。结果就是，解压去模糊之后有可能遇到不合适的字体。在此情况下，在解开之前就去模糊有可能返回合适的字体。对这样的回收法的支持，不做硬性要求。原因在于，一方面它和本规范不相符，可是当需要总体支持EPUB3的时候，又不得不考虑。  
 
 ##Specifying Obfuscated Resources，指定模糊资源   
 
