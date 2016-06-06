@@ -132,7 +132,7 @@ URI使用海军蓝单格字体。
 ##Content Conformance，内容合规  
 
 › OCF抽象容器必须满足定义在[OCF Abstract Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#sec-container-abstract)的约束。
-
+	
 › OCF ZIP容器(也称之为EPUB容器)必须满足定义在[OCF ZIP Container](http://www.idpf.org/epub/301/spec/epub-ocf.html#physical-container-zip)的约束。
 
 ##Reading System Conformance，阅读系统合规   
@@ -817,11 +817,11 @@ OCF文件是基于ZIP存档格式的容器技术。它是用来封装EPUB出版�
 OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格式的二进制文件。  
 
 '''Security considerations 安全考虑:'''  
+
 读取OCF文件的所有处理器都应严格检查所提取数据的大小和有效性。  
 
 此外，由于能够嵌入OCF文件的内容类型的多样性，有可能application/epub+zip描述的内容已超出这里所描述的安全隐患。然而，只有在处理器识别和   
 处理这些额外内容，或那些内容被分派到其它处理器做进一步处理的情况下，才有可能出现潜在的安全问题。在这种情况下，它们将超出本注册文件的范畴。  
-
 适用于[application/zip](http://www.iana.org/assignments/media-types/application/zip)的安全考虑也适用于OCF文件。  
 
 '''Interoperability considerations 交互操作性考虑:'''  
@@ -829,7 +829,8 @@ OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格�
 
 '''Published specification 已出版的规范:'''   
 
-本媒体类型注册用于开放容器格式（OCF），如EPUB Open Container Format（OCF）3.0所描述的，位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
+本媒体类型注册用于开放容器格式（OCF），如EPUB Open Container Format（OCF）3.0所描述的，位于http://www.idpf.org/epub/30/spec/epub30-ocf.html。  
+EPUB OCF 规范3.0版取代2.0.1版规范，后者在：http://www.idpf.org/doc_library/epub/OCF_2.0.1_draft.doc，它也使用application/epub+zip媒体类型。  
 
 '''Applications which use this media type使用本媒体类型的应用:'''  
 ```
@@ -859,7 +860,8 @@ OCF文件是ZIP(http://www.iana.org/assignments/media-types/application/zip)格�
 
 Fragment Identifiers，碎片标识符:  
 
-IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义落实到application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
+IDPF在http://idpf.org/epub/linking/ 维护有链接方案（linking schemes）注册表。部分方案定义   
+落实到application/epub+zip 和 application/oebps-package+xml文件的常用片段标识符。  
 
 更多信息的联系人、电子信箱：  
 
