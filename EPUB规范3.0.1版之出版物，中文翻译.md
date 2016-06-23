@@ -21,7 +21,7 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 
 本节是说明信息
 
-本规范，即EPUB出版物3.0.1规范，为EPUB®3定义出版级语义和合规要求，包括描述对[rendition(渲染)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition ) 如何进行处理的[包文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-package-document)格式，以及该文件与其它[出版物资源](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt-or-foreign)该如何进行关联的规则, 以创建一个合规的EPUB出版物。
+本规范，即EPUB出版物3.0.1规范，为EPUB®3定义出版级语义和合规要求，包括描述对[rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition ) 如何进行处理的[包文件](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-package-document)格式，以及该文件与其它[出版物资源](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt-or-foreign)该如何进行关联的规则, 以创建一个合规的EPUB出版物。
 
 本规范是构成EPUB3的一组相关规范中的一个，EPUB3是用于以XML和Web标准为基础的数字出版物进行交换和传递格式的第三次重大修订。它的阅读、理解不能离开构成EPUB3的其它规范： 
 
@@ -30,86 +30,85 @@ Copyright © 2010-2013 International Digital Publishing Forum™，EPUB乃IDPF�
 *   [EPUB 3.0.1 开放容器格式（OCF）](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)，为了封装一组相关的资源到一个单一文件（ZIP）的[EPUB容器](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)，对格式和处理模型进行定义。  
 *   [EPUB 3.0.1 媒体叠加](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)，为同步文本和音频定义格式以及处理模型。  
 
-本规范取代[EPUB出版物规范3.0]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications30)。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Changes)了解本规范及其前身之间的差异。
+本规范取代[EPUB出版物规范3.0](http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications30)。请参阅[EPUB3Changes](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUB3Changes)了解本规范及其前身之间的差异。
 
 ## Terminology 术语  
 
 #### EPUB Publication(EPUB出版物)
 
-打包在[EPUB Container(EPUB容器)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范]( http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。
+打包在[EPUB Container(EPUB容器)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里的含有一个或者多个[Rendition(渲染)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)的集合，符合本规范及其[配套规范](http://www.idpf.org/epub/301/spec/epub-publications.html#sibling-specs)。  
 
 #### Rendition(渲染)  
-逻辑文件的一个实体，由一组相互关联的资源组成，表达对某个EPUB出版物的特定处理。
+逻辑文件的一个实体，由一组相互关联的资源组成，表达对某个EPUB出版物的特定处理。  
  
 #### Default Rendition(默认渲染)   
-[Container – META-INF/container.xml]( Container – META-INF/container.xml)  [OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)文件里第一个rootfile元素里所列的Rendition。  
-.
+[Container – META-INF/container.xml](Container – META-INF/container.xml)  [OCF301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)文件里第一个rootfile元素里所列的Rendition。  .
 
 #### Publication Resource(出版物资源) 
 
-包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）]( Package Document)、[EPUB内容文件（Content Documents）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
+包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）](Package Document)、[EPUB内容文件（Content Documents）](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
 
-除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)另有规定）。   
+除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)另有规定）。   
 
 不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
-(例如，由[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的)。
+(例如，由[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的)。
 
 #### Foreign Resource，外来资源 
-[核心媒体类型]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)之外的资源。外来资源至少需要一个fallback（备选方案），定义见[Restrictions and Fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)。
+[核心媒体类型](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)之外的资源。外来资源至少需要一个fallback（备选方案），定义见[Restrictions and Fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)。
 
 #### Core Media Type Resource，核心媒体类型资源 
-核心媒体[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型的出版物资源，可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
+核心媒体[Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型的出版物资源，可以不加[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
 
 #### EPUB Content Document，EPUB内容文件 
 
-符合EPUB内容文件定义之一([XHTML]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg))的出版物资源。
-EPUB内容文件是核心媒体[Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型资源，因此可以不加[fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
+符合EPUB内容文件定义之一([XHTML](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg))的出版物资源。
+EPUB内容文件是核心媒体[Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型资源，因此可以不加[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。
 
 #### XHTML Content Document，XHTML内容文件 
 
-符合[HTML5]( http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件。
+符合[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件。
 
-XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。
+XHTML内容文件使用HTML5的[XHTML syntax](http://www.w3.org/TR/html5/Overview.html#the-xhtml-syntax)语法。  
 
 #### SVG Content Document，SVG内容文件 
-符合[SVGContent Document]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。
+符合[SVGContent Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里所列明之限制的EPUB内容文件。  
 
 #### EPUB Navigation Document，EPUB导航文件 
-专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。
+专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。  
 
 #### Scripted Content Document，脚本内容文件 
-包含脚本的EPUB内容文件([Scripted Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content))，或包含[HTML5 forms]( http://www.w3.org/TR/html5/Overview.html#forms)元素的XHTML内容文件。
+包含脚本的EPUB内容文件([Scripted Content Document](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content))，或包含[HTML5 forms](http://www.w3.org/TR/html5/Overview.html#forms)元素的XHTML内容文件。
 
-更多信息请参[Scripted Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。
+更多信息请参[Scripted Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-scripted-content) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。
 
 #### Top-level Content Document，顶级内容文件 
-直接由[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助[fallback chain]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
+直接由[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-spine)引用的EPUB内容文件，不论是直接引用还是借助[fallback chain](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest) （[Publications301](http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
 
 #### Fixed-Layout Document，固定格式文件
-由spine直接引用而来的EPUB内容文件，这包文件里已经赋值为pre-paginated。 规定见[The rendition:layout Property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout) （[Publications301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
-在[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)里，规定有用于渲染固定格式文件的尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。  
+由spine直接引用而来的EPUB内容文件，这包文件里已经赋值为pre-paginated。 规定见[The rendition:layout Property](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout) （[Publications301](http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）。  
+在[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)里，规定有用于渲染固定格式文件的尺寸（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）。  
 
 #### Synthetic Spread 合成铺展  
 相邻的两页同时展现这一个设备屏幕。   
 
-#### Core Media Type，核心媒体类型 
-一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)。   
+#### Core Media Type，核心媒体类型  
+一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)。   
 
 #### Package Document，包文件 
-如[Package Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents)所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。
+如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents)所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。  
  
 #### Unique Identifier，唯一识别符 
-唯一识别符是EPUB出版物的主要识别符，由[unique-identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
+唯一识别符是EPUB出版物的主要识别符，由[unique-identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
 
-唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。 
+唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。  
 
 #### Release Identifier，版本识别符 
 版本识别符允许EPUB出版物的任何实例能够和其它的相对比，以确定它们是否完全相同，还是同一个布置的不同版本，抑或不相干。 
-更多信息请参[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)。
+更多信息请参[Release Identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)。
 
 #### Manifest，仓单 
 所有出版物资源的列表，它们构成某个EPUB出版物的规定rendition。
-更多信息请参[Manifest]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)。  
+更多信息请参[Manifest](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)。  
 
 #### Spine，书脊 
 出版物资源--EPUB内容文件就是典型例子--的有序列表，代表出版物的给定rendition的默认阅读顺序。
@@ -117,18 +116,18 @@ XHTML内容文件使用HTML5的[XHTML syntax]( http://www.w3.org/TR/html5/Overvi
 
 #### Media Overlay Document，媒体叠加文件 
 
-属于XML文件，它把XHTML内容文件（[XHTML Content Document]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays301)。
+属于XML文件，它把XHTML内容文件（[XHTML Content Document](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)）与事先录制的旁白声频相关联，以便同步播放，定义在[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays301)。
 
 #### Text-to-Speech (TTS)，文本到语音 
 使用合成声音对EPUB出版物的文本内容进行处理。
 
 #### EPUB Style Sheet (or Style Sheet)，EPUB样式表 
 
-是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。
+是符合[EPUB Style Sheets](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)所定义的CSS样式表。
 
 #### Viewport，视口 
 
-EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户[User]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。
+EPUB阅读系统的一个区域，通过它EPUB出版物可视化地呈现给用户[User](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-user)。
 
 #### CSSViewport，CSS视口 
 能够显示CSS样式化内容的视口。
@@ -188,7 +187,7 @@ CAUTION，警告
 说明性的警告语放在带“警告”标题的红色方框里。 
 
 ## 合规声明  
-本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119]( http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC2119)的描述进行解读。。
+本文件的关键字"MUST"、"MUST NOT"、"REQUIRED"、"SHALL"、"SHALL NOT"、"SHOULD"、"SHOULD NOT"、"RECOMMENDED"、"MAY"和"OPTIONAL"（“必须”，“不可”，“要求”，“应该”，“不要”，“应该”，“不应该”，“推荐”，“可能”，和“可选”）应该按照[RFC2119](http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC2119)的描述进行解读。。
 
 本规范的所有章节，除标有“本节为说明内容”的，都是规范性的。给章节、附录加的说明状态适用于它们包含的所有内容和小节。
 
@@ -204,67 +203,67 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 ### All Publication Resources，所有的出版资源   
 
-所有出版资源都必须在包文件里加以列明（按照[manifest]()里面的定义）,符合对核心媒体类型和备选的约束（[Core Media Types and Fallback]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)），并按照[出版物资源位置（Publication Resource Locations]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)）的规定加以定位。  
+所有出版资源都必须在包文件里加以列明（按照[manifest]()里面的定义）,符合对核心媒体类型和备选的约束（[Core Media Types and Fallback](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)），并按照[出版物资源位置（Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)）的规定加以定位。  
 
 ### Package Document，包文件 
 
-它必须包含正好一个包文件，符合[Package Document — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-content-conf)定义的内容要求。  
+它必须包含正好一个包文件，符合[Package Document — Content Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-content-conf)定义的内容要求。  
 
 ### Content Document，内容文件 
 
-它必须至少包含一个EPUB内容文件，与定义在[EPUB Content Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
+它必须至少包含一个EPUB内容文件，与定义在[EPUB Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-contentdocs)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
 
 ### EPUB Navigation Documents, 导航文档   
 
-它必须至少包含一个EPUB导航文件，与定义在[EPUB Navigation Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-content-conf)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
+它必须至少包含一个EPUB导航文件，与定义在[EPUB Navigation Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav-content-conf)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
 
 ### EPUB Style Shetts，的样式表  
 
-它可能包含零个或多个EPUB的样式表，与定义在[EPUB Style Sheets — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-content-conf)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
+它可能包含零个或多个EPUB的样式表，与定义在[EPUB Style Sheets — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-content-conf)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
 
 ### EPUB Pronunciation Lexicons，EPUB语音词典 
 
-它可能包含零个或多个PLS文件，与定义在[PLS Documents — Content Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
+它可能包含零个或多个PLS文件，与定义在[PLS Documents — Content Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls-conf-content)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的内容要求相符。  
 
 ### MediaOverlay Documents，媒体叠加文件  
 
-它可能包含零个或多个媒体叠加文件（[Media Overlay Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)），与定义在[Media Overlay Documents]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)的内容要求相符。  
+它可能包含零个或多个媒体叠加文件（[Media Overlay Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)），与定义在[Media Overlay Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)的内容要求相符。  
 
 ### Additional Publication Resources，额外的出版资源 
 
-除了上面列出的，它可能还包含零个或更多的出版资源，其中每一个必须符合[All Publication Resources]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conformance-all)的要求。  
+除了上面列出的，它可能还包含零个或更多的出版资源，其中每一个必须符合[All Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-epub-content-conformance-all)的要求。  
 
 ### Container，容器 
 
-它必须按照[OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义打包在一个EPUB容器[EPUBContainer]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里面。  
+它必须按照[OCF301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义打包在一个EPUB容器[EPUBContainer](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)里面。  
 
 ## Reading System Conformance 阅读系统合规条件  
 
-一个阅读系统[EPUB Reading System]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-epub-reading-system)必须满足以下所有指标：  
+一个阅读系统[EPUB Reading System](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-epub-reading-system)必须满足以下所有指标：  
 ### EPUB3处理 
-*   必须按照[OCF301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义处理EPUB容器；
-*   必须按照[Package Document — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-rs-conf)的定义处理包文件，并且遵守在包文件里表达的所有展示逻辑（比如：阅读顺序、备选链和绑定、页面方向和固定格式）；
+*   必须按照[OCF301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF3)的定义处理EPUB容器；
+*   必须按照[Package Document — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-rs-conf)的定义处理包文件，并且遵守在包文件里表达的所有展示逻辑（比如：阅读顺序、备选链和绑定、页面方向和固定格式）；
 *   遇到同一个唯一标识符的两个不同EPUB出版物的时候，不能够出现灾难性的失败；
 *   除非是本节所说的有条件行为，它必须支持所有的核心媒体类型资源；
-*   它可能支持任意一组外来资源，并且必须按照[Restrictions and Fallbacks]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)的定义给没有支持的外来资源布置fallbacks；
-*   必须按照[XHTML Content Documents — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-rs) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理XHTML内容文件；
-*   必须按照[SVG Content Documents — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-rs-conf) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理SVG内容文件；
-*   如果有CSS视口，必须支持按照[EPUB Style Sheets — Reading System Conformance]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-rs-conf) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义对XHTML内容文件的可视化处理；
-*   如果有处理光栅图像的能力，它必须支持[raster image Core Media Types]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
-*   如果有处理矢量图像的能力，它必须支持[vector image Core Media Types]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
-*   如果有处理预录音频的能力，它必须支持[MP3 audio Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp3)；应该支持[MP4 audio Core Media Type]( http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp4-aac)和，并且应该支持媒体叠加（[MediaOverlays301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）；
-*   如果支持TTS处理，它必须支持[PLS Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)），[EPUB CSS Profile]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的CSS3语音特色，以及XHTML内容文件的的[SSML attributes ]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib) （[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）；
-*   必须支持EPUB正典碎片标识符[EPUBCFI]( http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBCFI)链接方案，并可以支持[EPUB Linking Scheme Registry]( http://www.idpf.org/epub/linking/)定义的其它链接方案。  
+*   它可能支持任意一组外来资源，并且必须按照[Restrictions and Fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)的定义给没有支持的外来资源布置fallbacks；
+*   必须按照[XHTML Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-conf-rs) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理XHTML内容文件；
+*   必须按照[SVG Content Documents — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-svg-rs-conf) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义处理SVG内容文件；
+*   如果有CSS视口，必须支持按照[EPUB Style Sheets — Reading System Conformance](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css-rs-conf) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的定义对XHTML内容文件的可视化处理；
+*   如果有处理光栅图像的能力，它必须支持[raster image Core Media Types](http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
+*   如果有处理矢量图像的能力，它必须支持[vector image Core Media Types](http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-grp-image)；
+*   如果有处理预录音频的能力，它必须支持[MP3 audio Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp3)；应该支持[MP4 audio Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#cmt-mp4-aac)和，并且应该支持媒体叠加（[MediaOverlays301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）；
+*   如果支持TTS处理，它必须支持[PLS Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-pls) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)），[EPUB CSS Profile](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的CSS3语音特色，以及XHTML内容文件的的[SSML attributes ](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-ssml-attrib) （[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）；
+*   必须支持EPUB正典碎片标识符[EPUBCFI](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBCFI)链接方案，并可以支持[EPUB Linking Scheme Registry](http://www.idpf.org/epub/linking/)定义的其它链接方案。  
 
 >   注意  
 
->   建议阅读系统至少支持[H.264]( http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8]( http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。    
+>   建议阅读系统至少支持[H.264](http://www.idpf.org/epub/301/spec/epub-publications.html#refH264)的和[VP8](http://www.idpf.org/epub/301/spec/epub-publications.html#refVP8)视频编解码器其中的一个，但是这不作为合规的要求。    
 
 >   内容创作者和阅读系统开发人员在决定按照某个（或二个）格式来采用或实施视频的时候，应考虑带宽、播放质量、技术使用版税要求等因素。  
    
 
 ### 向后（Backward）兼容 
-应该按照[OPF2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOPF2)、[OPS2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOPS2)和[OCF2]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF2)定义的处理EPUB2出版物。  
+应该按照[OPF2](http://www.idpf.org/epub/301/spec/epub-publications.html#refOPF2)、[OPS2](http://www.idpf.org/epub/301/spec/epub-publications.html#refOPS2)和[OCF2](http://www.idpf.org/epub/301/spec/epub-publications.html#refOCF2)定义的处理EPUB2出版物。  
 对于某个EPUB出版物的任意给定Rendition，即使其包文件的version属性低于3，甚至是没有version属性值，也必须尝试加以处理。  
 
 ### 向前（forward）兼容  
@@ -272,13 +271,13 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
  
 ### XML处理   
 
-必须是[non-validating processor]( http://www.w3.org/TR/xml/#proc-types)(合规的非验证处理器)[ XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)；  
+必须是[non-validating processor](http://www.w3.org/TR/xml/#proc-types)(合规的非验证处理器)[ XML](http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)；  
 
-必须是按照[XMLNS]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)定义的合规处理器（[conformant processor]( http://www.w3.org/TR/REC-xml-names/#ProcessorConformance)）；  
+必须是按照[XMLNS](http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)定义的合规处理器（[conformant processor](http://www.w3.org/TR/REC-xml-names/#ProcessorConformance)）；  
 
-必须支持xml-stylesheet处理指令[ASSOCSS]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLStylesheets)，有可能支持其它的处理指令；  
+必须支持xml-stylesheet处理指令[ASSOCSS](http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLStylesheets)，有可能支持其它的处理指令；  
 
-必须是由[XML Base]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLBase)定义的合规应用。  
+必须是由[XML Base](http://www.idpf.org/epub/301/spec/epub-publications.html#refXMLBase)定义的合规应用。  
 
 >     注意  
 >     一个合规的阅读系统不必是一个专门的程序或设备，但可以作为一个发布的系统存在。  
@@ -309,11 +308,11 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 
 它必须满足在[XML Conformance ](http://idpf.org/epub/301/spec/epub-publications.html#sec-xml-constraints)里为XML文档定义的合规约束；  
 
-它必须适用于包文件方案[Appendix A, Package Document Schema]( http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema)， 并符合[Package Document Definition]( http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里列出的关于内容合规的全部约束。  
+它必须适用于包文件方案[Appendix A, Package Document Schema](http://idpf.org/epub/301/spec/epub-publications.html#app-package-schema)， 并符合[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里列出的关于内容合规的全部约束。  
 
 文件（File）属性  
 包文件的文件名应该使用.opf扩展名。  
-包文件具有MIME媒体类型application/oebps-package+xml [RFC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。
+包文件具有MIME媒体类型application/oebps-package+xml [RFC4839](http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。
 
 ## 阅读系统合规条件  
 
@@ -322,14 +321,14 @@ EPUB出版物的每个Rendition（渲染）必须满足以下所有指标：
 处理(processing)  
 
 \>它对包文件的处理必须与[Package Document Definition](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-def)里说明的所有约束相一致。  
-\>它应该按照[General Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。   
-\>它必须按照[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
-\>对于使用rendition:layout属性加以表达的[fixed layouts]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
-\>它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
+\>它应该按照[General Properties](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-layout-general) 所说的处理元数据表达。   
+\>它必须按照[Fixed-Layout Properties](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所说的处理固定格式元数据。   
+\>对于使用rendition:layout属性加以表达的[fixed layouts](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)，它必须按照[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)的规定处理尺寸（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）  
+\>它必须忽略和布局表达相关的那些归属（proprietary）元数据，假如它们在行为上和[Fixed-Layout Properties](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-fxl)所规定的属性语义相冲突的话。  
 
 ## 包文件定义  
 
-除非另外有说明，本节定义的所有元素[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)都在http://www.idpf.org/2007/opf 命名空间[XMLNS](http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)。
+除非另外有说明，本节定义的所有元素[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)都在http://www.idpf.org/2007/opf 命名空间[XMLNS](http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)。
 
 ### package元素  
 package元素是包文件的根容器，它给Rendition封装元数据和资源信息。  
@@ -351,18 +350,18 @@ package元素是包文件的根容器，它给Rendition封装元数据和资源�
 
 >    prefix [可选]   
 >        本规范没有保留对前缀的声明机制。  
-        详情请看[he prefix Attribute]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。  
+        详情请看[he prefix Attribute](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)。  
 
 >    xml:lang [可选]  
-        指定使用内容的语言和运载元素以及子元素的属性值，见[XML]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。   
+        指定使用内容的语言和运载元素以及子元素的属性值，见[XML](http://www.idpf.org/epub/301/spec/epub-publications.html#refXML)2.12节的定义[Language Identification](http://www.w3.org/TR/REC-xml/#sec-lang-tag)。   
 
 >    dir [可选]  
 >        指定内容的基本文本方向和运载元素以及子元素的属性值。 
->        按[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向优先级高于本属性。
+>        按[Unicode](http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向优先级高于本属性。
 >        许可值为ltr(从左到右)或rtl（从右到左）。  
 
 >    id [可选]
-        本元素的ID[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，在全文内部必须唯一。  
+        本元素的ID[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)，在全文内部必须唯一。  
 
 >    内容模式   
 
@@ -396,9 +395,9 @@ metadata元素为给定的Rendition封装元数据信息。
 
 >     
 
-要求出版物的每个Rendition必须包含的最少元数据，其构成是[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)（Dublin Core Metadata Element Set）的三个元素——[title]( http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier), [identifier]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier)和[language]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage)——以及[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)（DCMI Metadata Terms）的[modified]( http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date)属性。一个最小元数据组、但完整的出版物实例请看节尾的[例子](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples)。
+要求出版物的每个Rendition必须包含的最少元数据，其构成是[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)（Dublin Core Metadata Element Set）的三个元素——[title](http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcidentifier), [identifier](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dcidentifier)和[language](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-opf-dclanguage)——以及[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)（DCMI Metadata Terms）的[modified](http://idpf.org/epub/301/spec/epub-publications.html#last-modified-date)属性。一个最小元数据组、但完整的出版物实例请看节尾的[例子](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-elem-examples)。
 
-另外的可选元数据使用[DCMES optional elements]( http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcmes-optional)和[meta](http://idpf.org/epub/301/spec/epub-publications.html#sec-meta-elem)元素加以表达。  
+另外的可选元数据使用[DCMES optional elements](http://idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcmes-optional)和[meta](http://idpf.org/epub/301/spec/epub-publications.html#sec-meta-elem)元素加以表达。  
 
 例子：
 
@@ -419,7 +418,7 @@ metadata元素为给定的Rendition封装元数据信息。
 
 ### DCMES的 identifier元素   
 
-[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的identifier元素含有与EPUB出版物的给定Rendition相关的单个识别符，例如：UUID、DOI、ISBN或ISSN。  
+[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的identifier元素含有与EPUB出版物的给定Rendition相关的单个识别符，例如：UUID、DOI、ISBN或ISSN。  
 
 >     元素名称  
 
@@ -458,9 +457,9 @@ metadata元素为给定的Rendition封装元数据信息。
 </package>   
 ```
 
-本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同EPUB出版物的不同版本）。Rendition一经修改，就必须包含一个新的[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)。  
+本规范把EPUB出版物的唯一标识符与唯一指定其某个版本的标识符加以区分（即，能够区分相同EPUB出版物的不同版本）。Rendition一经修改，就必须包含一个新的[last modified date](http://www.idpf.org/epub/301/spec/epub-publications.html#elemdef-meta)。  
 
-要确定一个打包出版物的特定版本，可以通过结合唯一识别符和Rendition的最后修改日期的方法构造一个发行标识符（[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)）。关于发行标识符的语义和要求的详细信息，请参阅[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)   
+要确定一个打包出版物的特定版本，可以通过结合唯一识别符和Rendition的最后修改日期的方法构造一个发行标识符（[Release Identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)）。关于发行标识符的语义和要求的详细信息，请参阅[Release Identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-release-identifier)   
 
 Rendition不同，标示符也得要不同。  
 
@@ -468,7 +467,7 @@ Rendition不同，标示符也得要不同。
 
 阅读系统在处理元素值之前，必须按照XML规范的定义去掉值前后的空白。  
 
-要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[identifier-type]( http://idpf.org/epub/301/spec/epub-publications.html#identifier-type)属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。  
+要确定一个identifier是否符合某个建立的系统，或者已获发行人的许可，阅读系统应该解析属性的值。如果从这个值不能确定构造，或可能导致模糊的结果，作者可以通过加[identifier-type](http://idpf.org/epub/301/spec/epub-publications.html#identifier-type)属性来增加精度，以便于阅读系统识别。加过之后，identifier-type属性优先级高于identifier解析值。  
 
 下例说明怎样利用identifier-type属性把identifier另标为一个DOI。  
 
@@ -482,10 +481,10 @@ Rendition不同，标示符也得要不同。
 ```
 本规范不要求或背书各标识符必须使用何种具体的构造，也不在属性定义之外对identifier-type标识符强加限制或要求。 
 
-当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用DCMES 的[source]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素加以表明。  
+当EPUB出版物来自另一个出版物的时候，源出版物的标识符可以放在出版物的元数据，而且必须用DCMES 的[source](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素加以表明。  
 
 ### DCMES title元素    
-[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的title元素代表为EPUB出版物命名的实例。  
+[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)的title元素代表为EPUB出版物命名的实例。  
 
 >     元素名称  
 
@@ -513,14 +512,14 @@ Rendition不同，标示符也得要不同。
 
 >           为内容、为携带元素及子元素的属性值指定基本文本方向。  
 
-本属性让位于使用[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
+本属性让位于使用[Unicode](http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
 
 >           许可值为ltr（从左到右）或rtl。  
 
 >     内容模式： 
    文本  
 
-每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要把[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性[附加上]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)用以指明title的类型(例如，作品的主标题、小标题等等)。
+每个metadata部分都必须有一个含有出版物名称的title元素。允许有多个title元素，但要把[title-type](http://idpf.org/epub/301/spec/epub-publications.html#title-type)属性[附加上](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)用以指明title的类型(例如，作品的主标题、小标题等等)。
 
 下例说明如何指明各种不同的标题。
 ```
@@ -638,14 +637,14 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 >       id[可选]  
 
-本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#ref)），必须全文唯一。  
+本元素的ID（[XML](http://idpf.org/epub/301/spec/epub-publications.html#ref)），必须全文唯一。  
 
 >     内容模式  
 
 >        文本
 
 
-每个Rendition的metadata部分都必须有至少一个language元素，其值符合[RFC5646]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。  
+每个Rendition的metadata部分都必须有至少一个language元素，其值符合[RFC5646](http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。  
 
 下例表示出版物是美式英语。  
 
@@ -658,14 +657,14 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 ```
 
-对多国文字的出版物，可以有另外的language元素，但是每个元素的值必须符合[RFC5646]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。  
+对多国文字的出版物，可以有另外的language元素，但是每个元素的值必须符合[RFC5646](http://idpf.org/epub/301/spec/epub-publications.html#refRFC5646)。  
 不同Rendition的language可以不同。  
 
 阅读系统在处理元素值之前，必须按照XML规范中的定义去掉值前后的空白。  
 
 ### DCMES 的可选元素   
 
-[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。  
+[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素组除前面定义的identifier、language和title之外的所有其它元素，划定为可选。这些元素全部符合下面的一般规定。  
 
 >     元素名称  
 
@@ -683,7 +682,7 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 >       id[可选]  
 
-本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
+本元素的ID（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
 
 >       xml:lang*[可选]  
 
@@ -705,7 +704,7 @@ DCMES的language元素定义给定Rendition内容的语言。
 
 不同的rendition可以有不同的可选元数据。  
 
-所有的[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)可选元素的值必须至少一个字符长度。 
+所有的[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)可选元素的值必须至少一个字符长度。 
 
 阅读系统在处理元素值之前，必须按照XML规范中定义的去掉值前后的空白。  
 
@@ -732,7 +731,7 @@ creator元素用于表示人、机构等的名称，他们对出版物内容的�
 </metadata>  
 ```
 
-creator元素应该包含作者的名称，因为阅读系统将把它显示给用户。可以添加file-as属性来包括正规化的名称，并且用[alternate-script]( http://idpf.org/epub/301/spec/epub-publications.html#alternate-script)属性来表示在另外一语言或脚本里的作者名称。  
+creator元素应该包含作者的名称，因为阅读系统将把它显示给用户。可以添加file-as属性来包括正规化的名称，并且用[alternate-script](http://idpf.org/epub/301/spec/epub-publications.html#alternate-script)属性来表示在另外一语言或脚本里的作者名称。  
 
 下例说明作者名称的可以用来处理或渲染不同方式。  
 
@@ -771,9 +770,9 @@ creator元素应该包含作者的名称，因为阅读系统将把它显示给�
 
 DCMES date元素  
 
-date元素只能够用于定义EPUB出版物的出版日期。出版日期不同于[last modified date]( http://www.idpf.org/epub/301/spec/epub-publications.html#last-modified-date)(Rendition的最后修改的时间), 后者应该使用[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。  
+date元素只能够用于定义EPUB出版物的出版日期。出版日期不同于[last modified date](http://www.idpf.org/epub/301/spec/epub-publications.html#last-modified-date)(Rendition的最后修改的时间), 后者应该使用[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。  
 
-建议日期字符串要符合[ISO8601](http://www.idpf.org/epub/301/spec/epub-publications.html#refISO8601)，尤其是W3C的[Date and Time Formats]( http://www.idpf.org/epub/301/spec/epub-publications.html#refDateTime)格式。这些字符串机器和人都可以阅读。  
+建议日期字符串要符合[ISO8601](http://www.idpf.org/epub/301/spec/epub-publications.html#refISO8601)，尤其是W3C的[Date and Time Formats](http://www.idpf.org/epub/301/spec/epub-publications.html#refDateTime)格式。这些字符串机器和人都可以阅读。  
 
 下例说明出版物日期。  
 
@@ -785,7 +784,7 @@ date元素只能够用于定义EPUB出版物的出版日期。出版日期不同
 </metadata>  
 ```
 
-其它的日期应该用[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)词汇里面的专门日期属性进行表达。   
+其它的日期应该用[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)词汇里面的专门日期属性进行表达。   
 
 出版物日期对出版物的所有实例有可能是共同的，也有可能随实例改变（例如，出版物按照需要生成）。  
 
@@ -794,7 +793,7 @@ date元素只能够用于定义EPUB出版物的出版日期。出版日期不同
 DCMES source元素  
 
 source元素只能够用来指定出版物源的识别符，本EPUB出版物由它而来。  
-当一个Rendition含有页面标示符—使用来自EPUB Structural Semantics Vocabulary[StructureVocab](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBStructureVocab)的[pagebreak]( http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性--的时候，就应该把细化的source-of属性附加到在源分页上做标示的source元素上。  
+当一个Rendition含有页面标示符—使用来自EPUB Structural Semantics Vocabulary[StructureVocab](http://www.idpf.org/epub/301/spec/epub-publications.html#refEPUBStructureVocab)的[pagebreak](http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性--的时候，就应该把细化的source-of属性附加到在源分页上做标示的source元素上。  
 
 下例说明出版物的ISBN标识符以及它所出源的ISBN标识符。  
 
@@ -839,7 +838,7 @@ meta元素提供包含包元数据的一般手段，对包、内容，以及该�
 
 确定由本元素增加的表达或资源。本属性的值必须是相对的IRI[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)，指向它所描述的资源或元素。  
 
-refines元素视被表达的元数据类型是可选的。如果被省略，meta元素定义主表达式[（primary expression)]( http://idpf.org/epub/301/spec/epub-publications.html#primary-expression)。  
+refines元素视被表达的元数据类型是可选的。如果被省略，meta元素定义主表达式[（primary expression)](http://idpf.org/epub/301/spec/epub-publications.html#primary-expression)。  
 
 >       id[可选]
 
@@ -847,7 +846,7 @@ refines元素视被表达的元数据类型是可选的。如果被省略，meta
 
 >       scheme [可选]  
 
-[property]( http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)数据类型的值，表明元素值所出之源。 
+[property](http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)数据类型的值，表明元素值所出之源。 
 
 >        xml:lang[可选]  
 
@@ -857,7 +856,7 @@ refines元素视被表达的元数据类型是可选的。如果被省略，meta
 
 >           为内容、为携带元素及子元素的属性值指定基本文本方向。  
 
-本属性让位于使用[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
+本属性让位于使用[Unicode](http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)确定的固有方向。
 
 >           许可值为ltr（从左到右）或rtl。  
 
@@ -874,10 +873,10 @@ refines元素视被表达的元数据类型是可选的。如果被省略，meta
     次表达式不限于细化主表达式和资源；它们可以用来细化其它的次表达式，由此生成信息链。
 
 >    注意：
->    所有的[DCMES]( http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素都是主表达式，并且允许用meta元素次表达式进行细化。
+>    所有的[DCMES](http://idpf.org/epub/301/spec/epub-publications.html#refDCMES)元素都是主表达式，并且允许用meta元素次表达式进行细化。
 
 
-本规范为property属性保留了一组词汇[reserves a set of vocabularies]( http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，但是任何词汇表的术语，只要是为词汇声明了前缀[prefix is declared]( http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)，都可以使用。
+本规范为property属性保留了一组词汇[reserves a set of vocabularies](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，但是任何词汇表的术语，只要是为词汇声明了前缀[prefix is declared](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)，都可以使用。
 
 scheme属性可以用来识别meta元素值取值的系统或方案。 
 
@@ -895,13 +894,13 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
 如果不认识scheme的属性值，阅读系统就应该把元素的值处理为字符串。
 
 如果meta元素的property属性定义了阅读系统不认识的表达式，就应该忽略所有的meta元素。遇到不认识的表达式的时候，阅读系统不得崩溃。
-为了保证[Rendition Identifier]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-package-identifier)能够构造，metadata元素必须正好包含一个meta元素，为出版物定义一个[DCTERMS]( http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。 
+为了保证[Rendition Identifier](http://idpf.org/epub/301/spec/epub-publications.html#gloss-package-identifier)能够构造，metadata元素必须正好包含一个meta元素，为出版物定义一个[DCTERMS](http://idpf.org/epub/301/spec/epub-publications.html#refDCTERMS)的modified属性。 
 
 还可以另外加modified属性，但是它们必须具有不同的主体(也就是说，它们必须包含refines属性，指向某个元素或资源)。
 
 每个meta元素都必须表达一个值，其长度在空格规范化之后至少是一个字符。 
 
-除非某个单独属性明确定义空格规范化的算法，阅读系统在进一步处理meta元素值之前，必须按照[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)规范裁剪它们前后的空格。 
+除非某个单独属性明确定义空格规范化的算法，阅读系统在进一步处理meta元素值之前，必须按照[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)规范裁剪它们前后的空格。 
  
 例子
 
@@ -961,7 +960,7 @@ scheme属性可以用来识别meta元素值取值的系统或方案。
 
 ### OPF2的meta元素[已废弃]  
 
-[OPF2]( http://idpf.org/epub/301/spec/epub-publications.html#refOPF2)定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2)定义的meta元素已经废弃、被新的meta元素所取代，但可以加为metadata的备选、可重复子元素，用作向前兼容。 
 
 EPUB3阅读系统必须忽略此元素。
 
@@ -981,7 +980,7 @@ link元素用于关联资源和出版物的给定rendition，比如元数据记�
 
 >       href [要求]  
 
-对资源的绝对或相对IRI引用[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
+对资源的绝对或相对IRI引用[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
 
 >       rel [要求]
 
@@ -993,13 +992,13 @@ link元素用于关联资源和出版物的给定rendition，比如元数据记�
  
 >       refines [可选]  
 
-识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI（[RFC3987]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。 
+识别本元素添加的表达或资源。本属性的值必须是指向它所描述的资源或元素的相对IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。 
 
 >       如果refines元素被省略了，表达式用于整个EPUB出版物。  
 
 >       media-type [可选]  
 
-媒体类型[RFC2046]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)，指定本链接所引用的资源类型、格式。 
+媒体类型[RFC2046](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)，指定本链接所引用的资源类型、格式。 
 
 >       内容模式
 
@@ -1009,17 +1008,17 @@ metadata元素可以包含0或多个link元素。
 
 link元素的href属性确定资源的位置——在容器文件里可选——rel属性定义资源的性质(即它与定义在refines属性的出版物或属性的关系)。不需要阅读系统获取这些资源的位置。要了解本规范承认的资源类型清单，请参看[Metadata link Properties](http://idpf.org/epub/301/spec/epub-publications.html#sec-link-rel-values)。 
 
-不得把link元素的href属性所确定的资源列在[manifest]( http://idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)里。
+不得把link元素的href属性所确定的资源列在[manifest](http://idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)里。
 
 link元素引用metadata记录时，如果有冲突，优先采纳定义在包文件metadata元素里面的嵌入元数据。
 
-当引用的资源应用到另一个metadata项，可以附上refines可选项（也就是把XML签名[XML DSIG Core]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE)附加到一个metadata）。在没有这个属性的时候，资源应用到整个出版物。 
+当引用的资源应用到另一个metadata项，可以附上refines可选项（也就是把XML签名[XML DSIG Core](http://idpf.org/epub/301/spec/epub-publications.html#refXMLDSIGCORE)附加到一个metadata）。在没有这个属性的时候，资源应用到整个出版物。 
 
 如果不认识rel属性所定义的资源关系，阅读系统应该忽略这个link元素。 
 
 例子
 
-下例说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[预先定义的前缀（predefined prefix）]( http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，使用了metadata扩展机制[metadata extensibility mechanism]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix)来联系词汇表。   
+下例说明link元素用于关联出版物的三个metadata资源：一个ONIX记录、一个XMP记录和一个到信息网页的link。注意，由于foaf不是[预先定义的前缀（predefined prefix）](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，使用了metadata扩展机制[metadata extensibility mechanism](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-package-prefix)来联系词汇表。   
 
 ```
 <package … prefix="foaf: http://xmlns.com/foaf/spec/">
@@ -1050,7 +1049,7 @@ manifest元素为构成给定Rendition的出版物资源提供一个详细清单
 
 >      id[可选]  
 
-本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
+本元素的ID（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。 
 
 >     内容模式
 
@@ -1077,33 +1076,33 @@ item元素表示出版物资源
 
 >        id[要求]
 
-本元素的ID[（XML）]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。 
+本元素的ID[（XML）](http://idpf.org/epub/301/spec/epub-publications.html#refXML)，必须全文唯一。 
 
 >        href [要求]  
 
-指定本item所描述的出版物资源位置的IRI[（RFC3987）]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
+指定本item所描述的出版物资源位置的IRI[（RFC3987）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)。
 
 >        media-type [要求]
 
-指定本item所描述出版物资源的资源类型、格式[（RFC2046）]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)。
+指定本item所描述出版物资源的资源类型、格式[（RFC2046）](http://idpf.org/epub/301/spec/epub-publications.html#refRFC2046)。
 
 >         fallback [有条件的要求]
 
-为非核心媒体类型定义备选的IDREF[（XML）]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)。
+为非核心媒体类型定义备选的IDREF[（XML）](http://idpf.org/epub/301/spec/epub-publications.html#refXML)。
 
-更多信息请看[Manifest Fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
+更多信息请看[Manifest Fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)。
 
 >           properties [可选]
 
-空格隔开的[property]( http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)值列表。
+空格隔开的[property](http://idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)值列表。
 
-本规范定义的一组属性请看：[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values).
+本规范定义的一组属性请看：[Manifest item Properties](http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values).
 
 >         media-overlay [可选]
 
-IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的媒体叠加文件[ (Media Overlay Document)]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
+IDREF（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），指定本item所描述资源的媒体叠加文件[ (Media Overlay Document)](http://idpf.org/epub/301/spec/epub-publications.html#gloss-media-overlay-document)。
 
-更多信息请看（[MEdiaOverlays301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）之[Packaging]( http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
+更多信息请看（[MEdiaOverlays301](http://www.idpf.org/epub/301/spec/epub-publications.html#refOverlays3)）之[Packaging](http://idpf.org/epub/301/spec/epub-mediaoverlays.html#sec-docs-package)。
 
 >         内容模式
 
@@ -1111,13 +1110,13 @@ IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)）�
 
 manifest里面的每个item元素通过自己的href属性提供的IRI指定一个出版物资源。IRI可以是绝对的，也可以是相当的。对相对IRI，阅读系统在把它们变成绝对IRI时，必须用包文件的IRI作为基础。因此产生的绝对IRI在整个manifest范围内必须是唯一的。
 
-所有的出版物资源，不论是EPUB容器所含的，还是远程的，都必须引自manifest。关于具体媒体类型资源的位置要求，请参看[Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)。
+所有的出版物资源，不论是EPUB容器所含的，还是远程的，都必须引自manifest。关于具体媒体类型资源的位置要求，请参看[Publication Resource Locations](http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)。
 
-由item元素指定的出版物资源，必须符合由media-type属性提供的MIME媒体类型推定出来的适用规范。核心媒体类型（[Core Media Type Resources]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt)）必须使用[EPUB Core Media Types]( http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)指定的媒体类型。
+由item元素指定的出版物资源，必须符合由media-type属性提供的MIME媒体类型推定出来的适用规范。核心媒体类型（[Core Media Type Resources](http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-cmt)）必须使用[EPUB Core Media Types](http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)指定的媒体类型。
 
-所有的外来资源[Foreign Resources]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)都必须按照[Restrictions and Fallbacks]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)定义的提供fallback。
+所有的外来资源[Foreign Resources](http://idpf.org/epub/301/spec/epub-publications.html#gloss-publication-resource-foreign)都必须按照[Restrictions and Fallbacks](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)定义的提供fallback。
 
-所有资源都必须按照[Manifest item Properties]( http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values)里面的定义，通过item元素[properties](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-item-properties)属性来声明适用的元数据。用nav属性声明正好一个item，作为出版物导航文件（[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)）。 
+所有资源都必须按照[Manifest item Properties](http://idpf.org/epub/301/spec/epub-publications.html#sec-item-property-values)里面的定义，通过item元素[properties](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-item-properties)属性来声明适用的元数据。用nav属性声明正好一个item，作为出版物导航文件（[EPUB Navigation Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)）。 
 
 阅读系统必须忽略所有它们不认识的描述性元数据属性。
 
@@ -1179,7 +1178,7 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 </manifest>
 ```
 
-下例说明含有两个外来资源的manifest，因此需要使用[fallback chain mechanism]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)来提供备选内容。fallback链以核心媒体类型结束。 
+下例说明含有两个外来资源的manifest，因此需要使用[fallback chain mechanism](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow-manifest)来提供备选内容。fallback链以核心媒体类型结束。 
 
 ```
 <manifest>
@@ -1200,11 +1199,11 @@ manifest不是自引用的：它不能够包含指向包文件自己的item。
 
 >         注  
 
-properties属性的使用也可以参考[Manifest item properties]( http://idpf.org/epub/301/spec/epub-publications.html#examples-item-properties)的例子。
+properties属性的使用也可以参考[Manifest item properties](http://idpf.org/epub/301/spec/epub-publications.html#examples-item-properties)的例子。
 
 ### spine元素  
 
-通过定义（[manifest item references]( http://idpf.org/epub/301/spec/epub-publications.html#sec-itemref-elem)）的序列化清单，spine元素定义出版物给定Rendition内容的默认阅读顺序。
+通过定义（[manifest item references](http://idpf.org/epub/301/spec/epub-publications.html#sec-itemref-elem)）的序列化清单，spine元素定义出版物给定Rendition内容的默认阅读顺序。
 
 >     元素名称
 
@@ -1218,12 +1217,12 @@ properties属性的使用也可以参考[Manifest item properties]( http://idpf.
 
 >       id[要求]
 
-本元素的ID（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。  
+本元素的ID（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），必须全文唯一。  
 
 >       toc [可选]
 
-IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)），为manifest定义取代NCX的item。
-更多信息请参看[NCX Superseded]( http://idpf.org/epub/301/spec/epub-publications.html#ncx-superseded NCX)。
+IDREF（[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)），为manifest定义取代NCX的item。
+更多信息请参看[NCX Superseded](http://idpf.org/epub/301/spec/epub-publications.html#ncx-superseded NCX)。
 
 >       page-progression-direction [可选]
 
@@ -1234,7 +1233,7 @@ IDREF（[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)）�
 
 >       内容模式
 
-一个或者多个[itemref]( http://idpf.org/epub/301/spec/epub-publications.html#elemdef-spine-itemref)元素[要求]
+一个或者多个[itemref](http://idpf.org/epub/301/spec/epub-publications.html#elemdef-spine-itemref)元素[要求]
 
 spine表示manifest所列出版物资源的有序子集，为给定的rendition提供默认的阅读顺序。  
 
@@ -1249,7 +1248,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### NCX被取代
 
-[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)的）EPUB的导航文件（[EPUB Navigation Documeent](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
+[OPF2](http://idpf.org/epub/301/spec/epub-publications.html#refOPF2 )里定义的NCX为（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)的）EPUB的导航文件（[EPUB Navigation Documeent](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)）所取代了。为了向前兼容的目的，EPUB出版物可以包含NCX，但是EPUB3阅读系统必须忽略NCX。
 
 >         注：
 >         由于EPUB2的NCX和EPUB3的导航文件采用不同的机制确定包文件(分别是toc属性  
@@ -1257,7 +1256,7 @@ spine表示manifest所列出版物资源的有序子集，为给定的rendition�
 
 ### itemref元素 
 
-spine的itemref子元素表达出版物资源[（尤其）]( http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-spine-itemtypes)是EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
+spine的itemref子元素表达出版物资源[（尤其）](http://www.idpf.org/epub/301/spec/epub-publications.html#confreq-spine-itemtypes)是EPUB内容文件）的顺序列表。itemref元素的次序定义出版物给定rendition的默认阅读顺序。
 
 >          元素名称
 
@@ -1355,7 +1354,7 @@ package元素最多可以包含一个bindings元素。
 
 bindings元素给作者提供包含fallbacks的手段，否则只有靠[HTML5](http://idpf.org/epub/301/spec/epub-publications.html#refHTML5)的object元素的内在fallback机制才能够实现。bindings实现的fallbacks更加复杂。有bindings元素的时候，阅读系统必须利用bindings元素来处理那些引用了不支持的媒体类型的object元素。
 
-bindings元素的每个mediaType子元素为出版物的[XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)里面引用的外来媒体类型之一定义一个专有操作。 
+bindings元素的每个mediaType子元素为出版物的[XHTML Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)里面引用的外来媒体类型之一定义一个专有操作。 
 
 当在处理文件的过程中遇到不支持的媒体类型的时候，阅读系统为了找到相匹配的操作，必须在bindings元素里查找handler，检查每个mediaType元素的[media-type](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-mediaType-media-type)属性(在尝试进行任何fallback处理之前)。如果找到相配的，元素的[handler](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-mediaType-handler)属性所指向的XHTML内容文件必须被实例化以取代所指向的资源。如果找不到相配的，阅读系统应该继续正常的fallback处理(例如，为object寻找内在的fallback）。
 阅读系统必须实例化指定的操作，就仿佛它是用下面的参数从object元素的data属性引用的：
@@ -1523,7 +1522,7 @@ Role[需要]
 
 Collection元素使得资源可以分成合乎逻辑的单位（group），作各样的用途：使得散布在多个EPUB内容文件上面的内容重新拼凑到一个有意义的单元（例如，散裂在多个文件里的索引）；确定用作专门目的的资源（例如预览内容）；或者是把关于特定rendition的额外信息搜集在一起。  
 本节所定义的collection元素，表示一个框架类，得从其中做具体的实施（如借着IDPF的次级规范）。这样的实施必须定义collection在rendition里面的目的，还有让它能够合宜地生成并且使用的全部要求（尤其是有别于下面通用框架的一切具体要求）。  
-每个实施都得定义一个role值，唯一地确定全部合规的collection元素。包文件里面每个collection元素的作用，必须得由其role属性确定，其值必须是一个或者多个NMTOKEN（[XSD-DATATYPES]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)），且/或是完整的IRI（[FRC3987]( http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。NMTOKEN值的使用，保留给为IDPF所定义的role。它们都注册在http://www.idpf.org/epub/vocab/package/roles。没有在这里注册的NMTOKEN值都是非法的。本节没有对role进行定义。  
+每个实施都得定义一个role值，唯一地确定全部合规的collection元素。包文件里面每个collection元素的作用，必须得由其role属性确定，其值必须是一个或者多个NMTOKEN（[XSD-DATATYPES](http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)），且/或是完整的IRI（[FRC3987](http://www.idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）。NMTOKEN值的使用，保留给为IDPF所定义的role。它们都注册在http://www.idpf.org/epub/vocab/package/roles。没有在这里注册的NMTOKEN值都是非法的。本节没有对role进行定义。  
 第三方也许会为collection元素定义定制的role，这些role必须使用完整的IRI加以确定。定制的role，在确定IRI的时候，在主元素里不得含有“idpf.org”字符串。  
 
 	  注  
@@ -1535,7 +1534,7 @@ Collection的可选子元素metadata是对包文件metadata元素的改编，在
 * 所有的主要metadata表达式，都应用于collection；  
 
 * Refines属性不得引用所在collection之外的元素；  
-* 不得包含[OPF2的meta元素]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-meta-elem)。  
+* 不得包含[OPF2的meta元素](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-meta-elem)。  
 
 Collection可以通过包含一到多个子级collection元素来定义子集合。  
 
@@ -1615,7 +1614,7 @@ urn:uuid:A1B0D67E-2E81-4DF5-9E67-A64CBE366809@2011-01-01T12:00:00Z
 因此，发行标识符允许对一套出版物进行检查，以确定它们是相同出版物的同一版本、单一出版物的不同版本，抑或相异和类似出版物的组合。   
 
 	注
-	在EPUB容器（[EPUB Container]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)）包含EPUB出版物的一个或多个Rendition的时候，对每个默认渲染（[Default Rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition-default)）更新最后修改日期——即便是没有更新——有助于保证EPUB出版物不会看起来还是上一个发行版本。原因在于阅读系统只需要处理默认渲染。
+	在EPUB容器（[EPUB Container](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)）包含EPUB出版物的一个或多个Rendition的时候，对每个默认渲染（[Default Rendition](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition-default)）更新最后修改日期——即便是没有更新——有助于保证EPUB出版物不会看起来还是上一个发行版本。原因在于阅读系统只需要处理默认渲染。
 ## 词汇关联机制  
 ### 概述 
 本节为说明性文字。
@@ -1635,16 +1634,16 @@ property、properties、rel和scheme等属性使用属性数据类型]（[proper
 默认词汇是不需要加前缀就能够用其术语的词汇，而且其术语必须始终没有前缀。  
 
 由于包文件之于metadata术语有多个用法，就没有定义一个单独的默认词汇。相反，定义了多个默认词汇，以供接受
-[Property data type]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。具体是:
+[Property data type](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-datatype)的各属性之用。具体是:
 
 	为meta property, meta scheme, item properties和itemrefproperties定义了[Package Metadata Vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-package-metadata-vocab)默认词汇。如果这些属性有任何一个的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/＃ 来生成IRI。  
-	为link rel属性定义了默认词汇[Package Relationship Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)。如果这个属性的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/link/＃ 来生成IRI。
+	为link rel属性定义了默认词汇[Package Relationship Vocabulary](http://www.idpf.org/epub/vocab/package/link/)。如果这个属性的属性值不含前缀，则应该使用IRI（[RFC3987](http://idpf.org/epub/301/spec/epub-publications.html#refRFC3987)）柄http://idpf.org/epub/vocab/package/link/＃ 来生成IRI。
 
 与Package Metadata Vocabulary和Package Relationship Vocabulary相关的IRI，不得使用[prefix](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)属性给它加前缀。
 
 ### 保留前缀 
 
-本规范专门保留了一组前缀，作者可以用在包元数据里。这些前缀定义在规范文件里[EPUB Package Document Reserved Prefixes]( http://www.idpf.org/epub/vocab/package/pfx)。  
+本规范专门保留了一组前缀，作者可以用在包元数据里。这些前缀定义在规范文件里[EPUB Package Document Reserved Prefixes](http://www.idpf.org/epub/vocab/package/pfx)。  
 这个文件里定义的这些前缀单独维护更新，有别于本规范，而且随时修改。  
 借助于预定义的URI，阅读系统必须落实包文件里用到的所有保留前缀。在[prefix attribute](http://idpf.org/epub/301/spec/epub-publications.html#sec-prefix-attr)里不得改写保留前缀，但是阅读系统在遇到这些本地改写的时候则要使用它们。  
 
@@ -1659,15 +1658,15 @@ prefix属性的值是由空格隔开的表，有一个或多个如下格式的pr
 
 (EBNF作品 [ISO/IEC 14977](http://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=26153) )。所有的终止符号都位于Unicode的“Basic Latin”区块(U+0000 to U+007F)。
 
-[Prefixes]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.def) = [mapping](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping), { whitespace[](), { whitespace } , mapping } ; 
+[Prefixes](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.def) = [mapping](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping), { whitespace[](), { whitespace } , mapping } ; 
   
-[mapping]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping) = prefix , ":" , space , { space } , ? xsd:anyURI ? ;   
+[mapping](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.mapping) = prefix , ":" , space , { space } , ? xsd:anyURI ? ;   
 
-[prefix]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.prefix) = ? xsd:NCName ? ;   
+[prefix](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.prefix) = ? xsd:NCName ? ;   
 
-[space]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.space) = #x20 ;   
+[space](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.space) = #x20 ;   
 
-[whitespace]( http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.whitespace) = (#x20 | #x9 | #xD | #xA) ;   
+[whitespace](http://www.idpf.org/epub/301/spec/epub-publications.html#prefix.ebnf.whitespace) = (#x20 | #x9 | #xD | #xA) ;   
 
 
 下例说明用prefix属性声明foaf（朋友的朋友）的前缀以及DBPedia(dbp)。  
@@ -1683,7 +1682,7 @@ prefix属性的值是由空格隔开的表，有一个或多个如下格式的pr
 </package>   
 ```
 
-为了避免冲突，不得使用prefix属性定义映射到默认词汇（[default vocabulary]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)）的前缀。如果prefix含有对预定义前缀（[pre-defined prefix]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)）的声明，阅读系统必须使用prefix attribute里定义的URI映射，不必管它是不是映射到和预定义前缀相同的URI。  
+为了避免冲突，不得使用prefix属性定义映射到默认词汇（[default vocabulary](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)）的前缀。如果prefix含有对预定义前缀（[pre-defined prefix](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)）的声明，阅读系统必须使用prefix attribute里定义的URI映射，不必管它是不是映射到和预定义前缀相同的URI。  
 
 保留了'_'前缀用于将来和RDFa（[RDFa11](http://idpf.org/epub/301/spec/epub-publications.html#refRDFa)）处理兼容，因此不得被定义。
 
@@ -1709,11 +1708,11 @@ property数据类型，衍生自CURIE数据类型，是CURIE的子集。 CURIE�
 <meta property="dcterms:modified">2011-01-01T12:00:00Z</meta>  
 ```
 
-[处理]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-processing)之后，属性应该扩展到下面的IRI:
+[处理](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-property-processing)之后，属性应该扩展到下面的IRI:
 
 http://purl.org/dc/terms/modified
 
-理由就在于dcterms:prefix是[保留前缀]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，映射到IRI http://purl.org/dc/terms/。
+理由就在于dcterms:prefix是[保留前缀](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-metadata-reserved-vocabs)，映射到IRI http://purl.org/dc/terms/。
 
 当一个前缀从属性值里被省略掉，所表达的引用表示来自默认词汇[default vocabulary](http://idpf.org/epub/301/spec/epub-publications.html#sec-metadata-default-vocab)的术语。  
 
@@ -1750,7 +1749,7 @@ http://idpf.org/epub/vocab/package/#role
 
 meta元素的各属性，通过提供额外的细节来增强Rendition的元数据。
 
-这些属性必须指向它们在[refines]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)（meta的子元素）属性里添加的表达式或资源。
+这些属性必须指向它们在[refines](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-refines)（meta的子元素）属性里添加的表达式或资源。
 
 下表详细列出可用的属性。  
 
@@ -1838,7 +1837,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 	 identifier-type  
 	 说明： identifier-type属性指示identifier的形式或性质。  
-	 	当从代码清单或哈希提取identifier-type属性值的时候，应加上[scheme]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
+	 	当从代码清单或哈希提取identifier-type属性值的时候，应加上[scheme](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
 	  许可值:   xsd:string  
 	 总数:   在元数据段：0或多个；附到其它元数据：0或1个   
 	 延伸：  identifier  
@@ -1868,8 +1867,8 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 ```
 
 	 Source-of  
-	说明: EPUB出版物的给定[Rendition]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)所保留的资源，其出自何处由source-of属性指明一个独特的方面。  
-	 	本规范定义一个值pagination，用于指明所引用的[source]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素，乃是内容里面所定义的[pagebreak]( http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性的来源。   
+	说明: EPUB出版物的给定[Rendition](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-rendition)所保留的资源，其出自何处由source-of属性指明一个独特的方面。  
+	 	本规范定义一个值pagination，用于指明所引用的[source](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-dcsource)元素，乃是内容里面所定义的[pagebreak](http://www.idpf.org/epub/vocab/structure/epub30-vocab-structure.html#pagebreak)属性的来源。   
 	 许可值: pagination  
 	 总数: 在元数据段：0或多个；附到其它元数据：0或1个   
 	 延伸：source    
@@ -1879,7 +1878,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 ```
 
 	 title-type   
-	   说明：  title-type属性指明title的性质或形式。当从代码清单或哈希提取title-type属性值的时候，应加上[scheme]( http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
+	   说明：  title-type属性指明title的性质或形式。当从代码清单或哈希提取title-type属性值的时候，应加上[scheme](http://idpf.org/epub/301/spec/epub-publications.html#attrdef-meta-scheme)以确定其来源。  
 	 	在没有指定scheme的时候，阅读系统应该能识别下列title类型值：main、subtitle、short、collection、edition和expanded。    
 	许可值  ：   xsd:string       
 	总数    :   在元数据段：0或多个;附到其它元数据：0或1个   
@@ -1944,9 +1943,9 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 ```
 
 	 Rendition:viewport   
-	   说明：为预分页（[pre-paginated]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout)）的XHTML和SVG内容文件所在的显示框指定CSS。   
+	   说明：为预分页（[pre-paginated](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-layout)）的XHTML和SVG内容文件所在的显示框指定CSS。   
 	需要的值  : width=x, height=y   
-	总数：没有refines属性：0或1个（[全局设置]( http://www.idpf.org/epub/301/spec/epub-publications.html#property-viewport-global)）；有refines属性：0或多个（[书脊改写](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport-local)）   
+	总数：没有refines属性：0或1个（[全局设置](http://www.idpf.org/epub/301/spec/epub-publications.html#property-viewport-global)）；有refines属性：0或多个（[书脊改写](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport-local)）   
 	延伸：在没有refines属性时为给定的rendition设置全局值。否则用于从refines属性引来的itemref元素。   
 	例子   
 ``` 
@@ -1957,7 +1956,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 下表定义一些属性，以用于metadata的link元素的rel属性。 
 
-用作metadata的[link]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素[rel]( http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-link-rel)属性的各个属性，定义在[Link Relationships Vocabulary]( http://www.idpf.org/epub/vocab/package/link/)规范里。  
+用作metadata的[link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素[rel](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-link-rel)属性的各个属性，定义在[Link Relationships Vocabulary](http://www.idpf.org/epub/vocab/package/link/)规范里。  
 
 ### Manifest的item的属性   
 
@@ -1970,7 +1969,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 说明    :	cover-image属性把所描述的资源识别为封面图像。  
 应用于  :     所有raster and vector image 类型。  
-[raster and vector image types]( http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)。  
+[raster and vector image types](http://idpf.org/epub/301/spec/epub-publications.html#tbl-core-media-types)。  
 基数    :	0个或1个。
 用法    :	可选   
 
@@ -1985,18 +1984,18 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 › nav  
 
 说明    :	nav属性表示所描述的出版物资源构成给定rendition的EPUB导航文件（EPUB Navigation Document）。  
-[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
+[EPUB Navigation Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
 
 
 应用于  :     EPUB导航文件（EPUB Navigation Document）。  
-[EPUB Navigation Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
+[EPUB Navigation Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-nav)  
 基数    :	1个。  
     用法    :	要求   
 
 › remote-resources
 
 说明    :	remote-resources属性表示所描述的出版物资源包含一个或多个对位于EPUB容器外的其它资源的内部引用。（详细情况请看Publication Resource Locations）。  
-[Publication Resource Locations]( http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)  
+[Publication Resource Locations](http://idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)  
 应用于  :     所有具备内部引用能力的出版物资源（如HTML，SVG内容文件，EPUB样式表，媒体覆盖文件）。  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
@@ -2004,7 +2003,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 › scripted
 
 说明    :     scripted属性表示所描述的出版物资源为Scripted Content Document 。
-[Scripted Content Document]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted) （脚本内容文件，即含有脚本文件和/或html5表单元素）。  
+[Scripted Content Document](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-scripted) （脚本内容文件，即含有脚本文件和/或html5表单元素）。  
 应用于  :     EPUB内容文件。  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
@@ -2014,15 +2013,15 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 说明    ：svg属性表示所描述的出版物资源有一个或多个SVG标记实例。  
 如果SVG标记直接包含在资源里，则必须设置本属性。如果SVG标记是从资源引用而来（如引自HTML5的img对象，或者 是iframe元素），则可以设置本属性。  
 应用于  ：XHTML Content Documents，其值用于SVG Content Documents。  
-[XHTML Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)；[SVG Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)。  
+[XHTML Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)；[SVG Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)。  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
 
 › switch
 
 说明    :	switch属性表示所描述的出版物资源有一个或多个[epub:switch]元素的实例。  
-[epub:switch]( http://idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-switch)  
-应用于  :     [XHTML Content Documents]( http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)。  
+[epub:switch](http://idpf.org/epub/301/spec/epub-contentdocs.html#elemdef-switch)  
+应用于  :     [XHTML Content Documents](http://idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)。  
 基数    :	0个或1个。  
 用法    :	当且仅当满足上面的“说明”时必须设定。  
 只要是由item引用的资源与它们各自的定义相符合，就必须指定mathml, remote-resources, scripted, svg和switch属性。这些属性并不传递到加进资源的内容(如：通过HTML5的iframe元素)。 例如，如果非脚本化的XHTML内容文件入嵌脚本化的内容文件，仅仅是嵌入（有脚本的）文件的manifest的item properties属性才拥有scripted值。  
@@ -2215,7 +2214,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 #### rendition:align-x-center属性  
 
-当spine项目设有[rendition:align-x-center]( http://www.idpf.org/epub/301/spec/epub-publications.html#align-x-center)属性的时候，就表明渲染的内容应该在视口或者展开内水平居中。这个属性不影响spine项目的渲染，（影响的）只是在内容框架里面的放置（方式）。  
+当spine项目设有[rendition:align-x-center](http://www.idpf.org/epub/301/spec/epub-publications.html#align-x-center)属性的时候，就表明渲染的内容应该在视口或者展开内水平居中。这个属性不影响spine项目的渲染，（影响的）只是在内容框架里面的放置（方式）。  
 对于流式内容，支持该属性的阅读系统必须居中每个虚拟页面。  
 当不支持本属性或者没有指定的时候，本规范的这个版本没有定义一个默认的渲染行为。阅读系统可以按照自己的设计来渲染spine项目。  
 
@@ -2239,10 +2238,10 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 当rendition:layout属性指定给meta因素后，就表明对整个EPUB出版物（即所有的spine项目）实施分页或者流式布局风格（reflowable layout style）。  
 如果在metadata字段没有携带这个属性的meta元素，阅读系统就必须假设reflowable是默认值。  
 要是rendition:layout属性被设置为pre-paginated，阅读系统在渲染合成展开（[Synthetic Spreads](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-synthetic-spread)）的时候，就不得在相邻内容块之间不能够留空。  
-当该属性把某个spine项目设置为pre-paginated，其内容尺寸必须按照固定格式文件（[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)）里面的规定加以设置。  
+当该属性把某个spine项目设置为pre-paginated，其内容尺寸必须按照固定格式文件（[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts)）里面的规定加以设置。  
 
 	 	注  
-	  		为了让阅读系统优化渲染效果，需要另外在包元数据里给出尺寸。具体做法请见[rendition:viewport property]( http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)。  
+	  		为了让阅读系统优化渲染效果，需要另外在包元数据里给出尺寸。具体做法请见[rendition:viewport property](http://www.idpf.org/epub/301/spec/epub-publications.html#fxl-property-viewport)。  
 
 ##### 许可值  
 定义了下面的一些值供rendition:layout属性使用：  
@@ -2258,7 +2257,7 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 
 栗子：  
 
-下面的栗子演示纯固定格式内容，使用[MediaQueries]( http://www.idpf.org/epub/301/spec/epub-publications.html#refMediaQueries)为三类不同的设备设不同的样式表。  
+下面的栗子演示纯固定格式内容，使用[MediaQueries](http://www.idpf.org/epub/301/spec/epub-publications.html#refMediaQueries)为三类不同的设备设不同的样式表。  
 
 	 Package Document  
 ```
@@ -2334,10 +2333,10 @@ meta元素的各属性，通过提供额外的细节来增强Rendition的元数�
 	 没有明确定义合成展开行为。作为优化过程中利用显示面积的一部分，阅读系统可以在特定或者全部的设备朝向进行合成展开。  
 
 	 注  
-	 	在XHTML和CVG内容文件里使用合成展开的时候，通过[viewport meta element]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-xhtml)和[viewBox attribute]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-svg)给出的尺寸分别代表展开里一页的尺寸。  
+	 	在XHTML和CVG内容文件里使用合成展开的时候，通过[viewport meta element](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-xhtml)和[viewBox attribute](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fxl-icb-svg)给出的尺寸分别代表展开里一页的尺寸。  
 
 	 注  
- 	在关于怎么样用page-progress-direction 属性来告示全局流动方向，以及在内容文件里面的局部page-progress-direction，请参考[spine]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)。  
+ 	在关于怎么样用page-progress-direction 属性来告示全局流动方向，以及在内容文件里面的局部page-progress-direction，请参考[spine](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-spine-elem)。  
 
 栗子  
 
@@ -2370,7 +2369,7 @@ page-spread-left属性表明给定的spine项目应该渲染在展开的左手�
 
 page-spread-left , page-spread-right 或者是rendition:page-spread-center属性属性既可以用于预分页也可以用于流式内容。而且只是在阅读系统可以生成合成展开的时候适用。  
 
-不论（[CSS2.1]( http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)的）page-break-before属性给XHTML内容文件设置了啥值，都以page-spread*属性为准。  
+不论（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)的）page-break-before属性给XHTML内容文件设置了啥值，都以page-spread*属性为准。  
 
 	 注 
 	 	rendition:page-spread-center属性的出现，并不改变视口的尺寸。尤其是，它并不表示应该按照整个展开的尺寸来生成一个视口。要保证常规展开和居中（单页）展开的缩放比例的一致性，这一点很重要。  
@@ -2404,8 +2403,8 @@ page-spread-left , page-spread-right 或者是rendition:page-spread-center属性
 
 #### rendition:viewport属性   
 
-对于rendition:layout属性被设置为pre-paginated的XHTML和SVG内容文件，rendition:viewport属性可以让作者为它们在ICB（初始包含块）（[CSS2.1]( http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)）里表达CSS。属性值必须是width=x, height=y格式。其中的x、y分别是CSS里面ICB的宽度和高度的像素（[CSS2.1]( http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)）。数值的表达顺序不重要。  
-rendition:viewport属性并不取代固定格式文件（[Fixed-Layout Documents]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts) ）里定义的ICB表达机制。本属性只是一个补充，让阅读系统可以优化渲染。内容里表达的尺寸和包元数据里表达的尺寸不得冲突。  
+对于rendition:layout属性被设置为pre-paginated的XHTML和SVG内容文件，rendition:viewport属性可以让作者为它们在ICB（初始包含块）（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)）里表达CSS。属性值必须是width=x, height=y格式。其中的x、y分别是CSS里面ICB的宽度和高度的像素（[CSS2.1](http://www.idpf.org/epub/301/spec/epub-publications.html#refCSS21)）。数值的表达顺序不重要。  
+rendition:viewport属性并不取代固定格式文件（[Fixed-Layout Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-fixed-layouts) ）里定义的ICB表达机制。本属性只是一个补充，让阅读系统可以优化渲染。内容里表达的尺寸和包元数据里表达的尺寸不得冲突。  
 
 如果rendition:viewport属性不加refines属性就指定给meta元素，就是为EPUB出版物定义全局ICB（例如，所有的预分页XHMTL和SVG内容文件）。 
  
@@ -2432,7 +2431,7 @@ rendition:viewport属性并不取代固定格式文件（[Fixed-Layout Documents
 # Publication Resources 出版物资源  
 ## 核心媒体类型  
  
-下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[Restrictions and Fallbacks(限制和备选)]( http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）。  
+下表列出了EPUB的3核心媒体类型。当出版资源符合核心媒体类型规范，它就是核心媒体类型的资源，可以不提供备选就直接用于出版物（更多信息请看[Restrictions and Fallbacks(限制和备选)](http://idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)）。  
 
 表中各列代表以下信息：  
 
@@ -2494,11 +2493,11 @@ EPUB内容文件的内在备选
     >在这个版本，HTML5的track元素是个例外，不受核心媒体类型规则的限制：外来资源可以不提供核心媒体类型备选，直接通过track引用。  
 
 EPUB样式表的内在备选   
-    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则]( http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。  
+    >使用@font-face机制嵌入内容文件或EPUB样式表的字体可能是国外资源。阅读系统在为不受支持的字体确定备选的时候，必须使用[字体样式匹配规则](http://www.w3.org/TR/css3-fonts/#font-style-matching )（[CSS3Fonts]）。  
 
 没有内在备选时的manifest备选  
 
-可以在没办法提供内在备选的上下文里引用外部资源（）。也就是直接从spine的itemref元素，从（HTML5）[XHTML 内容文件]( http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)的img、iframe和link元素，以及从EPUB样式表的@import规则。  
+可以在没办法提供内在备选的上下文里引用外部资源（）。也就是直接从spine的itemref元素，从（HTML5）[XHTML 内容文件](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml)的img、iframe和link元素，以及从EPUB样式表的@import规则。  
 
 ### Manifest备选  
 
@@ -2514,7 +2513,7 @@ Manifest的item代表出版物资源，在它上面使用fallback属性可以提
 
 fallback链不得循环，即不得自引用链内的item元素。  
 
-备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)提供备选的时候（[fallbacks for scripted content]( http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk)）。
+备选也可能提供给属于EPUB内容文件的顶级内容文件。阅读系统可以选择利用这些备选，以便找到一个内容文件的最佳版本，渲染在给定的上下文里面。何时可以利用此功能的一个例子，是为脚本内容[ContentDocs301](http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)提供备选的时候（[fallbacks for scripted content](http://idpf.org/epub/301/spec/epub-contentdocs.html#confreq-cd-scripted-flbk)）。
 
 ## 出版资源位置   
 
@@ -2523,7 +2522,7 @@ fallback链不得循环，即不得自引用链内的item元素。
      >音频资源可放在容器里面或远程。
      >视频资源可放在容器里面或远程。
      >引自ariadescribedat属性的描述可以放在容器里，也可以（放在）远端（remotely）。  
-[ariadescribedat]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-aria-describedat)（[ContentDocs301]( http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）
+[ariadescribedat](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-aria-describedat)（[ContentDocs301](http://idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）
 作者应该优先把音频和视频资源放在容器中，以允许用户没有网络也能够访问整个文稿。  
 
      注：
@@ -2536,10 +2535,10 @@ fallback链不得循环，即不得自引用链内的item元素。
 
 所有基于XML的媒体类型出版物都必须满足下列限制要求：   
 
-*    它必须是符合[Conformance of Documents](http://www.w3.org/TR/REC-xml-names/#Conformance )（[XMLNS]( http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)）规定的XML1.0文件；
-*    外部识别符[External identifiers]( http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID)不得出现在文件类型声明里面[XML]( http://idpf.org/epub/301/spec/epub-publications.html#refXML)；
-*    不得使用XInclude（[XInclude]( http://idpf.org/epub/301/spec/epub-publications.html#refXInclude)）；
-*    必须按照UTF-8或UTF-16（[Unicode]( http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。  
+*    它必须是符合[Conformance of Documents](http://www.w3.org/TR/REC-xml-names/#Conformance )（[XMLNS](http://idpf.org/epub/301/spec/epub-publications.html#refXMLNamespaces)）规定的XML1.0文件；
+*    外部识别符[External identifiers](http://www.w3.org/TR/2008/PER-xml-20080205/#NT-ExternalID)不得出现在文件类型声明里面[XML](http://idpf.org/epub/301/spec/epub-publications.html#refXML)；
+*    不得使用XInclude（[XInclude](http://idpf.org/epub/301/spec/epub-publications.html#refXInclude)）；
+*    必须按照UTF-8或UTF-16（[Unicode](http://idpf.org/epub/301/spec/epub-publications.html#refUnicode5)）编码。  
 
 不论所给的出版物资源是核心媒体类型资源，还是外来资源，都必须应用上面的限制。  
 
@@ -2547,7 +2546,7 @@ fallback链不得循环，即不得自引用链内的item元素。
 
 包文件的架构可以在 http://www.idpf.org/epub/301/schema/package-30.nvdl 得到。  
 
-使用该架构来进行验证，处理器需要支持[[NVDL]( http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG]( http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)、[ISOSchematron]( http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)和[XSD-DATATYPES]( http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)。  
+使用该架构来进行验证，处理器需要支持[[NVDL](http://idpf.org/epub/301/spec/epub-publications.html#refNVDL)、[RelaxNG](http://idpf.org/epub/301/spec/epub-publications.html#refRelaxNG)、[ISOSchematron](http://idpf.org/epub/301/spec/epub-publications.html#refISOSchematron)和[XSD-DATATYPES](http://www.idpf.org/epub/301/spec/epub-publications.html#refXSDDatatypes)。  
 
     注：
     NVDL的架构层也可以用一个多关验证来代替，即使用嵌入的RELAX NG和单独的ISO Schematron schemas。  
@@ -2556,7 +2555,7 @@ fallback链不得循环，即不得自引用链内的item元素。
 
 本附录是说明性质的。  
 
-本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839]( http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。  
+本附录为EPUB包文件注册application/oebps-package+xml媒体类型。包注册取代[FC4839](http://idpf.org/epub/301/spec/epub-publications.html#refRFC4839)。  
 
 包文件是对EPUB出版物（[Publications301](http://www.idpf.org/epub/301/spec/epub-publications.html#refPublications3)）的rendition进行描述的XML文件，它指定出版物里面的资源，也提供元数据信息。包文件及其相关标准由IDPF维护和定义。
 
@@ -2589,8 +2588,8 @@ EPUB出版物3.0标准目前没有在包文件格式里提供加密、签字或�
     无
 
 已出版的规范:
-    本媒体类型注册是用于EPUB包文件，说明见[Publications 3.0 specification]( http://www.idpf.org/epub/301/spec/epub-publications.html EPUB)（EPUB出版物3.0标准）。 
-    EPUB出版物3.0规范取代[Open Packaging Format 2.0.1规范]( http://idpf.org/epub/20/spec/OPF_2.0.1_draft.htm)，它也使用application/oepbs-package+xml媒体类型。 
+    本媒体类型注册是用于EPUB包文件，说明见[Publications 3.0 specification](http://www.idpf.org/epub/301/spec/epub-publications.html EPUB)（EPUB出版物3.0标准）。 
+    EPUB出版物3.0规范取代[Open Packaging Format 2.0.1规范](http://idpf.org/epub/20/spec/OPF_2.0.1_draft.htm)，它也使用application/oepbs-package+xml媒体类型。 
  
 使用本媒体类型的应用程序：
     本媒体类型广泛应用于EPUB格式的电子书的发行。下面的应用清单未囊括所有的。 
