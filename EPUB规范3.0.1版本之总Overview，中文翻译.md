@@ -249,7 +249,7 @@ EPUB3对脚本内容进行逐渐改进的处理，并且不得影响脚本文件
 
 *	由[type](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-content-type-attribute)（type属性, [ContentDocs301](http://www.idpf.org/epub/301/spec/epub-overview.html#refContentDocs3)）提供的语义变化（semantic inflection）功能使作者能够给阅读系统提供关于内容属性的提示。一个实用例子是定义图像、视频等元素拥有可缩放的属性值，在这种情况下阅读系统可为用户提供访问放大画面的手段，而在正常布局情况下则会超界。这种翻转效果通常是借助Web上下文的脚本来实现的，但阅读系统产生的布局何其多，实施脚本谈何容易。  
 
-*	[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-xhtml-epub-switch switch element ]元素（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-overview.html#refContentDocs3)）提供了声明性质的手段，作者用它为用户剪裁显示内容，而无需诉诸脚本化的解决方案。  
+*	[switch element ]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-epub-switch)元素（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-overview.html#refContentDocs3)）提供了声明性质的手段，作者用它为用户剪裁显示内容，而无需诉诸脚本化的解决方案。  
 
 应经常借鉴Web文档的那些用于脚本访问的最佳做法，如[WAI-ARIA](http://www.idpf.org/epub/301/spec/epub-overview.html#refARIA)里面提供的。应把脚本的使用保留给那些交互式用户体验必不可少的情形。   
 
