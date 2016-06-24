@@ -267,15 +267,15 @@ EPUB3对脚本内容进行逐渐改进的处理，并且不得影响脚本文件
 #####Publication Resource，出版物资源   
 包含内容或指令的资源，它对EPUB出版物的至少一个Rendition贡献逻辑和渲染方式。缺了这些资源，出版物的处理有可能不是[Author(作者)](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-author)所打算的。出版物资源的例子有[包文件（Package Document）](Package Document)、[EPUB内容文件（Content Documents）](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub)、 [EPUB 样式表（Style Sheets）](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-stylesheet)、音频、视频、图像、嵌入字体和脚本 。 
 
-除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem)，并且打包在[EPUB Container](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations)另有规定）。   
+除了包文件本身，用作处理某个Rendition所需的出版物资源列在该Rendition的[manifest](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-manifest-elem) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)），并且打包在[EPUB Container](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-container)文件里（除非在[Publication Resource Locations](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-resource-locations) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）另有规定）。   
 
-不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素所指定的，以及在向外打开的超链接里指定、在EPUB容器外面落实的资源
+不是出版物资源的资源例子包括：Package Document [link](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-link-elem)元素（[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所指定的，以及在向外打开的超链接里指定、在[EPUB容器]( http://www.idpf.org/epub/301/spec/epub-overview.html#gloss-container)外面落实的资源
 (例如，由[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)的[a](http://www.w3.org/TR/html5/Overview.html#the-a-element)元素的href属性引用的)。
  
 #####EPUB Content Document，EPUB内容文件   
 
-符合EPUB内容文件定义之一([XHTML](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg))的出版物资源。
-EPUB内容文件是核心媒体[Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型资源，因此可以不加[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow)就放入EPUB出版物。  
+符合EPUB内容文件定义之一（[XHTML](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-xhtml) 或 [SVG](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-content-document-epub-svg)）的[出版物资源]( http://www.idpf.org/epub/301/spec/epub-overview.html#gloss-publication-resource-cmt-or-foreign)。  
+EPUB内容文件是核心媒体[Core Media Type](http://www.idpf.org/epub/301/spec/epub-publications.html#gloss-core-media-type)类型资源，因此可以不加[fallbacks](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-fallback-processing-flow) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）就放入EPUB出版物。  
 
 #####XHTML Content Document，XHTML内容文件  
 符合[HTML5](http://www.idpf.org/epub/301/spec/epub-publications.html#refHTML5)描述，定义在[XHTML Content Documents](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）的EPUB内容文件。
@@ -291,30 +291,30 @@ XHTML内容文件使用HTML5的[XHTML syntax](http://www.w3.org/TR/html5/Overvie
 专门的XHTML内容文件，内含人、机可读的全球导航信息，符合[EPUB Navigation Documents] (http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-xhtml-nav)（[ContentDocs301](http://www.idpf.org/epub/301/spec/epub-publications.html#refContentDocs3)）里面所写的限制。   
 
 #####Core Media Type，核心媒体类型   
-一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources)。  
+一组不需要fallback的出版物资源类型。更多信息请参[Publication Resources](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-publication-resources) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 #####Package Document，包文件   
 
-如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents)所定义的出版物资源，带有关于EPUB出版物的某个rendition的书目和结构的元数据。  
+如[Package Documents](http://www.idpf.org/epub/301/spec/epub-publications.html#sec-package-documents) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）所定义的[出版物资源]()，带有关于EPUB出版物的某个rendition的书目和结构的元数据。  
 
 #####Unique Identifier，唯一识别符   
 唯一识别符是EPUB出版物的主要识别符，由[unique-identifier](http://www.idpf.org/epub/301/spec/epub-publications.html#attrdef-package-unique-identifier)属性所定义. 唯一识别符可以为同一个作品的一个或多个Renditions所共有。它们符合EPUB标准、且体现同样的内容。  
 
 唯一识别符比ISBN粗线条。然而，对内容的显著修改、删节等等需要新的唯一识别符。  
 
-#####Package Identifier，包识别符   
+#####Release Identifier，发行识别符   
 
-包识别符允许EPUB出版物的任何实例能够和其它的相对比，以确定它们是否完全相同，还是同一个布置的不同版本，抑或不相干。  
+发行识别符允许EPUB出版物的任何实例能够和其它发行相对比，以确定它们是完全相同，是不同版本，抑或不相干。  
  
-更多信息请参[http://idpf.org/epub/30/spec/epub30-publications.html#sec-opf-metadata-identifiers-pid Package Identifier]。  
+更多信息请参[Release Identifier]( http://www.idpf.org/epub/301/spec/epub-publications.html#sec-opf-metadata-identifiers-pid) （[Publications301](http://www.idpf.org/epub/301/spec/epub-contentdocs.html#refPublications3)）。  
 
 #####Media Overlay Document，媒体叠加文件  
 
-属于XML文件，它把XHTML内容文件与事先录制的旁白音频相关联，以便同步播放，定义在[http://idpf.org/epub/30/spec/epub30-overview.html#refOverlays3 MediaOverlays30]。  
+属于XML文件，它把XHTML内容文件与事先录制的旁白音频相关联，以便同步播放，定义在[MediaOverlays301]( http://www.idpf.org/epub/301/spec/epub-overview.html#refOverlays3)。  
 
 #####EPUB Style Sheet (or Style Sheet)，EPUB样式表（或样式表）   
 
-是符合[http://idpf.org/epub/30/spec/epub30-contentdocs.html#sec-css EPUB Style Sheets]所定义的CSS样式表。  
+是符合[EPUB Style Sheets]( http://www.idpf.org/epub/301/spec/epub-contentdocs.html#sec-css)（[ContentDocs301]( http://www.idpf.org/epub/301/spec/epub-overview.html#refContentDocs3)）所定义的CSS样式表。  
 
 #####Viewport，视口  
 
@@ -336,9 +336,9 @@ EPUB阅读系统的一个区域，通过它将EPUB出版物可视化地呈现给
 
 #Appendix B. Acknowledgements and Contributors 附录B 致谢和贡献人  
 本节不属于规范内容。  
-翻译省略，[http://idpf.org/epub/30/spec/epub30-overview.html#acknowledgements 原文在此]  
+翻译省略，[原文在此]( http://www.idpf.org/epub/301/spec/epub-overview.html#acknowledgements)  
 
 #References 参考文献  
-省略翻译，[http://idpf.org/epub/30/spec/epub30-overview.html#references 原文在此]  
+省略翻译，[原文在此]( http://www.idpf.org/epub/301/spec/epub-overview.html#references)  
 category:EPUB   
 category:电子阅读  
